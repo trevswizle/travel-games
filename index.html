@@ -1017,8 +1017,8 @@ function Arcade(def){
   // the whole screen is the controller: swipe/drag on the board or anywhere around it (empty space at the bottom too)
   const SKIP='.top:not(.strip),button,a,input,select,.seg,.modal,.menu,.hud,.dpad,.bpad';
   const pd=e=>{if(e.button>0||!modal.hidden)return;const t=e.target;if(t.closest&&t.closest(SKIP))return;if(!stg.contains(t)&&e.clientX<=26)return;e.preventDefault();
-    if(state==='ready'||state==='paused'){start();if(!def.tapStart)return}if(state!=='play')return;const p=loc(e);ptrs.set(e.pointerId,{sx:e.clientX,sy:e.clientY,t:performance.now()});G.down&&G.down(p.x,p.y,e.pointerId)};
-  const pm=e=>{if(state!=='play'||!ptrs.has(e.pointerId))return;const p=loc(e);G.move&&G.move(p.x,p.y,e.pointerId);
+    if(state==='ready'||state==='paused'){start();if(!def.tapStart)return}if(state!=='play')return;const p=loc(e);ptrs.set(e.pointerId,{sx:e.clientX,sy:e.clientY,t:performance.now()});G.down&&G.down(p.x,p.y,e.pointerId,e)};
+  const pm=e=>{if(state!=='play'||!ptrs.has(e.pointerId))return;const p=loc(e);G.move&&G.move(p.x,p.y,e.pointerId,e);
     if(def.liveSwipe&&G.swipe){const s=ptrs.get(e.pointerId);if(def.swipeOnce&&s.fired)return;const dx=e.clientX-s.sx,dy=e.clientY-s.sy;if(Math.max(Math.abs(dx),Math.abs(dy))>=16){G.swipe(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));s.sx=e.clientX;s.sy=e.clientY;s.fired=true}}};
   const up=e=>{const s=ptrs.get(e.pointerId);if(!s)return;ptrs.delete(e.pointerId);if(state!=='play')return;if(s.fired){G.up&&G.up(e.pointerId);return}const dx=e.clientX-s.sx,dy=e.clientY-s.sy,d=Math.hypot(dx,dy),p=loc(e);
     if(d<12&&performance.now()-s.t<350)G.tap&&G.tap(p.x,p.y);else if(d>=28)G.swipe&&G.swipe(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));G.up&&G.up(e.pointerId)};
@@ -1386,7 +1386,7 @@ const BrickBreaker=()=>Arcade({id:'bricks',n:'Brick Breaker',how:'Slide in the s
     if(stuck&&api.state==='play')neon(c,'TAP TO LAUNCH',150,PY-40,FUN.neonB,20)}}}});
 
 /* ---------- NEON DROP (original aim-and-bounce peg game) ---------- */
-const NeonDrop=()=>Arcade({id:'drop',n:'Neon Drop',how:'Drag anywhere to aim, then hit FIRE. Light up every pink neon peg with 10 balls. Land in the taxi for a free ball.',W:320,H:480,extra:'Balls',pad:'fire',
+const NeonDrop=()=>Arcade({id:'drop',n:'Neon Drop',how:'Slide anywhere like a trackpad to turn the cannon, then hit FIRE. Light up every pink neon peg with 10 balls. Land in the taxi for a free ball.',W:320,H:480,extra:'Balls',pad:'fire',
  create(api){const W=320,H=480,BR=5.5,PR=6.8,LX=160,LY=30,GR=520,TOP=86,BOT=404;
   let level=1,score=0,balls=10,phase='aim',aim=Math.PI/2,pegs=[],shot=[],flying=[],floaters=[],slow=0,slowT=0,fever=false,clearT=0,popQ=[],popT=0,shotPts=0,cartT=0,stuckT=0,lastP={x:0,y:0},intro=0,msg=null,ended=false,trail=[],twinUsed=false;
   const pinkTotal=()=>pegs.filter(p=>p.t==='o').length+shot.filter(p=>p.t==='o').length;
@@ -1411,7 +1411,11 @@ const NeonDrop=()=>Arcade({id:'drop',n:'Neon Drop',how:'Drag anywhere to aim, th
   const cart=()=>{const x=160+Math.sin(cartT*.9)*118;return{x,y:H-22,w:58}};
   const fire=()=>{if(phase!=='aim'||ended||balls<=0||intro<.5)return;balls--;api.extra(balls);phase='fly';shotPts=0;stuckT=0;
    flying=[{x:LX+Math.cos(aim)*22,y:LY+Math.sin(aim)*22,vx:Math.cos(aim)*430,vy:Math.sin(aim)*430}];trail=[];flash=1;api.buzz('ok');firePop();setReady(false)};
-  const setAim=(x,y)=>{if(phase!=='aim')return;let a=Math.atan2(Math.max(y-LY,0.0001),x-LX);aim=Math.max(.12,Math.min(Math.PI-.12,a))};
+  // invisible trackpad: where your finger is doesn't matter, only how far it slides. slow slides = fine aim, fast slides = big turns
+  const pad=new Map();
+  const padDown=(id,e)=>{if(e)pad.set(id,e.clientX)};
+  const padMove=(id,e)=>{if(!e||!pad.has(id)||ended)return;const dx=e.clientX-pad.get(id);pad.set(id,e.clientX);if(!dx)return;
+   const k=.0018+.0042*Math.min(1,Math.abs(dx)/14);aim=Math.max(.12,Math.min(Math.PI-.12,aim-dx*k))};
   const float=(x,y,t,col,big)=>floaters.push({x,y,t,col,l:big?1.4:.8,m:big?1.4:.8,big});
   const hitPeg=(p,b)=>{if(p.lit){return}p.lit=true;p.lt=0;const v=pts(p)*mult();shotPts+=v;score+=v;api.score(score);float(p.x,p.y-12,'+'+v,pegCol(p));api.buzz('tap');
    if(p.t==='o'){pinkHit++;if(pinkHit===pinkStart){fever=true;slow=1;slowT=1.6;api.buzz('win');msg={t:'CITY LIGHTS!',l:1.8};api.shake(5)}else if(pinkStart-pinkHit===1&&!fever){msg={t:'ONE LEFT!',l:1}}}
@@ -1440,7 +1444,7 @@ const NeonDrop=()=>Arcade({id:'drop',n:'Neon Drop',how:'Drag anywhere to aim, th
   fb.onpointerup=fb.onpointercancel=fb.onpointerleave=release;
   build();
   return{extra0:10,label1:()=>score,
-   down(x,y){setAim(x,y)},move(x,y){setAim(x,y)},
+   down(x,y,id,e){padDown(id,e)},move(x,y,id,e){padMove(id,e)},up(id){pad.delete(id)},
    dir(d){if(d==='left')aim=Math.min(Math.PI-.12,aim+.03);if(d==='right')aim=Math.max(.12,aim-.03)},key(k){if(k==='space'&&ready){press();fire();later(release,110)}},
    update(rdt){setReady(phase==='aim'&&!ended&&balls>0&&intro>=.5);flash=Math.max(0,flash-rdt*4);if(slowT>0){slowT-=rdt;if(slowT<=0)slow=0}const dt=slow?rdt*.28:rdt;cartT+=dt;intro=Math.min(2,intro+rdt);
     pegs.forEach(p=>{pegPos(p);if(p.lit)p.lt+=rdt});
