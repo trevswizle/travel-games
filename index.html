@@ -185,7 +185,7 @@ select,input:not([type=checkbox]){height:46px;border-radius:12px;border:1px soli
 /* word search */
 .wb{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;background:var(--card);border:1.5px solid var(--ink);border-radius:18px;padding:8px;touch-action:none;user-select:none;-webkit-user-select:none;margin:4px 0 14px}
 .wc{aspect-ratio:1;display:grid;place-items:center;font:700 clamp(19px,6vw,27px)/1 var(--disp);border-radius:999px}
-.wc.f{background:hsl(var(--h) 80% 62%/.55)}.wc.on{background:var(--taxi);color:#1f1d1a}
+.wb{position:relative}.wov{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}.wc{position:relative;z-index:1}
 .wl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .wl span{padding:5px 13px;border-radius:999px;background:var(--kraft);font:700 17px/1.3 var(--disp);letter-spacing:.04em}
 .wl span.got{text-decoration:line-through;background:hsl(var(--h) 55% 55%/.4);color:var(--ink2)}
@@ -676,17 +676,23 @@ games:{n:'Game night',d:'Cards, boards and dice',h:160,w:'CHESS CHECKERS DOMINOE
 sports:{n:'Sports',d:'Game day',h:12,w:'SOCCER TENNIS HOCKEY GOLF RUGBY BOXING SKIING SURFING BASEBALL KARATE ARCHERY ROWING CYCLING BOWLING DIVING FOOTBALL'},
 weather:{n:'Weather',d:'Check the forecast',h:212,w:'SUNNY RAINY WINDY SNOW SLEET HAIL FOGGY FROST RAINBOW TORNADO DRIZZLE HUMID BLIZZARD MONSOON CLOUDY THUNDER'}};
 const HUES=[210,38,140,330,270,12,180,95,300,60];
-const DIRS={easy:[[0,1],[1,0]],normal:[[0,1],[1,0],[1,1],[-1,1]],hard:[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]]};
-function wsGen(theme,diff){if(!THEMES[theme])theme='plane';const N=10,dirs=DIRS[diff],g=Array(N*N).fill(''),placed=[],used=dirs.map(()=>0);
-  const pool=shuffle(THEMES[theme].w.split(' ').filter(x=>x.length<=N)).slice(0,12).sort((a,b)=>b.length-a.length);
-  for(const w of pool){if(placed.length>=8)break;let best=null,bs=-1e9;
-    dirs.forEach(([dr,dc],di)=>{for(let r0=0;r0<N;r0++)for(let c0=0;c0<N;c0++){const re=r0+dr*(w.length-1),ce=c0+dc*(w.length-1);if(re<0||re>=N||ce<0||ce>=N)continue;
+const DIRS={easy:[[0,1],[1,0],[1,1]],normal:[[0,1],[1,0],[1,1],[-1,1]],hard:[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]]};
+// Words are placed to cross each other wherever the letters allow, and diagonals get a boost.
+function wsTry(theme,diff){const N=10,dirs=DIRS[diff],g=Array(N*N).fill(''),placed=[],used=dirs.map(()=>0);
+  const pool=shuffle(THEMES[theme].w.split(' ').filter(x=>x.length<=N)).slice(0,13).sort((a,b)=>b.length-a.length);
+  for(const w of pool){if(placed.length>=8)break;let bestX=null,bx=-1e9,bestA=null,ba=-1e9;
+    dirs.forEach(([dr,dc],di)=>{const diag=dr!==0&&dc!==0;for(let r0=0;r0<N;r0++)for(let c0=0;c0<N;c0++){const re=r0+dr*(w.length-1),ce=c0+dc*(w.length-1);if(re<0||re>=N||ce<0||ce>=N)continue;
       let ok=true,ov=0;const cells=[];for(let k=0;k<w.length;k++){const i=(r0+dr*k)*N+c0+dc*k;if(g[i]){if(g[i]!==w[k]){ok=false;break}ov++}cells.push(i)}
-      if(!ok||ov===w.length)continue;
-      const sc=ov*6-used[di]*9+Math.random()*4;if(sc>bs){bs=sc;best={cells,di}}}});
-    if(!best)continue;best.cells.forEach((i,k)=>g[i]=w[k]);used[best.di]++;placed.push({w,cells:best.cells,f:-1})}
-  const AL='AABCDEEEFGHIIKLMNOOPRRSSTTUWY';for(let i=0;i<g.length;i++)if(!g[i])g[i]=AL[rand(AL.length)];
-  return{theme,diff,g,words:placed.sort((a,b)=>a.w.localeCompare(b.w)),done:false,time:0}}
+      if(!ok||ov===w.length)continue;const sc=ov*12-used[di]*7+(diag?7:0)+Math.random()*5;
+      if(ov>0&&sc>bx){bx=sc;bestX={cells,di}}if(sc>ba){ba=sc;bestA={cells,di}}}});
+    const best=placed.length&&bestX?bestX:bestA;if(!best)continue;best.cells.forEach((i,k)=>g[i]=w[k]);used[best.di]++;placed.push({w,cells:best.cells,f:-1})}
+  const seen={};placed.forEach(p=>p.cells.forEach(i=>seen[i]=(seen[i]||0)+1));
+  const cross=Object.values(seen).filter(v=>v>1).length,diags=placed.filter(p=>{const d=p.cells[1]-p.cells[0];return d===11||d===9||d===-9||d===-11}).length;
+  return{g,placed,cross,diags}}
+function wsGen(theme,diff){if(!THEMES[theme])theme='plane';const N=10;let best=null,bs=-1;
+  for(let t=0;t<24;t++){const r=wsTry(theme,diff),sc=r.cross*3+r.diags*4+r.placed.length*10;if(sc>bs){bs=sc;best=r}if(r.placed.length>=8&&r.cross>=(diff==='easy'?3:4)&&r.diags>=(diff==='easy'?2:3))break}
+  const g=best.g,AL='AABCDEEEFGHIIKLMNOOPRRSSTTUWY';for(let i=0;i<g.length;i++)if(!g[i])g[i]=AL[rand(AL.length)];
+  return{theme,diff,g,words:best.placed.sort((a,b)=>a.w.localeCompare(b.w)),done:false,time:0}}
 function WordSearch(){
   let W=LS.get('ws',null);if(W&&(!W.g||!THEMES[W.theme]))W=null;
   let diff=(W&&W.diff)||LS.get('wsdiff','normal'),tm=null;
@@ -696,30 +702,53 @@ function WordSearch(){
   function picker(){clearInterval(tm);W=null;LS.set('ws',null);setTop('Word Search',null);
     app.innerHTML=`<div class="row"><b class="pick">Pick a theme</b>${segHTML()}</div><div class="themes" id="th">${Object.entries(THEMES).map(([k,t])=>`<button class="theme" data-k="${k}" style="--h:${t.h}"><b>${t.n}</b><span>${t.d}</span></button>`).join('')}<button class="theme any" data-k="random"><b>Surprise me</b><span>Any theme</span></button></div>`;
     $('#wd').onclick=e=>{const b=e.target.closest('button');if(!b)return;diff=b.dataset.d;LS.set('wsdiff',diff);$('#wd').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
-    $('#th').onclick=e=>{const b=e.target.closest('.theme');if(!b)return;let k=b.dataset.k;if(k==='random'){const ks=Object.keys(THEMES);k=ks[rand(ks.length)]}W=wsGen(k,diff);save();game()}}
-  function game(){const T=THEMES[W.theme];setTop('Word Search',picker,'Themes');
+    $('#th').onclick=e=>{const b=e.target.closest('.theme');if(!b)return;let k=b.dataset.k;if(k==='random'){const ks=Object.keys(THEMES);k=ks[rand(ks.length)]}W=wsGen(k,diff);save();game(true)}}
+  function game(fresh){const T=THEMES[W.theme];setTop('Word Search',picker,'Themes');
     app.innerHTML=`<div class="tban" style="--h:${T.h}"><b>${T.n}</b><span>${T.d} · ${cap(W.diff)}</span><em id="wm"></em></div><div class="wb" id="wb"></div><div class="wl" id="wl"></div><p class="hint">Drag across a word, or tap its first letter then its last.</p>`;
     const wb=$('#wb'),wl=$('#wl'),wm=$('#wm');
-    let start=-1,anchor=-1,line=[];
+    let start=-1,anchor=-1,line=[],cur=null,tgt=null,raf=0;
     const nfound=()=>W.words.filter(x=>x.f>=0).length;
     const meta=()=>{wm.innerHTML=`${nfound()}/${W.words.length}<br>${fmt(W.time)}`};
-    function build(){const fm={};W.words.filter(x=>x.f>=0).sort((a,b)=>a.f-b.f).forEach(x=>x.cells.forEach(i=>fm[i]=x.f));
-      wb.innerHTML=W.g.map((ch,i)=>`<div class="wc${i in fm?' f':''}" data-i="${i}"${i in fm?` style="--h:${HUES[fm[i]%HUES.length]}"`:''}>${ch}</div>`).join('');
-      wl.innerHTML=W.words.map(x=>`<span class="${x.f>=0?'got':''}" style="--h:${HUES[Math.max(0,x.f)%HUES.length]}">${x.w}</span>`).join('');meta()}
+    const cells=()=>wb.querySelectorAll('.wc');
+    const geo=()=>{const br=wb.getBoundingClientRect(),cs=cells(),r0=cs[0].getBoundingClientRect();return{br,cw:r0.width,c:i=>{const r=cs[i].getBoundingClientRect();return[r.left-br.left+r.width/2,r.top-br.top+r.height/2]}}};
+    const hue=f=>HUES[f%HUES.length];
+    function lines(newW){const G=geo(),sv=wb.querySelector('.wov');sv.setAttribute('width',G.br.width);sv.setAttribute('height',G.br.height);
+      sv.innerHTML=W.words.filter(x=>x.f>=0).map(x=>{const[a,b]=[G.c(x.cells[0]),G.c(x.cells[x.cells.length-1])];return`<line data-w="${x.w}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="hsl(${hue(x.f)} 85% 60%)" stroke-opacity=".6" stroke-width="${G.cw*.8}" stroke-linecap="round"/>`}).join('')+
+        `<line id="wsel" stroke="#f4b63f" stroke-opacity=".8" stroke-width="${G.cw*.8}" stroke-linecap="round" visibility="hidden"/>`;
+      if(newW&&!RM){const ln=sv.querySelector(`[data-w="${newW.w}"]`),L=Math.hypot(ln.x2.baseVal.value-ln.x1.baseVal.value,ln.y2.baseVal.value-ln.y1.baseVal.value)+.01;
+        ln.style.strokeDasharray=L;ln.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:280+newW.cells.length*25,easing:'cubic-bezier(.3,.8,.3,1)'});
+        newW.cells.forEach((i,k)=>anim(cells()[i],[{transform:'scale(1)'},{transform:'scale(1.4) translateY(-3px)'},{transform:'scale(1)'}],{duration:340,delay:80+k*45,easing:'ease-out'}))}}
+    function build(newW){const fm={};W.words.filter(x=>x.f>=0).forEach(x=>x.cells.forEach(i=>fm[i]=1));
+      wb.innerHTML=`<svg class="wov" aria-hidden="true"></svg>`+W.g.map((ch,i)=>`<div class="wc${i in fm?' f':''}" data-i="${i}">${ch}</div>`).join('');
+      wl.innerHTML=W.words.map(x=>`<span class="${x.f>=0?'got':''}" data-w="${x.w}" style="--h:${hue(Math.max(0,x.f))}">${x.w}</span>`).join('');meta();lines(newW);
+      if(newW){const chip=wl.querySelector(`[data-w="${newW.w}"]`);anim(chip,[{transform:'scale(1.3)',filter:'blur(2px)'},{transform:'scale(1)',filter:'blur(0)'}],{duration:SPR.pop.d,easing:SPR.pop.e})}}
     function lineOf(a,b){const r1=a/10|0,c1=a%10,dr=(b/10|0)-r1,dc=b%10-c1;if(dr&&dc&&Math.abs(dr)!==Math.abs(dc))return null;const n=Math.max(Math.abs(dr),Math.abs(dc)),sr=Math.sign(dr),sc=Math.sign(dc),o=[];for(let k=0;k<=n;k++)o.push((r1+sr*k)*10+c1+sc*k);return o}
-    function paint(){const on=new Set(line);if(anchor>=0)on.add(anchor);wb.querySelectorAll('.wc').forEach(c=>c.classList.toggle('on',on.has(+c.dataset.i)))}
-    function check(cells){if(!cells||cells.length<2)return;const key=cells.join(),rev=cells.slice().reverse().join();
+    // live marker: its end glides toward the snapped cell under your finger
+    function sel(show){const s=wb.querySelector('#wsel');if(!s)return;if(!show){s.setAttribute('visibility','hidden');cancelAnimationFrame(raf);raf=0;return}
+      const G=geo(),a=G.c(line[0]??anchor),b=G.c(line[line.length-1]??anchor);tgt=b;if(!cur)cur=a.slice();s.setAttribute('x1',a[0]);s.setAttribute('y1',a[1]);s.setAttribute('visibility','visible');
+      if(!raf){const step=()=>{cur[0]+=(tgt[0]-cur[0])*.38;cur[1]+=(tgt[1]-cur[1])*.38;s.setAttribute('x2',cur[0]);s.setAttribute('y2',cur[1]);raf=Math.hypot(tgt[0]-cur[0],tgt[1]-cur[1])>.3?requestAnimationFrame(step):0;if(!raf){s.setAttribute('x2',tgt[0]);s.setAttribute('y2',tgt[1])}};raf=requestAnimationFrame(step)}}
+    function miss(){const s=wb.querySelector('#wsel');if(s&&!RM){const c=s.cloneNode();c.removeAttribute('id');s.parentNode.appendChild(c);c.animate([{opacity:1},{opacity:0}],{duration:260}).onfinish=()=>c.remove()}shakeEl(wb,4);buzz('bad')}
+    function check(cells_){if(!cells_||cells_.length<2)return miss();const key=cells_.join(),rev=cells_.slice().reverse().join();
       const hit=W.words.find(x=>x.f<0&&(x.cells.join()===key||x.cells.join()===rev));
-      if(!hit){buzz('bad');shakeEl(wb,4);return}hit.f=nfound();save();build();toast(hit.w);buzz('ok');
-      if(nfound()===W.words.length){W.done=true;save();buzz('win');const s=LS.get('wsstats',{w:0});s.w++;LS.set('wsstats',s);
-        later(()=>showModal(`<h2>All found!</h2><p>${T.n} · ${cap(W.diff)} in ${fmt(W.time)}.</p><button class="btn" data-m="a">Same theme again</button><button class="btn alt" data-m="p">Pick a new theme</button>`,{a:()=>{closeModal();W=wsGen(W.theme,W.diff);save();game()},p:()=>{closeModal();picker()}}),500)}}
+      if(!hit)return miss();hit.f=nfound();save();build(hit);toast(hit.w);buzz('ok');
+      if(nfound()===W.words.length){W.done=true;save();buzz('win');confetti(80);const s=LS.get('wsstats',{w:0});s.w++;LS.set('wsstats',s);
+        wb.querySelectorAll('.wov line').forEach((l,k)=>l.animate([{strokeOpacity:.6},{strokeOpacity:.95},{strokeOpacity:.6}],{duration:600,delay:k*60}));
+        later(()=>showModal(`<h2>All found!</h2><p>${T.n} · ${cap(W.diff)} in ${fmt(W.time)}.</p><button class="btn" data-m="a">Same theme again</button><button class="btn alt" data-m="p">Pick a new theme</button>`,{a:()=>{closeModal();W=wsGen(W.theme,W.diff);save();game(true)},p:()=>{closeModal();picker()}}),900)}}
     const cellAt=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);const c=el&&el.closest&&el.closest('.wc');return c?+c.dataset.i:-1};
-    wb.addEventListener('pointerdown',e=>{const i=cellAt(e);if(i<0||W.done)return;e.preventDefault();start=i;line=[i];buzz('tap');try{wb.setPointerCapture(e.pointerId)}catch(_){}paint()});
-    wb.addEventListener('pointermove',e=>{if(start<0)return;const i=cellAt(e);if(i<0)return;const L=lineOf(start,i);if(L&&L.length!==line.length){line=L;paint()}});
-    const up=()=>{if(start<0)return;if(line.length===1){if(anchor>=0&&anchor!==start){check(lineOf(anchor,start));anchor=-1}else anchor=anchor===start?-1:start}else{check(line);anchor=-1}start=-1;line=[];paint()};
+    wb.addEventListener('pointerdown',e=>{const i=cellAt(e);if(i<0||W.done)return;e.preventDefault();start=i;line=[i];cur=null;buzz('tap');try{wb.setPointerCapture(e.pointerId)}catch(_){}sel(true);
+      anim(wb.querySelector('#wsel'),[{strokeOpacity:0},{strokeOpacity:.8}],{duration:120})});
+    wb.addEventListener('pointermove',e=>{if(start<0)return;const i=cellAt(e);if(i<0)return;const L=lineOf(start,i);if(L&&L.length!==line.length){line=L;sel(true);if(L.length>1)buzz('tap')}});
+    const up=()=>{if(start<0)return;if(line.length===1){if(anchor>=0&&anchor!==start){line=lineOf(anchor,start)||[];const L=line;start=-1;if(L.length){sel(true);later(()=>{check(L);sel(false);line=[]},180)}else{miss();sel(false)}anchor=-1;return}
+        anchor=anchor===start?-1:start;start=-1;line=anchor>=0?[anchor]:[];if(anchor<0)sel(false);return}
+      const L=line;start=-1;anchor=-1;check(L);sel(false);line=[]};
     wb.addEventListener('pointerup',up);wb.addEventListener('pointercancel',up);
+    const rs=()=>lines();addEventListener('resize',rs);
     clearInterval(tm);tm=setInterval(()=>{if(W&&!W.done&&!document.hidden&&modal.hidden){W.time++;meta();if(W.time%5===0)save()}},1000);
-    build()}
+    cleanup=()=>{clearInterval(tm);cancelAnimationFrame(raf);removeEventListener('resize',rs);if(W)save()};
+    build();
+    if(fresh&&!RM){cells().forEach((c,i)=>anim(c,[{opacity:0,transform:'translateY(-16px) scale(.5) rotate(-12deg)'},{opacity:1,transform:'none'}],{duration:SPR.pop.d,easing:SPR.pop.e,delay:((i/10|0)+i%10)*24,fill:'backwards'}));
+      wl.querySelectorAll('span').forEach((s,k)=>anim(s,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:SPR.snap.d,easing:SPR.snap.e,delay:420+k*40,fill:'backwards'}))}}
+
   if(W&&!W.done)game();else picker();
 }
 
