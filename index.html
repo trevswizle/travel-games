@@ -436,7 +436,9 @@ const shakeEl=(el,a=8)=>anim(el,{transform:[0,a,-a*.78,a*.55,-a*.34,a*.16,0].map
 /* ---------- HAPTICS ---------- */
 let HAP=LS.get('hap',true),swEl=null;
 const HP={tap:8,ok:[14,50,14],bad:[50,40,50],win:[20,60,20,60,90]};
-function tick(){if(!swEl){swEl=document.createElement('label');swEl.setAttribute('aria-hidden','true');swEl.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';swEl.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(swEl)}swEl.click()}
+// iPhone haptics work by tapping a hidden switch, which steals focus and closes the keyboard; skip it while someone is typing
+const typing=()=>{const a=document.activeElement;return !!a&&(a.tagName==='TEXTAREA'||a.isContentEditable||a.tagName==='INPUT'&&!/^(checkbox|radio|button|submit|range|color|file)$/i.test(a.type))};
+function tick(){if(typing())return;if(!swEl){swEl=document.createElement('label');swEl.setAttribute('aria-hidden','true');swEl.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';swEl.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(swEl)}swEl.click()}
 function buzz(k='tap'){if(!HAP)return;const p=HP[k]||8;try{if(navigator.vibrate&&navigator.vibrate(p))return}catch(e){}
   try{tick();if(Array.isArray(p))for(let i=1;i<Math.ceil(p.length/2);i++)setTimeout(tick,i*110)}catch(e){}}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('button,a,.h');if(t&&!t.dataset.quiet&&!t.classList.contains('hold'))buzz('tap')},true);
@@ -1936,6 +1938,8 @@ function DeepCuts(){const ROUND=20,N=5;let raf=0,run=null;
      <div class="dcm" id="dcm">One answer. The rarer it is, the more it’s worth.</div><div id="dcr"></div></div>`;
     const inp=$('#dci'),bar=$('#dcbar'),num=$('#dcn'),msg=$('#dcm'),q=$('.dcq');anim(q,[{transform:'translateY(14px) scale(.97)',opacity:0,filter:'blur(6px)'},{transform:'none',opacity:1,filter:'blur(0)'}],{duration:SPR.pop.d,easing:SPR.pop.e});
     setTimeout(()=>inp.focus(),60);
+    // keep the keyboard up: pressing Go must not move focus off the text box
+    $('#dcgo').addEventListener('mousedown',e=>e.preventDefault());
     const tick=()=>{if(over)return;left=Math.max(0,ROUND-(performance.now()-t0)/1000);bar.style.transform=`scaleX(${left/ROUND})`;const s=Math.ceil(left);if(num.textContent!=String(s)){num.textContent=s;if(s<=5&&s>0){buzz('tap');num.classList.add('hot')}}
       if(left<=0)return end(null);raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
     $('#dcf').onsubmit=e=>{e.preventDefault();if(over)return;const v=inp.value.trim();if(!v)return;const m=dcMatch(p,v);tries++;
