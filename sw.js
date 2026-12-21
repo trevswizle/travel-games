@@ -1,7 +1,7 @@
 // Travel Games offline support.
 // The page itself is network-first: with internet you always get the newest version,
 // in airplane mode it falls back to the saved copy. Icons and other files are cache-first.
-const CACHE = 'travel-games-v26';
+const CACHE = 'travel-games-v27';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

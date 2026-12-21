@@ -67,6 +67,8 @@ html.lock,html.lock body{touch-action:none;overscroll-behavior:none;-webkit-user
 .dcx{display:grid;gap:8px;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.dcx div{display:grid;gap:2px}.dcx small{font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}.dcx span{font-weight:700}
 .dcz{display:grid;justify-items:center;gap:2px;padding:20px;background:var(--card);border:2px solid var(--ink);border-radius:22px;box-shadow:0 5px 0 var(--ink)}.dcz small{font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}.dcz b{font:700 64px/1 var(--disp);font-variant-numeric:tabular-nums}.dcz span{color:var(--ink2);font-weight:700}.dcsq{font-size:28px;letter-spacing:4px;margin-top:8px}
 .dcrows{display:grid;gap:6px}.dcrow{display:flex;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}.dcrow span{color:var(--ink2);min-width:0}.dcrow b{text-align:right;max-width:46%;flex:none;overflow-wrap:anywhere}
+.dcmorph{position:fixed;z-index:92;display:grid;place-items:center;box-sizing:border-box;padding:0 14px;border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:0 0 0 2px #1f1d1a;font:600 19px/1 var(--disp);white-space:nowrap;overflow:hidden;pointer-events:none}
+.dcmorph span{grid-area:1/1;max-width:100%;overflow:hidden;text-overflow:ellipsis}.dcmorph .a{justify-self:start;font-family:inherit}.dcmorph .b{opacity:0;font-weight:700}
 .dcdrop{position:fixed;left:0;top:0;z-index:90;touch-action:none;cursor:pointer}
 
 html.lock main{touch-action:none}.strip,.stage,#cv{touch-action:none}
@@ -1899,7 +1901,7 @@ function dcDrop(o){if(dcDropKill)dcDropKill();
   // surfaces the answer can land on (token bottom): roof, top of floor 6, lobby floor, subway platform
   const target=[0,6*F,S,P][tier],slabs=[];for(let k=0;k<=N;k++)slabs.push({y:k*F,broken:false,k});
   const hsh=(a,b)=>{let h=(a*374761393+b*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296};
-  let y=-H*.95,v=0,camY=y-H*.42,shake=0,landed=0,t0=performance.now(),last=t0,raf=0,done=false,fade=0,trainX=-2;
+  let y=-H*.95,v=0,camY=y-H*.42,shake=0,landed=0,t0=performance.now(),last=t0,raf=0,done=false,fade=0,trainX=-2,hold=!!o.from;
   const parts=[],streaks=Array.from({length:14},()=>({x:Math.random(),y:Math.random(),l:.3+Math.random()*.7}));
   const font=(w,s)=>`${w} ${s}px ${DISP}`;
   function boom(wy,n,col,sp){for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.6;parts.push({x:W/2+(Math.random()-.5)*60,y:wy,vx:Math.cos(a)*sp*(.4+Math.random()),vy:Math.sin(a)*sp*(.4+Math.random()),r:Math.random()*6,vr:(Math.random()-.5)*12,s:3+Math.random()*6,col,l:1})}}
@@ -1947,12 +1949,12 @@ function dcDrop(o){if(dcDropKill)dcDropKill();
   function token(sy){const sp=Math.min(1,v/2300),k=landed?Math.min(1,(performance.now()-landed)/260):1,sq=landed?1-.35*Math.sin(k*Math.PI)*(1-k*.4):1;
     c.save();c.translate(W/2,sy);c.scale(landed?1+(1-sq)*.9:1-sp*.08,landed?sq:1+sp*.35);c.font=font(700,22);const tw=Math.min(W*.8,c.measureText(o.text).width+34);
     c.fillStyle='#1f1d1a';rr(c,-tw/2,-TK-2,tw,TK*2+6,TK);c.fill();c.fillStyle=o.col;rr(c,-tw/2,-TK-4,tw,TK*2,TK);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(o.text,0,-4,tw-24);c.restore()}
-  function frame(now){if(done)return;fit();const dt=Math.min(.033,(now-last)/1000);last=now;step(dt);
+  function frame(now){if(done)return;fit();const dt=Math.min(.033,(now-last)/1000);last=now;if(!hold)step(dt);
     c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);c.save();if(shake>0)c.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);c.translate(0,-camY);
     if(camY<0)sky();floors(camY,camY+H);if(camY<40&&camY+H>-200)roof();for(const s of slabs)if(s.y>camY-60&&s.y<camY+H+60)slab(s);if(camY+H>S)under();
     if(landed){const k=Math.min(1,(now-landed)/650);c.fillStyle=o.col;c.globalAlpha=.22*(1-k)*(1-k);c.fillRect(0,camY-20,W,H+40);c.globalAlpha=1}
     for(const p of parts){c.save();c.globalAlpha=Math.max(0,p.l);c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.col;c.fillRect(-p.s/2,-p.s/2,p.s,p.s);c.restore()}
-    token(y-TK);c.restore();
+    if(!hold)token(y-TK);c.restore();
     // speed lines while falling fast
     const sp=landed?0:Math.max(0,(v-700)/1600);if(sp>0){c.strokeStyle=`rgba(255,255,255,${(.55*sp).toFixed(2)})`;c.lineWidth=2;for(const s of streaks){s.y-=dt*(2+s.l*3)*sp;if(s.y<-.3)s.y=1.1;const sx=s.x<.5?s.x*W*.5:W-(1-s.x)*W*.5;c.beginPath();c.moveTo(sx,s.y*H);c.lineTo(sx,s.y*H+s.l*H*.25*sp);c.stroke()}}
     if(landed){const k=Math.min(1,(now-landed)/380),e=1-Math.pow(1-k,3);c.save();c.globalAlpha=e;c.textAlign='center';c.lineJoin='round';c.font=font(700,Math.round(54*(.7+.3*e)));c.lineWidth=8;c.strokeStyle='#1f1d1a';c.strokeText(o.name.toUpperCase(),W/2,H*.2);c.shadowColor=o.col;c.shadowBlur=18;c.fillStyle=o.col;c.fillText(o.name.toUpperCase(),W/2,H*.2);c.shadowBlur=0;
@@ -1961,8 +1963,25 @@ function dcDrop(o){if(dcDropKill)dcDropKill();
     if(fade>0){fade=Math.min(1,fade+dt*4);cv.style.opacity=1-fade;if(fade>=1)return finish()}
     if(landed&&!fade&&now-landed>(tier===3?2600:1900))fade=.01;raf=requestAnimationFrame(frame)}
   function finish(){if(done)return;done=true;cancelAnimationFrame(raf);cv.remove();dcDropKill=null;o.done&&o.done()}
-  cv.addEventListener('pointerdown',e=>{e.preventDefault();if(!landed){y=target-1;v=2300}else if(!fade)fade=.01});
-  dcDropKill=()=>{done=true;cancelAnimationFrame(raf);cv.remove();dcDropKill=null};
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();if(hold)return;if(!landed){y=target-1;v=2300}else if(!fade)fade=.01});
+  // the text box you typed in becomes the falling answer: it lifts off the page, flies to the drop point,
+  // rounds into the coloured pill and swaps your typing for the answer's name, then the fall begins
+  let morph=null;
+  if(o.from){const r=o.from.rect;c.font=font(700,22);const tw=Math.min(W*.8,c.measureText(o.text).width+34),th=TK*2,tl=W/2-tw/2,tt=H*.42-TK*2-4,dur=RM?0:560;
+    morph=document.createElement('div');morph.className='dcmorph';morph.innerHTML=`<span class="a">${o.from.typed.replace(/[&<>]/g,'')}</span><span class="b">${o.text.replace(/[&<>]/g,'')}</span>`;
+    morph.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.appendChild(morph);o.from.el&&(o.from.el.style.color='transparent');
+    cv.style.opacity=0;cv.animate&&cv.animate([{opacity:0},{opacity:1}],{duration:dur*.7,delay:dur*.15,fill:'forwards',easing:'ease-out'});
+    const fin=()=>{cv.style.opacity=1;morph&&morph.remove();morph=null;hold=false;t0=last=performance.now()};
+    if(!morph.animate||!dur)return void(fin(),raf=requestAnimationFrame(frame));
+    const st=getComputedStyle(morph),bg0=st.backgroundColor,fg0=st.color;
+    morph.animate([{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'14px',background:bg0,color:fg0,fontSize:'19px',transform:'scale(1)',boxShadow:'0 0 0 2px #1f1d1a, 0 0 0 #1f1d1a'},
+      {transform:'scale(1.07) translateY(-6px)',boxShadow:'0 0 0 2px #1f1d1a, 0 14px 24px rgba(0,0,0,.25)',offset:.25},
+      {left:tl+'px',top:tt+'px',width:tw+'px',height:th+'px',borderRadius:TK+'px',background:o.col,color:'#fff',fontSize:'22px',transform:'scale(1)',boxShadow:'0 0 0 0 #1f1d1a, 0 4px 0 #1f1d1a'}],
+      {duration:dur,easing:'cubic-bezier(.3,.7,.2,1)',fill:'forwards'});
+    morph.querySelector('.a').animate([{opacity:1,filter:'blur(0)'},{opacity:0,filter:'blur(4px)'}],{duration:dur*.35,delay:dur*.35,fill:'forwards'});
+    morph.querySelector('.b').animate([{opacity:0,filter:'blur(4px)'},{opacity:1,filter:'blur(0)'}],{duration:dur*.35,delay:dur*.5,fill:'forwards'});
+    setTimeout(fin,dur+30)}
+  dcDropKill=()=>{done=true;cancelAnimationFrame(raf);cv.remove();if(morph)morph.remove();dcDropKill=null};
   raf=requestAnimationFrame(frame)}
 
 function DeepCuts(){const ROUND=20,N=5;let raf=0,run=null;
@@ -1993,7 +2012,7 @@ function DeepCuts(){const ROUND=20,N=5;let raf=0,run=null;
     $('#dcf').onsubmit=e=>{e.preventDefault();if(over)return;const v=inp.value.trim();if(!v)return;const m=dcMatch(p,v);tries++;
       if(!m){shakeEl($('#dcf'),8);buzz('bad');msg.innerHTML=`<b>“${esc(v)}”</b> isn’t on our list. Try another!`;inp.select();return}
       end(m,v)};
-    function end(m,typed){over=true;stop();inp.blur();inp.disabled=true;$('#dcgo').disabled=true;
+    function end(m,typed){over=true;stop();const fromRect=inp.getBoundingClientRect();if(!(m&&!RM))inp.blur();inp.disabled=true;$('#dcgo').disabled=true;
       const tier=m?DC_TIERS[m.tier]:null,bonus=m?Math.round(tier.p*.5*left/ROUND):0,pts=m?tier.p+bonus:0;run.score+=pts;run.rows.push(m?{q:p.q,a:m.show,tier:m.tier,pts}:{q:p.q,miss:1});
       const E=dcEntries(p),pick=t=>{const xs=E.filter(e=>e.tier===t&&(!m||e.show!==m.show));return xs.length?xs[rand(xs.length)].show:null},deep=[...new Set([pick(3),pick(3),pick(2)].filter(Boolean))].slice(0,2),top=E.filter(e=>e.tier===0).slice(0,2).map(e=>e.show);
       msg.innerHTML='';
@@ -2002,9 +2021,9 @@ function DeepCuts(){const ROUND=20,N=5;let raf=0,run=null;
       $('#dcr').innerHTML=`<div class="dcv${m?'':' miss'}" style="--tc:${tier?tier.c:'#8d8a84'}"><span class="dcb">${m?tier.n:'Time’s up'}</span><b>${m?esc(cap(m.show)):'No answer'}</b><em>${ptsTxt}</em></div>
         <div class="dcx"><div><small>Most people say</small><span>${top.map(cap).join(', ')}</span></div>${deep.length?`<div><small>Deeper cuts</small><span>${deep.map(cap).join(', ')}</span></div>`:''}</div>
         <button class="btn" id="dcnx">${run.i+1<N?'Next prompt':'See results'}</button>`;
-      const showCard=()=>{const v=$('.dcv');if(!v)return;anim(v,[{transform:'scale(.6)',opacity:0,filter:'blur(6px)'},{transform:'scale(1.06)',opacity:1,filter:'blur(0)',offset:.6},{transform:'scale(1)'}],{duration:SPR.pop.d+80,easing:'ease-out'});
+      const showCard=()=>{const rr2=$('#dcr');if(rr2)rr2.style.visibility='';const v=$('.dcv');if(!v)return;anim(v,[{transform:'scale(.6)',opacity:0,filter:'blur(6px)'},{transform:'scale(1.06)',opacity:1,filter:'blur(0)',offset:.6},{transform:'scale(1)'}],{duration:SPR.pop.d+80,easing:'ease-out'});
         anim($('.dcx'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:320,delay:160,fill:'backwards',easing:'ease-out'});try{v.scrollIntoView({block:'center'})}catch(e){}};
-      if(m&&!RM)dcDrop({tier:m.tier,text:cap(m.show),col:tier.c,name:tier.n,pts:ptsTxt,done:showCard});
+      if(m&&!RM){$('#dcr').style.visibility='hidden';dcDrop({tier:m.tier,text:cap(m.show),col:tier.c,name:tier.n,pts:ptsTxt,done:showCard,from:{rect:fromRect,typed:typed||m.show,el:inp}});setTimeout(()=>inp.blur(),620)}
       else{showCard();buzz(m?(m.tier===3?'win':'ok'):'bad');if(m&&m.tier===3)confetti(70)}
       swap($('.dcs'),run.score+' pts');
       $('#dcnx').onclick=()=>{run.i++;run.i<N?round():finish()}}}
