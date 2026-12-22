@@ -70,6 +70,8 @@ html.lock,html.lock body{touch-action:none;overscroll-behavior:none;-webkit-user
 .dcrows{display:grid;gap:6px}.dcrow{display:flex;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}.dcrow span{color:var(--ink2);min-width:0}.dcrow b{text-align:right;max-width:46%;flex:none;overflow-wrap:anywhere}
 .dcmorph{position:fixed;z-index:92;display:grid;place-items:center;box-sizing:border-box;padding:0 14px;border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:0 0 0 2px #1f1d1a;font:600 19px/1 var(--disp);white-space:nowrap;overflow:hidden;pointer-events:none}
 .dcmorph span{grid-area:1/1;max-width:100%;overflow:hidden;text-overflow:ellipsis}.dcmorph .a{justify-self:start;font-family:inherit}.dcmorph .b{opacity:0;font-weight:700}
+.dcmp{display:flex;align-items:center;gap:10px;min-height:20px}.dcmp .dcm{flex:1;min-width:0;text-align:left;padding-left:4px;line-height:1.3;overflow-wrap:anywhere}
+.dcpass{flex:none;min-width:76px;height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:14px;background:none;color:var(--ink);font:700 17px/1 var(--disp);letter-spacing:.03em;text-transform:uppercase;cursor:pointer;transition:transform .12s}.dcpass:active{transform:scale(.95)}.dcpass[hidden]{display:none}
 .dcmiss{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;margin-top:4px;padding:0 16px;border:1px dashed var(--ink2);border-radius:14px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:transform .12s}.dcmiss:active{transform:scale(.98)}.dcmiss b{font:700 18px/1.1 var(--disp)}.dcmiss span{color:var(--ink2);font-size:14px;font-weight:700}
 .dctry{display:grid;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px 6px}.dctry small{font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}.dctry div{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px}.dctry div+div{border-top:1px solid var(--line)}.dctry span{min-width:0;overflow-wrap:anywhere;font-weight:700}
 .dctry button{flex:none;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font:700 15px/1 var(--disp);cursor:pointer;transition:transform .12s}.dctry button:active{transform:scale(.95)}.dctry button:disabled{background:#8a5cd6;color:#fff;border-color:#1f1d1a}
@@ -2036,7 +2038,7 @@ function DeepCuts(){const ROUND=20,N=5;let raf=0,run=null,open=true;dcDbOpen();
     app.innerHTML=`<div class="dc"><div class="dcp"><span>${run.i+1} / ${run.qs.length}</span><span class="dcs">${run.score} pts</span></div>
      <div class="dcq" style="--cc:${cat.col}"><small>${icon(cat,16)} ${cat.short||cat.n}</small><h2>${p.q}</h2><div class="dct"><i id="dcbar"></i></div><span class="dcn" id="dcn">${ROUND}</span></div>
      <form class="dcf" id="dcf" autocomplete="off"><input id="dci" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Your rarest answer…" maxlength="60"><button class="btn" id="dcgo">Go</button></form>
-     <div class="dcm" id="dcm">One answer. The rarer it is, the more it’s worth.</div><div id="dcr"></div></div>`;
+     <div class="dcmp"><div class="dcm" id="dcm">One answer. The rarer it is, the more it’s worth.</div><button class="dcpass" id="dcpass" type="button">Pass</button></div><div id="dcr"></div></div>`;
     const inp=$('#dci'),bar=$('#dcbar'),num=$('#dcn'),msg=$('#dcm'),q=$('.dcq');anim(q,[{transform:'translateY(14px) scale(.97)',opacity:0,filter:'blur(6px)'},{transform:'none',opacity:1,filter:'blur(0)'}],{duration:SPR.pop.d,easing:SPR.pop.e});
     setTimeout(()=>inp.focus(),60);
     // keep the keyboard up: pressing Go must not move focus off the text box
@@ -2047,22 +2049,24 @@ function DeepCuts(){const ROUND=20,N=5;let raf=0,run=null,open=true;dcDbOpen();
       if(!m){shakeEl($('#dcf'),8);buzz('bad');const fits=!p.w||p.w(v.toLowerCase().replace(/[^a-z]/g,''));msg.innerHTML=`<b>“${esc(v)}”</b> ${!fits?'doesn’t fit this one':p.w?'isn’t in our dictionary':'isn’t on our list'}. Try another!`;
         if(fits&&dcPlain(v).length>2&&!misses.some(x=>dcPlain(x)===dcPlain(v)))misses.push(v);inp.select();return}
       end(m,v)};
-    function end(m,typed){over=true;stop();const fromRect=inp.getBoundingClientRect();if(!(m&&!RM))inp.blur();inp.disabled=true;$('#dcgo').disabled=true;
-      const tier=m?DC_TIERS[m.tier]:null,bonus=m?Math.round(tier.p*.5*left/ROUND):0,pts=m?tier.p+bonus:0;run.score+=pts;run.rows.push(m?{q:p.q,a:m.show,tier:m.tier,pts}:{q:p.q,miss:1});
+    // Pass: give up on this prompt now, for no points, and see the answers
+    $('#dcpass').onclick=()=>{if(!over)end(null,'',true)};
+    function end(m,typed,passed){over=true;stop();$('#dcpass').hidden=true;const fromRect=inp.getBoundingClientRect();if(!(m&&!RM))inp.blur();inp.disabled=true;$('#dcgo').disabled=true;
+      const tier=m?DC_TIERS[m.tier]:null,bonus=m?Math.round(tier.p*.5*left/ROUND):0,pts=m?tier.p+bonus:0;run.score+=pts;run.rows.push(m?{q:p.q,a:m.show,tier:m.tier,pts}:{q:p.q,miss:1,pass:passed?1:0});
       // log what we turned down, except slips of the answer that then went in
       const ok=typed?dcPlain(typed):'',kept=misses.filter(x=>{const y=dcPlain(x);return !(ok&&(ok.startsWith(y)||dcLev(y,ok,2)<=(y.length>4?2:1)))});kept.forEach(x=>dcLog.add(cat.id,p.q,x));run.miss+=kept.length;
       const deep=[...dcShow(p,3,p.w?0:2,m&&m.show),...dcShow(p,2,2,m&&m.show)].slice(0,3),top=p.w?dcShow(p,0,2):p._e.filter(e=>e.tier===0).slice(0,2).map(e=>e.show);
       msg.innerHTML='';
       // the reveal: the whole screen falls with your answer (see dcDrop); the page underneath keeps a compact summary
       const ptsTxt=m?`+${tier.p}${bonus?` · +${bonus} speed`:''}`:'0 pts';
-      $('#dcr').innerHTML=`<div class="dcv${m?'':' miss'}" style="--tc:${tier?tier.c:'#8d8a84'}"><span class="dcb">${m?tier.n:'Time’s up'}</span><b>${m?esc(cap(m.show)):'No answer'}</b><em>${ptsTxt}</em></div>
+      $('#dcr').innerHTML=`<div class="dcv${m?'':' miss'}" style="--tc:${tier?tier.c:'#8d8a84'}"><span class="dcb">${m?tier.n:passed?'Passed':'Time’s up'}</span><b>${m?esc(cap(m.show)):'No answer'}</b><em>${ptsTxt}</em></div>
         <div class="dcx"><div><small>Most people say</small><span>${top.map(cap).join(', ')}</span></div>${deep.length?`<div><small>Deeper cuts</small><span>${deep.map(cap).join(', ')}</span></div>`:''}</div>
         ${kept.length?`<div class="dctry"><small>You also tried</small>${kept.slice(0,4).map((x,i)=>`<div><span>${esc(x)}</span><button data-i="${i}">Should count</button></div>`).join('')}</div>`:''}
         <button class="btn" id="dcnx">${run.i+1<run.qs.length?'Next prompt':'See results'}</button>`;
       const showCard=()=>{const nx=run&&run.qs[run.i+1];if(nx)setTimeout(()=>dcPrep(nx[1]),450);const rr2=$('#dcr');if(rr2)rr2.style.visibility='';const v=$('.dcv');if(!v)return;anim(v,[{transform:'scale(.6)',opacity:0,filter:'blur(6px)'},{transform:'scale(1.06)',opacity:1,filter:'blur(0)',offset:.6},{transform:'scale(1)'}],{duration:SPR.pop.d+80,easing:'ease-out'});
         anim($('.dcx'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:320,delay:160,fill:'backwards',easing:'ease-out'});try{v.scrollIntoView({block:'center'})}catch(e){}};
       if(m&&!RM){$('#dcr').style.visibility='hidden';dcDrop({tier:m.tier,text:cap(m.show),col:tier.c,name:tier.n,pts:ptsTxt,done:showCard,from:{rect:fromRect,typed:typed||m.show,el:inp}});setTimeout(()=>inp.blur(),620)}
-      else{showCard();buzz(m?(m.tier===3?'win':'ok'):'bad');if(m&&m.tier===3)confetti(70)}
+      else{showCard();buzz(m?(m.tier===3?'win':'ok'):passed?'tap':'bad');if(m&&m.tier===3)confetti(70)}
       swap($('.dcs'),run.score+' pts');
       // your call: it counts from now on for this prompt, and rescues a round with no answer
       let won=!!m;app.querySelectorAll('.dctry button').forEach(b=>b.onclick=()=>{const a=kept[+b.dataset.i];dcLog.accept(cat,p,a);b.disabled=true;b.textContent='Added';buzz('ok');if(won)return;won=true;
@@ -2072,7 +2076,7 @@ function DeepCuts(){const ROUND=20,N=5;let raf=0,run=null,open=true;dcDbOpen();
     if(run.daily)LS.set('dc_daily',r);else{const k='dc_best_'+run.cat.id;if(r.score>LS.get(k,0)){LS.set(k,r.score);r.nb=1}}results(r,false)}
   function results(r,again){stop();setTop('Deep Cuts',null);const cat=r.cat&&DC_CATS.find(c=>c.id===r.cat);
     app.innerHTML=`<div class="dc"><div class="dcz"><small>${r.daily?'Daily · '+new Date(r.date+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}):(cat.short||cat.n)}</small><b id="dctot">0</b><span>points${r.nb?' · new best!':''}</span><div class="dcsq">${r.sq.join('')}</div></div>
-     <div class="dcrows">${r.rows.map(x=>`<div class="dcrow"><span>${esc(x.q||'')}</span><b style="color:${x.miss?'var(--ink2)':DC_TIERS[x.tier].c}">${x.miss?'—':esc(cap(x.a))+' · '+x.pts}</b></div>`).join('')}</div>
+     <div class="dcrows">${r.rows.map(x=>`<div class="dcrow"><span>${esc(x.q||'')}</span><b style="color:${x.miss?'var(--ink2)':DC_TIERS[x.tier].c}">${x.miss?(x.pass?'Passed':'—'):esc(cap(x.a))+' · '+x.pts}</b></div>`).join('')}</div>
      <button class="btn" id="dcsh">Share</button>${r.daily?'':`<button class="btn" id="dcag">Play again</button>`}<button class="btn alt" id="dcbk">All categories</button>${r.ms?missBtn():''}
      <p class="hint">${DC_TIERS.map(t=>t.sq+' '+t.n).join('  ')}  ⬜ Miss</p></div>`;
     const tot=$('#dctot'),T=r.score,t0=performance.now();(function up(){const k=Math.min(1,(performance.now()-t0)/700);tot.textContent=Math.round(T*(1-Math.pow(1-k,3)));if(k<1)raf=requestAnimationFrame(up)})();
