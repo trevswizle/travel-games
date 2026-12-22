@@ -1,0 +1,530 @@
+# Answers found missing while testing. Ranked automatically by how common the words are.
+@animals
+> Name an animal with stripes
++ potato bug,mackerel,tapir baby,cuscus,wildcat,poison dart frog,polecat
+> Name an animal found in Australia
++ bull ant,saltwater croc,rosella
+> Name a pet that isn’t a cat or a dog
++ potbelly pig,crested gecko
+> Name an animal that lives in the desert
++ scarab beetle,lioness
+> Name a monkey, ape or other primate
++ king kong
+> Name an animal with horns, antlers or tusks
++ beetle,horned owl,horned toad
+> Name an animal that hibernates (or goes dormant for winter)
++ polar bear,grizzly,lemur
+> Name an animal you’d see on an African safari
++ agama
+> Name an animal that lives in the rainforest
++ fruit bat
+> Name a word for a group of animals (like "herd")
++ stand,coalition
+> Name an animal sound word (like "moo")
++ squawk,ree,what does the fox say,ring ding,oo oo aa aa,twit twoo
+> Name an animal home (like "den")
++ hollow,reef
+> Name a nocturnal animal
++ coral snake
+> Name an animal with spots
++ gecko,clown triggerfish,holstein cow,english setter,tapir,turkey
+@food
+> Name a pizza topping
++ kale,truffle oil,mayo,taco meat,crushed red pepper,alfredo
+> Name a breakfast food
++ johnny cakes,fried rice,breakfast sandwich,mcmuffin,taylor ham,chia pudding,corn beef,cottage cheese,tofu scramble
+> Name a dessert
++ snow cone,brownie sundae,turnover,tart,snickerdoodle,cookie cake,tapioca,souffle,cream puff,zeppole,fruit salad,cotton candy,krispy kreme
+> Name something people put on a hot dog
++ bbq sauce,mango salsa,fried onions,egg,pickled onions,teriyaki sauce,macaroni,truffle aioli,gravy,peanuts
+> Name a candy
++ heath bar,jawbreaker,caramel apple pops,sour punch,pez,fudge,truffles,marshmallow,milky bar,symphony,zotz,feastables
+> Name a fast food chain
++ panera,jersey mike's,firehouse subs,quiznos,smashburger,church's chicken,qdoba,moe's,long john silver's,captain d's,auntie anne's,habit burger,dunkin donuts,starbucks,tim hortons,nando's,noodles and company,blaze pizza,mod pizza,arctic circle,crown burger,taco time,taco john's,cinnabon,charleys,sbarro,boston market,baskin robbins,krispy kreme,orange julius,schlotzsky's,potbelly,which wich,dave's hot chicken,buffalo wild wings,cousins subs,blimpie,portillo's,braum's,burgerville,fatburger,jamba juice,sweetgreen,cava,slim chickens,pei wei,einstein bros,marco's pizza,papa murphy's,hungry howie's,crumbl,swig,freebirds,taco cabana,taco bueno,fazoli's,roy rogers,greggs,pret a manger,wimpy,quick,mos burger,lotteria,runza,milo's,pollo tropical,maid rite,rubio's,wahoo's,baja fresh,chuy's,del rancho,teriyaki madness,yoshinoya,l&l hawaiian barbecue,bibibop
+> Name a type of bread
++ hawaiian roll,texas toast,french toast,monkey bread,wonder bread,ezekiel bread,gluten free,shokupan,pan de sal,telera,mantou,pupusa,sangak,barbari,puri,kulcha,babka,honey wheat,marble rye,beer bread,pumpkin bread,gingerbread
+> Name a sandwich
++ crispy chicken,egg sandwich,spam,honey,vegemite,marmite,jam,french toast sandwich
+> Name a sauce or condiment
++ bbq,balsamic,peri peri,special sauce,nacho cheese,butter,cream cheese,cane's sauce,texas pete,raita,liquid aminos,pickapeppa,agave,szechwan,mango habanero
+> Name something you’d find at a Thanksgiving dinner
++ jello salad,black olives,crescent rolls,drama,glazed carrots,potatoes au gratin,veggie tray,punch,chocolate pie,prayer
+> Name a food that’s red
++ cayenne,salmon,spaghetti,grenadine,buffalo wings,ravioli,lasagna
+> Name a food that’s green
++ granny smith apple,lime jello,creme de menthe,nori,fava beans
+> Name a food that’s yellow or orange
++ saffron rice,noodles,buffalo sauce,masa,banana peppers,chicken nuggets,pancakes,smoked salmon,pumpkin pie,crush
+@places
+> Name a famous landmark
++ mount vernon,monticello,golden gate,kilimanjaro,easter island,gardens by the bay,shibuya crossing,abbey road,manneken pis,little mermaid statue,dead sea,9\/11 memorial,arlington cemetery,bondi beach
+> Name an island
++ england,papua new guinea,solomon islands
+> Name a city or town in Utah
++ garden city,green river,bluff,mexican hat,springdale,escalante,torrey,bicknell,alta,brighton,goshen,elberta,eureka,levan,scipio,holden,kanosh,cove fort,rockville,virgin,leeds,big water,boulder,tropic,bryce,hatch,orderville,glendale,mount carmel
+> Name a city or town in Idaho
++ tetonia,mackay,menan,roberts,teton,newdale,parker,ririe,irwin,bear lake,franklin,downey,inkom,hagerman,bliss,horseshoe bend,riggins,new meadows,donnelly,potlatch,genesee,kooskia,albion,oakley,declo,firth,basalt,archer,lyman,thornton,salem,hibbard,egin,terreton,mud lake,hamer,monteview,howe,moore
+> Name a language spoken in Europe
++ klingon,british sign language
+> Name a famous street, square or road
++ times sq,beacon street,newbury street,via dolorosa,highway to hell,lincoln highway,alaska highway,road to hana,state street,bleecker street,mockingbird lane,million dollar highway,tail of the dragon,extraterrestrial highway,loneliest road
+> Name a theme park or amusement park
++ santa monica pier,warner bros movie world,fuji-q,nagashima spa land,peppa pig park,circus circus,evergreen wings and waves,great wolf lodge,nickelodeon universe,american dream,bakken,grona lund,ghibli park
+> Name a national park or natural wonder outside the US
++ sahara desert,kilimanjaro,lake titicaca,machu picchu,moraine lake,loch ness,geysir,gullfoss,mount vesuvius,mount etna,gobi desert,jeju island,phi phi islands,belize barrier reef,arenal volcano,tikal,franz josef glacier,daintree rainforest,whitsundays,fraser island,shark bay,ningaloo reef,tsingy de bemaraha,waterton lakes
+> Name a famous bridge, tower or skyscraper
++ flatiron,torre latinoamericana,lake pontchartrain causeway,capilano suspension bridge,chain bridge,covered bridges of madison county,khaju bridge,avengers tower
+@house
+> Name something in a kitchen
++ wine opener,spices,dog bowl,knife block,cast iron skillet,pyrex,meat thermometer,turkey baster,potato masher,drying rack,mom,smoke detector,range hood,backsplash,ants,olive oil,butter,cookie jar
+> Name a piece of furniture
++ lazy boy,la-z-boy,end table,side table,trunk,shelf,shelves,office chair,gaming chair,glider,papasan chair,adirondack chair,patio chair,barstool,piano bench,rug,mattress,headboard,coat rack,hat rack,shoe rack,changing table,toy box,computer desk,standing desk,roll top desk,vanity table,canopy bed,air mattress,picnic table,tv,massage chair,grandfather clock,mirror,plant stand,wine rack
+> Name something you’d find in a bathroom
++ advil,hand soap,face wash,moisturizer,spider,poop,wet wipes,hand towel,cleaner,clorox wipes,hydrogen peroxide,rubbing alcohol,plumbing,water,stool
+> Name a household chore
++ cleaning out the fridge,wiping down counters,scrubbing floors,washing sheets,bathing the dog,polishing furniture,putting away dishes,hanging laundry,swiffering,steaming,edging,taking out the recycling
+> Name something you plug in
++ power drill,mini fridge,airpods,roomba,robot vacuum,fish tank filter,electric kettle,espresso machine,stand mixer,food processor,white noise machine,sound machine,cpap machine,doorbell camera,massage gun,hot plate,bug zapper,car battery charger,hair clippers,nintendo,ps5,controller
+> Name something in a toolbox
++ hex wrench,flathead screwdriver,rubber mallet,bits,carpenter's pencil,impact driver,leatherman,wall anchors,picture hangers,oil,bungee cord,impact wrench,dremel,crimper,cable tester,punch down tool,allen keys
+> Name something you’d take camping
++ buns,fishing rod,rain coat,paper plates,coffee pot,deck of cards,charcoal,grill,pots and pans,extra clothes,beanie,chapstick,wet wipes,solar panel,walkie talkie,tablecloth,canopy,mosquito net,beer,soda,frisbee,cornhole,glow sticks,portable toilet,tent poles
+> Name something you’d find in a garage
++ mower,sports equipment,weed whacker,garden hose,car jack,washer fluid,washing machine,sink,totes,holiday decorations,halloween decorations,dirt bike,rollerblades,car seat,pet food,flower pots,pots,dustpan,fishing gear,sawhorse,light bulbs,spider webs,wheat,punching bag
+> Name a holiday decoration
++ string lights,inflatable santa,fake snow,basket,star of david,table runner,gifts,christmas cards,fog machine,coffin,caution tape,leaves,bethlehem star
+> Name something you’d find in a junk drawer
++ glue sticks,usb cable,cords,plastic forks,spare keys,nuts and bolts,lego,hot wheels,happy meal toy,reading glasses,broken remote,remote control,tweezers,advil,hand sanitizer,knife,binder clips,wd-40,tacks,pennies,dog treats,leash,random screws,phone book,lint,eyeglass repair kit,measuring tape
+> Name something you’d find in a bedroom
++ box spring,laundry,painting,photos,water,ipad,trash can,bassinet,shelves,trunk,backpack,purse,speaker,alexa,underwear,space heater,lava lamp
+> Name something you’d find on a desk
++ photos,succulent,name tag,bobblehead,action figure,heater,trash,lunch,clipboard,magic 8 ball,award,desk mat,server,lego,gum
+> Name a cleaning product or tool
++ scotch brite,tide pods,kaboom,stain remover,all purpose cleaner,plunger,leaf blower,dyson,swiffer wet jet,old t shirt,newspaper,castile soap,dr bronners
+> Name a type of shoe or footwear
++ ugg boots,ballet slippers,trainers,runners,cross trainers,dansko
+> Name a type of hat or headwear
++ ball cap,captain's hat,russian hat,toboggan,tin foil hat,cone of shame,sleeping cap,firefighter helmet,viking helmet,knight helmet,sherlock holmes hat,gaucho,flower crown,rasta hat,leprechaun hat,sweatband
+> Name something you’d find in a living room
++ family photos,games,flowers,air conditioner,people,dog,cat,mantle,artwork,lights,crumbs,change in the couch,heater,stairs,bible
+> Name something you’d find in a yard or garden
++ pinwheel,statue,pink flamingo,flag,bees,butterflies,snails,chickens,path,sticks,mushrooms,moles,gophers,garden shears,zip line
+> Name a type of vehicle or transportation
++ lyft,semi truck,electric scooter,vespa,tandem bike,rollerblades,skis,feet,running,moving sidewalk,private jet,fighter jet,double decker bus,razor,side by side,monster truck,flying carpet,broomstick,pogo stick,penny farthing,airboat
+> Name a school supply
++ expo markers,locker shelf,combination lock,usb drive,ti-84,graphing calculator,art smock,crayola,post it notes
+> Name something with a screen
++ switch,ds,smart fridge,alarm clock,airplane,oculus,alexa,nest,copier,colander,x ray,security system,digital camera,camcorder,portable dvd player,pinball machine,radio,pregnancy test,scale,scanner,badge reader,sunglasses,cybertruck,switchboard,server rack,firewall,desk phone,voip phone
+> Name something you’d find in a purse or backpack
++ hand cream,taser,pencil case,lunchbox,fidget spinner,gun,garage door opener,trash,tide to go,measuring tape,straw,hot sauce,eye drops,contact case,pokemon cards
+> Name something that’s cold
++ ice rink,ice skating,ski resort,ac,metal chair,ex girlfriend,stare,wind chill,february,outer space,moon,mountain top,coke,lizard,corpse,office,grocery store frozen aisle,frostbite,frosty the snowman,granite,seat belt,steering wheel,car,breath mint,dippin dots,otter pops,frozen,the other side of the pillow,the other side of the pillow
+> Name something soft
++ baby skin,baby's bottom,pajamas,charmin,down comforter,duvet,microfiber,build a bear,peach fuzz,owl,recliner,nerf football,gloves,beanie,hoodie,sweatpants,soft serve,soft pretzel,soft drink,taco,tortilla,pillow pet,velcro loop side,chalk
+> Name something sticky
++ post it note,web,sushi rice,bread dough,glaze,icing,candy cane,melted ice cream,spilled soda,spilled juice,theater floor,bar floor,floor,hands,sweaty skin,humidity,tree frog,tongue,octopus,tentacles,snail trail,mucus,karo syrup,chocolate,melted chocolate,honeycomb,melted cheese,cheese,bbq sauce,ribs,wings,orange chicken,gushers,gummy bears,thistle,pine cone,pine sap,pancakes,watermelon juice
+> Name something round
++ sphere,vinyl record,rug,pupil,snowman,letter o,number zero,traffic light,checkers,puck,lifesaver,mint,hamburger,bun,biscuit,crumpet,lime,gobstopper,carousel,bullseye,shield,capitol dome,roof of a silo,hobbit door,well,hole,black hole,tunnel,straw,toilet seat,drain,sink,nut,lamp shade,candle,paper towel roll,glasses,red blood cell,emoji,smiley face,smile,peace sign,oval office,king arthur's table,arena,stadium,roomba,pie chart,yin yang
+> Name a type of bag or luggage
++ computer bag,checked bag,santa's sack,beach bag,dopp kit,louis vuitton,gucci bag,coach,kate spade,vera bradley,jansport,north face,ikea bag,reusable bag,popcorn bag,mystery bag,man purse,sling bag,portfolio,bindle,hockey bag
+> Name a piece of jewelry or an accessory
++ gold chain,pearl necklace,hoops,purity ring,ctr ring,hair bow,ribbon,lanyard,cross,medal,diamond ring,hair pin,belt buckle,handkerchief,bandana,silly bandz,medical bracelet,puka shell necklace,shell necklace,lei,candy necklace,industrial piercing,scepter,signet,arm cuff,infinity stones,infinity gauntlet
+> Name a hairstyle or haircut
++ wavy,farrah fawcett,side braid,cinnamon buns,spiky hair,weave,angled bob,emo hair,scene hair,karen haircut,dorothy hamill,sideburns,mutton chops,soul patch,jewfro,broccoli hair,hockey hair,topsy tail
+> Name something you’d find in an office
++ conference table,fake plant,name tag,extension cord,carpet,stairs,files,planner,tissues,candy dish,suggestion box,bulletin board,sign,secretary,janitor,it guy,human resources,dwight schrute,manager,key card,access card,bean bag,desk phone,timesheet,paycheck,sales floor,gong,bell,sales board
+> Name something you’d find in an attic, basement or storage unit
++ washer,dryer,old toys,old furniture,costumes,sports equipment,weights,circuit breaker,fuse box,water,flood,ouija board,map,heirlooms,quilts,art supplies,craft supplies,fabric,air conditioner,space heater,plywood,golf clubs,instruments,piano,coins,beanie babies,barbies,legos,old electronics,paperwork,tax documents,files,drums,gun safe,litter box
+> Name something you’d find in a hospital or doctor’s office
++ ct scan,ultrasound,iv bag,lab coat,prescription,flu shot,tweezers,scissors,cotton swabs,popsicle stick,ear thing,little hammer,pee cup,brace,operating table,balloons,get well card,teddy bear,newborn,rolling stool,crinkly paper,paper sheet,dentist chair,drill,disinfectant
+> Name something you’d see at a grocery store
++ cash register,old people,crying baby,screaming kids,karen,signs,samples,lobsters,cake,cat food,coin machine,starbucks,automatic doors,sliding doors,parking lot,employees,stocker,mop,water misters,plastic produce bags,flour,sugar,canned soup,orange juice,coffee,tea,snacks,crackers,cookies,pizza,sandwiches,checkout line,lines,express lane,watermelon,avocados,potatoes,steak,bacon,hot dogs,ice
+@food
+> Name a fruit
++ plantain,acai,green apple,granny smith apple,cuties,pumpkin,cotton candy grapes,marionberry,pluot,longan,salak,cactus pear,rhubarb,asian pear,yuzu,cara cara
+> Name a type of cheese
++ kraft singles,easy cheese,squeaky cheese,mild cheddar,mexican blend,port salut,casu marzu,tillamook,cougar gold,aggiano
+> Name a soda or soft drink
++ dr thunder,mexican coke,sparkling water,ginger beer,sobe,mountain dew voltage,dirty soda,cherry limeade,fanta orange,grape fanta,yoo hoo,sam's cola,mtn dew,dirty diet coke,peach soda,pineapple fanta,minute maid
+> Name a pasta shape
++ elbow macaroni,wheels,letters,mafalda,mac and cheese,ramen,perciatelle,penne rigate,squid ink,corkscrew,spiral,tube,lasagna noodles,spongebob
+> Name a vegetable
++ broccolini,napa cabbage,pickle,avocado,olive,edamame,hearts of palm,seaweed,cassava,yuca,lotus root,bitter melon,baby carrots,kelp
+> Name a spice or herb
++ garlic powder,onion powder,smoked paprika,red pepper flakes,garam masala,fennel seed,mustard seed,sesame seed,celery salt,lemon pepper,seasoned salt,lawry's,old bay,tajin,everything bagel seasoning,italian seasoning,poultry seasoning,pumpkin pie spice,taco seasoning,cajun,creole,tony chachere's,chinese five spice,white pepper,black pepper,peppercorn,sea salt,himalayan salt,msg,kaffir lime leaf,achiote,sugar,adobo,mrs dash,montreal steak seasoning,ranch seasoning,accent
+> Name a nut or seed you can eat
++ water chestnut,squash seed,doughnut,dragon fruit seed,cacao,apple seed,honey roasted peanuts
+> Name a kind of soup
++ vegetable beef,pasta e fagioli,jambalaya,chicken and stars,asparagus,sopa de fideo,shark fin,cheeseburger,cup of soup,campbell's,dumpling,fish,bacon,sausage kale
+> Name a breakfast cereal
++ captain crunch,kashi,king vitaman,dippin dots cereal,honey oh's,krusty o's
+> Name a type of potato or potato dish
++ cheesy potatoes,red,chili cheese fries,shoestring,garlic mashed,boiled,potato casserole,baby potatoes,gold,tots,raw,foil packet,german potato salad
+> Name an ice cream flavor
++ vanilla bean,tin roof sundae,chocolate chip cookie dough,fudge brownie,brownie,orange sherbet,tiramisu,twix,heath,gold medal ribbon,daiquiri ice,aggie blue mint,lime sherbet,root beer float,creamsicle,german chocolate cake,grasshopper,cappuccino,mocha,espresso,butterscotch,grape,dole whip,unicorn,rainbow
+> Name a type of cookie
++ macadamia nut,girl scout,grasshopper,famous amos,m&m,chocolate crinkle,pumpkin chocolate chip,smores,iced,frosted,christmas,cut out,buckeye,hershey kiss,compost,scotcheroo,rice krispie,meringue,mint,red velvet,cookie dough,swig,dirt,internet cookie,cinnamon,birthday cake,funfetti,mint oreo,teddy grahams,graham cracker
+> Name a flavor or type of cake
++ molten lava,fruit,cookies and cream,oreo,yule log,buche de noel,bubble,crepe,rum,boston cream,mud,caramel,butter,peanut butter,mocha,raspberry,poppyseed,lemon poppyseed,mug,fondant,3d,johnny,champagne,cannoli,ube,neapolitan,mint chocolate,turtle,baby shower,bean,the cake is a lie,cookie
+> Name a kind of pie
++ pot,boysenberry,cow,turkey,mulberry,lemon,lime,million dollar,pistachio,hostess,mcdonald's,honey,birthday,turtle,toll house
+> Name a type of donut or pastry
++ chocolate,chocolate glazed,funnel cake,muffin,macaron,pie,custard,crumb,maple glazed,almond croissant,hamantaschen,twinkie,ding dong,ho ho,zinger,dunkin,pon de ring,krapfen,fried dough,utah scone,navajo taco,coffee cake,fruity pebbles,pershing,plain,honey dipped,pink frosted,homer simpson donut,tiramisu,sopapilla,crepe,pretzel,choux
+> Name a cut or type of beef
++ skirt,hanger,angus,denver,ranch,veal,burger,patty,strip,cowboy steak,country fried steak,philly cheesesteak,fajita,carne asada,bulgogi,flap,meatball,meatloaf,summer sausage,tartare,tallow,fillet
+> Name a pork product or cut
++ sausage links,picnic,country style ribs,kalua pig,whole hog,liver,brains,blood,cutlet,ham steak,deli ham,spiral ham,livermush,mcrib,pork dumplings,egg roll,summer sausage,pork and beans,lil smokies,corn dog
+> Name a seafood people eat
++ fish sticks,krab,crab cakes,steelhead,stingray,popcorn shrimp,coconut shrimp,fish and chips,lox,smoked salmon,alligator,ahi,clam chowder,cioppino,seafood boil,sheepshead
+> Name a type of sushi or sushi filling
++ tempura roll,imitation crab,rice,seaweed,nori,halibut,maguro,sake,tofu,jalapeno,sriracha,spicy mayo,wasabi,ginger,soy sauce,veggie roll,spicy crab,smoked salmon,spam,musubi,gimbap,shiso,kanikama,red snapper,fugu,teriyaki chicken,lava roll,playboy roll,white tuna,sea bass,daikon
+> Name a Mexican or Tex-Mex dish
++ chips and salsa,rice,beans,pico de gallo,crunchwrap supreme,crunchwrap,taco soup,chili,bean dip,street tacos,sweet pork,cafe rio sweet pork,pupusa,empanada,mexican pizza,chile verde,chile colorado,chicken tinga,fideo,tortilla,pan dulce,fried ice cream,mangonada,margarita,jalapeno poppers,king ranch casserole,navajo taco
+> Name an Italian dish
++ spaghetti and meatballs,calamari,prosciutto,ziti,pasta e fagioli,toasted ravioli,biscotti,espresso,spumoni,macaroni,mac and cheese,pasta,stuffed shells,italian sub,breadsticks,salad,olive garden,zeppole,semifreddo,italian ice,granita,sausage and peppers,pizza margherita,parmigiana
+> Name a Chinese or Chinese-American dish
++ ham fried rice,szechuan chicken,white rice,steamed rice,char siu bao,black pepper chicken,teriyaki chicken,string bean chicken,mushroom chicken,garlic chicken,hunan chicken,hunan beef,shrimp with lobster sauce,happy family,lanzhou noodles,wheat noodles,chow fun,turnip cake,sesame balls,boba,mein,kung pao shrimp,panda express,mall chicken,pu pu platter
+> Name an Indian dish or bread
++ daal,dahl,vada,masala chai,kofta,chaat,poori,jeera rice,pilau,lamb curry,goat curry,chicken curry,fish curry,bhuna,dhansak,pasanda,karahi,egg curry,navratan korma,tikka,kebab,manchurian,gobi manchurian
+> Name a Japanese dish or food
++ rice ball,katsu curry,bento box,nori,seaweed,wasabi,mochi ice cream,mentaiko,soy sauce,panko,konjac,onsen egg,curry bread,katsu sando,egg sando,hot pot,horse,uni,ikura,hot cheeto sushi,yuzu,strawberry sando,kit kat,instant ramen,cup noodles
+> Name a salad or salad dressing
++ olive oil,egg,ham,bean,orzo,strawberry spinach,bbq chicken,mandarin orange,carrot raisin,tortellini,crab,chickpea,steak,buffalo chicken,cafe rio,creamy cilantro,tomatillo,jalapeno ranch,hidden valley,newman's own,fry sauce,lemon,apple cider vinegar,golden italian,brianna's,ken's,kraft,cowboy caviar,cottage cheese,croutons,bagged
+> Name a coffee drink
++ psl,whipped coffee,cuban coffee,hot chocolate,matcha latte,caramel frappuccino,java chip frappuccino,coffee,house blend,light roast,french roast,brown sugar shaken espresso,eggnog latte,honey latte,spanish latte,skinny vanilla latte,blended,shot in the dark,annihilator,snickers,golden eagle,kicker,folgers,starbucks,dutch bros,keurig,coffee with cream,yuanyang,percolator,iced americano,iced caramel macchiato,cafe miel
+> Name a type of tea
++ thai iced,brisk,nestea,gold peak,pure leaf,apple cinnamon,lemon ginger,detox,rose,blooming,buddha's blend,golden milk,russian,crio bru,postum,sassafras,pine needle,passion,decaf,cream,stash,harney and sons,t shirt,english,irish,loose leaf,red,blue,fruit,wild berry,acai,mango,lemon zinger,red zinger
+> Name a type of juice or juice brand
++ simply lemonade,green,apple and eve,v8 splash,del monte,blood orange,clementine,sauerkraut,olive,good2grow,mio,barrel juice,fruitopia,sobe,arizona
+> Name a chip or salty snack
++ cashews,almonds,bagel chips,quakes,town house crackers,on the border,juanita's,santitas,bbq,limon,dill pickle,all dressed,ketchup chips,salt and pepper,hickory sticks,crunchy cheetos,david sunflower seeds,pumpkin seeds,peanut butter crackers,snack mix,turtle chips,barnum's animal crackers,boom chicka pop,olives,pickles,sabritas,clancy's,golden flake,snack that smiles back
+> Name an energy or sports drink
++ mountain dew,monster ultra,white monster,java monster,juice monster,3d,yerba mate,smart water,crystal light,emergen c,advocare spark,plexus,xyngular,rebel,dutch bros rebel,blue raspberry gatorade,fierce grape,gatorade zero,four loko,battery,coconut water,coke energy,dragonfly,beyond raw,redcon1,lift off,verve,xs,black rifle,la colombe,mtn dew game fuel,game fuel,body armor lyte,joyburst,update,water,coffee,pickle juice
+> Name a restaurant chain (sit-down)
++ chuck a rama,bj's brewhouse,dickey's,costa vida,cafe rio,el chico,eddie v's,iggy's,mo bettahs,cubby's,zupas,cafe zupas,pizza hut,round table pizza,shakey's,99 restaurants,walk on's,saltgrass,lone star steakhouse,pizza factory,bonanza,mongolian grill,hu hot,huhot,genghis grill,noodles and company,panera,din tai fung,kura sushi,north italia,topgolf,main event,sonny's bbq,city barbeque,rudy's,steak and ale,howard johnson's,ted's montana grill,ford's garage,the habit,the original pancake house,original pancake house,kneaders,magleby's,brick oven,r&r bbq,goodwood,frontier pies,gringos,fresco,big jud's,big judd's
+> Name an ice cream, donut, coffee or dessert chain
++ thirst,einstein bros,panera,sprinkles cupcakes,milk bar,voodoo donuts,shipley's,stan's donuts,mister donut,the parlor doughnuts,parlor doughnuts,oberweis,braum's,graeter's,farrell's,swensen's,thrifty,fosters freeze,chatime,ding tea,85 degrees,cookie co,crave cookies,chip cookies,rockwell ice cream,nielsen's frozen custard,kopp's,sub zero ice cream,pretzelmaker,kneaders,corner bakery,la madeleine,au bon pain,le pain quotidien,greggs,yogurt mountain,pressed juicery,beans and brews,java the hut,cocoa bean,reed's dairy,moo's
+> Name a food you eat with your hands
++ chicken tenders,jerky,nuts,pita and hummus,fufu,bao,poutine,rice krispies treats,chocolate bar,berries,kiwi,bacon,sausage links,french toast sticks,rolls,cornbread,chapati,tostada,flauta,hush puppies,cheese puffs,cheetos,goldfish,jalapeno poppers,eclair,funnel cake,elephant ear,satay,crostini,canapes,finger sandwiches,musubi,rice ball,waffle,pancakes,walking taco,fruit snacks,fruit roll up,marshmallow,figs,apricots,snap peas,pork chop,lamb chops,steak
+> Name something you can do to an egg (or a way to cook one)
++ color,find,egg a house,eat raw,drink it,swallow,balance on a spoon,carry on a spoon,smash,crush,squish,step on,spanish tortilla,hollow out,cascarones,buy,sell,gather,put on a sandwich,put in a cake,fold in,mix,refrigerate,brush on,cure,grill,broil,instant pot,cook,salt,shell,dice,stuff,fill,spin,draw a face on it,put it in a carton,feed it to a dog,name it,wrap in bacon
+> Name a way to cook food
++ instant pot,brown,over a fire,melt,warm up,oven,stove,wood fired,brick oven,pellet grill,traeger,blackstone,solar oven,toaster oven,on the hood of a car,blowtorch,kiln,underground,pit,luau pit,poele,foil packet,skewer,shallow fry,nuke,cedar plank,convection bake,geothermal,raw,burn
+@sports
+> Name a board game
++ monopoly junior,clue junior,cluedo,perfection,rock em sock em robots,pop the pig,hi ho cherry o,cootie,ants in the pants,don't break the ice,dont spill the beans,kerplunk,dream phone,pretty pretty princess,13 dead end drive,shogi,outburst,rook,avalon,jumanji,aggravation,headache,bingo,settlers,scrabble junior,nerts
+> Name a sport played with a ball
++ aussie rules football,disc golf,hacky sack,basque pelota,juggling,hockey,cornhole
+> Name an Olympic sport
++ butterfly,freestyle,backstroke,breaststroke,running,horse riding,cheerleading,dancing
+> Name a video game character
++ toadette,diddy kong,meta knight,king dedede,charizard,ash,shadow,dr eggman,eggman,amy rose,atreus,dutch van der linde,squall,big boss,claire redfield,cortex,enderman,ender dragon,undertale,frisk,toriel,springtrap,the kid,ori,alyx,atlas,soap,widowmaker,yasuo,among us,crewmate,impostor,animal crossing villager,lucas,rabbids,james sunderland,vergil,abby,lee everett,clementine,max caulfield,booker dewitt,todd howard,gta trevor,kazuya,birdo,shy guy,goomba,koopa troopa,epona,professor oak,mewtwo,jigglypuff,eevee,the prince,katamari,bomberman,viva pinata,big smoke,cooking mama,flappy bird,bird
+> Name a position on a sports team
++ qb,offensive line,center forward,lead,backspot,attack,gunner,false nine,caddie,jockey,point,hole set,umpire,ball boy
+> Name a party or sleepover game
++ pin the tail,laser tag,jenga,trivia,egg and spoon race,cup stacking,pass the parcel,fmk,quiplash,fibbage,four corners,balloon pop,bean bag toss,makeovers,ding dong ditch,truth or drink,king's cup,quarters,kick the can,who am i,guess who,human knot,slap cup,staring contest,dodgeball,nerf war,clothespin game,toilet paper bride,baby bottle race,guess the baby food,dirty diaper
+> Name a playground game
++ pig,foursquare,hand clap games,down by the banks,school,zombies,infection,blob tag,flashlight tag,chase,kiss tag,swing jumping,seesaw,teeter totter,merry go round,sand castles,pogs,yu gi oh,beyblades,double dare,truth or dare,relay race,racing,sack race,limbo,midnight,what time is it mr fox,red rover red rover,chicken,frisbee,kite flying,ultimate frisbee,crab soccer,wiffle ball
+> Name a winter sport
++ iditarod,snowball fighting,indoor soccer,snowman building,ski racing,wok racing,crokinole,pond hockey
+> Name an NHL team
++ ny rangers
+> Name an MLS or professional soccer team
++ richmond,ny cosmos
+> Name a college sports team or mascot (NCAA)
++ ricks college,snow college,tree,ralphie,unc,otto the orange,uc santa cruz,cosmo the cougar,cosmo,uga,bevo,brutus buckeye,big al,smokey,aubie,sparty
+> Name a martial art or fighting style
++ bjj,drunken master,luchador,japanese jiu jitsu,ufc,tickling,thumb war,crane kick,wax on wax off,bullshido,gun fu,airbending,waterbending,mantis style,bagua,xing yi,sikaran,nunchucks,tae bo,point fighting,american kenpo,submission wrestling,grappling
+> Name something you’d find at a gym
++ peloton,bench press,lat pulldown,dip bar,water fountain,bros,gym bro,grunting,creatine,weight belt,speakers,treadclimber,assault bike,spray bottle,mirror selfie,selfie,yoga pants,leggings,tank top,basketball,rope,leg curl,leg extension,chest press,ez bar,turf,safety pins,planet fitness,step,aerobics step,spin bike
+> Name a term from baseball or softball
++ top of the inning,bottom of the ninth,rotation,sac fly,infield fly,homer,bomb,batter up,safe,ribbie,hat trick,ace,helmet,batting gloves,sunflower seeds,big league chew,hot dog,slugger,lefty,bloop,backdoor slider,high heat,choke up,framing,walk off home run,scoring position,left on base,fungo,batting practice,tee ball,fast pitch,slow pitch,windmill pitch,riseball,drop ball,replay,robo ump,rally cap,the wave
+> Name a term from football (American)
++ end around,qb sneak,red flag,replay,neutral zone infraction,roughing the kicker,unsportsmanlike conduct,illegal shift,tight end,cornerback,offensive line,defensive line,out of bounds,handoff,lateral,fade,out route,double coverage,man coverage,goal line stand,muffed punt,sudden death,training camp,preseason,shoulder pads,jersey,cleats,mouthguard,block,stiff arm,juke,spin move,truck,bubble screen,spike the ball,icing the kicker,hurry,bull rush,swim move,snap count,omaha,fourth down,third and long,kick return,hall of fame,halftime show,1st down,scoop and score
+> Name a term from basketball
++ travel,carry,free throw line,quarter,fouled out,foul out,double bonus,layup line,sneakers,jersey,scoreboard,logo three,heat check,trap,flopping,dime,boards,cherry picking
+> Name a Minecraft mob or creature
++ bunny
+> Name a Minecraft biome, structure or place
++ old growth taiga,farm,spawn,world border,monster spawner,sky,lava lake,waterfall
+> Name a video game or video game series
++ super mario odyssey,pokemon red,gta 5,gta 6,csgo,dota 2,wow,warhammer,dead space,burnout,skate,xenoblade,deltarune,peak,repo,astroneer,conker's bad fur day,jetpack joyride,doodle jump,sea of thieves,katamari damacy,death stranding,bully,manhunt,yakuza,like a dragon,shenmue,little big planet,infamous,resistance,killzone,medal of honor,squad,escape simulator,toontown,maplestory,arc raiders,wii play,krunker,this war of mine,stranded deep,dying light,dead island,dead rising,world war z,back 4 blood,payday,nightingale,core keeper,dinkum,slime rancher
+> Name a video game console
++ vita,new 3ds,game and watch,gp2x,pippin,xbox ally,ps portal
+> Name a mode, weapon, building or skin term from Fortnite, or a gaming slang word
++ creative,battle bus,shifty shafts,fatal fields,tac shotgun,golden scar,bolt action sniper,mini shield,shield potion,bandage,medkit,campfire,loot llama,dance,default dance,black knight,john wick,drift,jonesy,cuddle team leader,brite bomber,skull trooper,galaxy skin,thanos,midas,meowscles,ramp,wall,floor,cranking 90s,90s,build battle,pro,rekt,360 no scope,1v1,ace,feed,hacker,level up,ult,gg no re,sus,impostor,patch,skill issue,griefer,troll,stream sniper,duo,solo,reboot van,reboot card,shockwave grenade,lightsaber,kamehameha,infinity blade,minigun,smg,assault rifle,harvesting tool,glider,back bling,wrap,spray,lobby,fortnite og,reload,lego fortnite,fortnite festival,rocket racing,zone wars,bush,port a fort,balloons
+> Name a hobby or pastime
++ golfing,videography,collecting coins,collecting cards,pokemon cards,carving,welding,playing an instrument,listening to music,yoyo,rafting,crossfit,shooting,urban exploring,robotics,electronics,model building,cars,racing,bird keeping,farming,brewing,binge watching,flipping furniture,interior design,bookbinding,escape rooms,game development,making video games,game design,tarot,billiards,pickleball,watching sports,vinyl collecting,record collecting,doom scrolling,scrolling,axe throwing,fencing,houseplants,adult coloring books,rock painting,hot wheels,gunpla
+> Name a rule-breaking call: a foul, penalty or violation in any sport
++ charge,reaching in,illegal screen,illegal use of hands,strikeout,leaving the base early,pine tar,spitball,four hits,rotation error,slide tackle,kicking,hitting below the belt,holding the rope,baton drop,stepping on the line,foul line,penalty shot,offensive pass interference,hands to the face,throw in violation,hitting from behind,arguing with the ref,ejection,hack a shaq,lost ball,mulligan,fault,icing the puck,running out of the baseline,late hit,offensive foul,helmet to helmet,lowering the helmet
+> Name a race car driver (NASCAR, F1, IndyCar)
++ connor zilisch,carson hocevar
+> Name a Monopoly property, space, token or card
++ deed,$200,collect 200 dollars,you won second prize in a beauty contest,properties,helicopter,jet,guitar,ring,tank,school fees,holiday fund,crossword competition,luxury tax diamond ring,brown,dark blue,orange properties
+> Name a Super Smash Bros. fighter
++ alph,wendy,lemmy,iggy,ludwig,roy koopa,larry,morton,enderman,zombie,squid kid
+> Name a Legend of Zelda character, item or place
++ mido,bombchu,hover boots,slingshot,bottle,lon lon milk,green tunic,stasis,magnesis,cryonis,ancient arrow,silver arrows,fire rod,ice rod,wind waker,gale boomerang,ball and chain,spinner,dominion rod,fierce deity mask,goron mask,zora mask,deku mask,bunny hood,small key,boss key,compass,map,castle town,korok forest,the depths,sky islands,eventide island,lizalfos,kokiri,sheikah,rito,zonai,ganon's castle,blood moon,shrine
+> Name a Dungeons & Dragons or fantasy class, race or creature
++ leonin,hill giant,fire elemental,aboleth,modron,efreeti,giant spider,rat,wolf,dire wolf,archer,mage,summoner,shaman,priest,alchemist,gunslinger,swashbuckler,cavalier,samurai,ninja,inquisitor,oracle,hunter,demon hunter,evoker,bahamut,night elf,blood elf,tauren,undead,pandaren,worgen,draenei,catfolk,ratfolk,leshy,troglodyte,piercer,grung,locathah,vedalken,simic hybrid,verdan
+> Name a carnival or fair game, ride or attraction
++ flying swings,hall of mirrors,milk bottle toss,rubber duck game,strength test,palm reader,monster trucks,talent show,hot dog eating contest,magician,juggler,fire eater,tightrope,trapeze,acrobat,stilts,stilt walker,kettle corn,deep fried oreos,deep fried twinkie,scones,candy apple,super slide,tower drop,ski lift,bungee trampoline,bungee jump,climbing wall,inflatable slide,hay ride,corn maze,zorb balls,photo booth,prizes,stuffed animal,giant teddy bear,ticket booth,livestock show,4-h,ffa,blue ribbon,photo contest,giant pumpkin,arcade,crossbow game,bb gun star,fish pond,sack race,three legged race,egg toss,wheel of fortune,mini golf,3 legged race,greased pig,barrel racing,evil clown
+> Name a casino or gambling game or term
++ over under,house edge,the house always wins,stay,push,hit me,21,natural,card shark,deck,cut,come bet,hard way,green,even,inside bet,outside bet,buffet,loan shark,cashier,cash out,tip,croupier,cocktail waitress,vegas,las vegas,reno,atlantic city,monte carlo,macau,bellagio,caesars palace,mgm grand,luck,lady luck,lucky seven,dead man's hand,big slick,side bet,martingale,bankroll,on tilt,going bust,winner winner chicken dinner,acey deucey,gin rummy,pontoon,book,bookie,draftkings,fanduel,wilds,scatter,double or nothing
+@science
+> Name a bone in the human body
++ nose,cervical,thoracic,lumbar,rib cage,funny bone,fingers,toes,thumb,hip,ankle,big toe,teeth,forearm,foot,hand,arm,leg
+> Name a type of cloud
++ mushroom,thunder,mushroom cloud,cloud 9,icloud,the cloud,cloud computing,word cloud,dust,tornado,wispy,fluffy,puffy,cap cloud,scud,anvil,oort cloud,snow,white,gray,dark,cotton ball,cloud strife,orographic,ash cloud,smoke,volcanic
+> Name a vitamin, mineral or nutrient
++ fish oil,probiotics,melatonin,glucosamine,turmeric,ashwagandha,elderberry,echinacea,ginseng,d3,k2,multivitamin,flintstones,gummy vitamins,lipids,lithium,sunshine,vitamin sea
+> Name a phobia
++ open spaces,drowning,dying,storms,being buried alive,commitment,friday the 13th,paraskevidekatriaphobia,fear itself,elevators,enochlophobia,change,metathesiophobia,technology,ranidaphobia
+> Name a computer part, accessory or device
++ cpu cooler,usb,thumb drive,vga,ethernet,ethernet port,wifi adapter,capture card,dock,power cable,touchscreen,chip,socket,ram slot,dimm,nvme,fan controller,rgb,case fan,radiator,pump,water cooling,chassis,kvm,adapter,light pen,number pad,windows key,integrated graphics,front panel,anti static wrist strap,cd rom,ps\/2,ethernet switch,laptop stand
+> Name something in outer space
++ spaceship,gas,telescope,curiosity,opportunity,elon's car,starman,baby yoda,klingons,white hole,gravity,light,crater,ice,rock,rocks,moon rocks,god,heaven,space monkey,space dog,ham the chimp,teapot,stardust,great red spot,cheese,moon cheese,sandra bullock,matt damon,potatoes,tang,space suit,poop,krypton,tatooine,milky way bar,antimatter,interstellar gas
+> Name a shape
++ moon,donut,raindrop,lightning bolt,quarter circle,polyhedron,hourglass,figure eight,squiggle,dot,wave,rhombicuboctahedron,triskaidecagon,pear,hourglass,pear shape,apple,banana,bell curve,stop sign,pill,shield,puzzle piece,arch,l shape,t shape,x,letter,number,flower,clover,shamrock,spade,club,horseshoe,dome,concave,gem,irregular
+> Name a natural disaster
++ lightning strike,haboob,cold snap,disease,covid,asteroid impact,microburst,firenado,bomb cyclone,global warming,climate change,yellowstone eruption,hurricane katrina,pompeii,zombie apocalypse,my cooking,quicksand,black ice,storm,rain,superstorm,mega drought,whirlpool,dust devil
+> Name a famous invention
++ flush toilet,eraser,model t,steel plow,nuclear bomb,wheelchair,vacuum,air conditioner,air bag,cardboard box,bronze,fishing pole,boat,sail,anchor,hammer,ai,facebook,google,usb,flash drive,ferris wheel,roller coaster,silly putty,barbie,peanut butter,pizza,shampoo,toothpaste,tampon,morphine,ct scan,polio vaccine,dna test,cloning,wind turbine,dam,electric guitar,piano,saxophone,flamethrower,periscope,snuggie,shamwow,flex tape,sham wow,time machine,tupperware,crock pot,instant pot,crayons,diapers,lamp,theremin,sextant,astrolabe,antikythera mechanism
+> Name something you’d find in a science lab
++ emergency shower,fire blanket,clay triangle,scoopula,guinea pig,spectrometer,clipboard,stool,table,vials,cork,tubing,wash bottle,pipet bulb,parafilm,kimwipes,explosion,frankenstein,bill nye,glassware,model of an atom,weights,pendulum,safety rules,hazmat suit,hair tie,lab partner,students,teacher
+> Name a type of energy, power source or fuel
++ e85,renewable,alternative,sunlight,geysers,wind turbine,hydrogen fuel cell,cosmic,muscle,lamp oil,poop,trash,landfill gas,wood pellets,flux capacitor,plutonium 238,alkaline,combustion,internal energy,ionizing radiation,x rays,chi,premium,unleaded,aviation fuel,racing fuel,lng,cng,cow dung,tallow,sterno,naphtha,moonshine,alcohol
+> Name a gas
++ cng,lng,lpg,halothane,cyanide,vx,agent orange,methyl mercaptan,plasma,fluorocarbon,dry ice,iodine vapor,burp,perfume
+> Name a president of the United States
++ abe lincoln,honest abe
+> Name a historic event, war or era
++ signing of the declaration of independence,california gold rush,sinking of the titanic,bubonic plague,plymouth rock,discovery of america,war on terror,desert storm,russia ukraine war,apartheid,spanish civil war,battle of thermopylae,elizabethan era,edwardian era,gilded age,progressive era,pony express,golden spike,mormon exodus,irish potato famine,great chicago fire,wright brothers first flight,world series,crucifixion of jesus,resurrection,noah's ark,exodus,emu war,iranian hostage crisis,bay of pigs invasion,my lai massacre,nagasaki,bonnie and clyde,alcatraz escape,shays rebellion,missouri compromise,appomattox,kansas nebraska act,treaty of paris
+> Name a famous historical figure (not a US president)
++ ben franklin,james cook,buzz aldrin,louis xiv,robespierre,brutus,john dillinger,general patton,john calvin,saint patrick,saint nicholas,elvis,muhammad ali,amerigo vespucci,king david,solomon,john the baptist,abraham,noah,eve,suleiman,rosie the riveter
+> Name a famous leader’s title, form of government or political word
++ supreme leader,fuhrer,duchess,caesar,justice,diplomat,left wing,right wing,moderate,voting,first amendment,executive branch,legislative branch,judicial branch,state of the union,red state,blue state,propaganda,patriotism,councilman,chairman,general secretary,commander in chief,potus,scotus,flotus,taoiseach,first minister,margrave,constituent,martial law,immigration,government shutdown,anarchism
+> Name a subatomic particle, atom part or physics term
++ electron shell,molecule,theory of relativity,special relativity,general relativity,quantum entanglement,big bang,charge,scalar,nuclear fission,nuclear fusion,radioactivity,equilibrium,conservation of energy,large hadron collider,cern,anyon,preon,glueball,pentaquark,ideal gas law,superconductivity,atomic number,atomic mass,mole,displacement,distance,joule,newton
+> Name an animal, plant or biology word from science class
++ bird,fish,plant,organelle,mimicry,cocoon,egg,biosphere,food pyramid,frog,frog dissection,dissection,fetal pig,microscope,petri dish,amoeba,paramecium,algae,moss,fern,conifer,finch,darwin's finches,gregor mendel,pea plant,fruit fly,venus fly trap,hydra,planarian,sponge,nematode,platypus,ectotherm,endotherm,crispr,immune system,golgi apparatus,endoplasmic reticulum,lysosome,centriole,flagella,cilia,mold,yeast,mushroom,lichen,tundra,taiga,desert,rainforest,savanna,estuary,endangered species,invasive species,scavenger,detritivore
+> Name an IT or networking term
++ default gateway,wlan,jitter,cat 5e,fiber optic,coax,patch cable,server rack,san,edr,intrusion detection,bsod,tier 1,sysadmin,network admin,hyper v,linux,windows,macos,cmd,python,github,git,database,sql,cdn,static route,isp,cisco,palo alto,meraki,ubiquiti,unifi,juniper,sonicwall,netgear,trunking,broadcast storm,class c,crossover cable,punch down tool,toner,cable tester,cable,404,404 error,500 error,error 404,uefi,dhcp reservation,mac filtering,teamviewer,anydesk,sharepoint,onedrive,onboarding,offboarding,end user,id10t error,it's always dns,downtime,packet sniffer,penetration testing,hacker,script kiddie,access control list,site to site vpn,ssl vpn,hub and spoke,mesh network,star topology
+> Name a mushroom, mold or fungus
++ toe fungus,the last of us fungus,jelly ear,brown,1 up mushroom,red mushroom,blue cheese mold,bioluminescent,ghost,jock itch,black truffle,white truffle,zombie ant fungus,pink mold,shower mold,armillaria,humongous fungus,cinnabar,angel wings,velvet foot
+> Name a surgery or medical procedure
++ tonsils,cesarean,heart bypass,lipo,breast implants,breast reduction,knee surgery,acl surgery,rotator cuff surgery,back surgery,setting a bone,catheter,tubes in ears,cleft palate repair,carpal tunnel surgery,exploratory surgery,flu shot,iv,endometrial ablation,egg retrieval,skin removal,varicose vein removal,toenail removal,wart freezing,jaw surgery,brow lift,organ donation,heart valve replacement,chest tube,paracentesis,exorcism
+@music
+> Name a musical instrument
++ hammered dulcimer,alto sax,tenor sax,voice,otamatone,spoons,slide whistle,singing bowl,guqin,shofar,conch shell,turntable,drum machine,808,launchpad,cat piano,drum set
+> Name a music genre
++ worship,show tunes,soundtrack,classic rock,gangster rap,mumble rap,bedroom pop,bro country,americana,cajun,barbershop,acapella,a capella,children's,kids,holiday,parody,comedy,nerdcore,jam band,bollywood,romantic,elevator music,muzak,video game music,marching band,yodeling,throat singing,oldies,easy listening,hyphy,go go,jersey club,electro swing
+> Name a classical or film composer
++ james horner,alan silvestri,michael giacchino,jerry goldsmith,bernard herrmann,randy newman,alan menken,thomas newman,ludwig goransson,ramin djawadi,trent reznor,henry mancini,max steiner,john powell,harry gregson williams,james newton howard,john barry,elmer bernstein,vangelis,brian tyler,bear mccreary,junkie xl,george winston,jon schmidt,mack wilberg,eric whitacre,john rutter,lin manuel miranda,trevor jones,basil poledouris,carter burwell,mark mothersbaugh,hildur gudnadottir,nino rota,john carpenter,schroeder
+> Name a Broadway musical
++ the little mermaid,tarzan,1776,dreamgirls,the wiz,rocky horror,once on this island,ragtime,the great gatsby,death becomes her,back to the future,seussical,charlie and the chocolate factory,bye bye birdie,singin in the rain,42nd street,crazy for you,thoroughly modern millie,the secret garden,jekyll and hyde,the scarlet pimpernel,the addams family,young frankenstein,spongebob,tootsie,pretty woman,something rotten,an american in paris,natasha pierre,american idiot,rock of ages,xanadu,something's afoot,you're a good man charlie brown,mj,tina,ain't too proud,beautiful,peter pan,finding neverland,anastasia,war paint,big fish,catch me if you can,violet,parade,the last five years,ruthless,cinderella,porgy and bess,brigadoon,damn yankees,how to succeed in business,spider man turn off the dark,saturday's warrior,ride the cyclone,stranger things,dirty rotten scoundrels,sister act,billy elliot,water for elephants,operation mincemeat,buena vista social club,some like it hot,shucked,hell's kitchen,the notebook,ghost,titanic,bonnie and clyde,little women
+> Name a Disney song (movie or parks)
++ we belong together,if i didn't have you,life is a highway,real gone,yo ho yo ho a pirate's life for me,tiki tiki room,mickey mouse club,never smile at a crocodile,i'm still here,hawaiian roller coaster ride,he mele no lilo,touch the sky,immortals,married life,cinderella,that's how you know,true love's kiss,candle on the water,the best time of your life,get lost,logo te pate,higher,the age of not believing,some day
+> Name a Christmas song or carol
++ lo how a rose,ave maria,for unto us a child is born,i believe in santa claus,once within a lowly stable,santa's coming for us,batman smells,jingle bells batman smells
+> Name a nursery rhyme or kids’ song
++ jack sprat,peter piper,there was a crooked man,bananaphone,baby beluga,boom boom ain't it great to be crazy,make new friends,johnny johnny,blippi,sesame street,i love you,popcorn popping on the apricot tree,once there was a snowman,i am a child of god,book of mormon stories,jesus wants me for a sunbeam,do re mi,on top of old smoky,ding dong bell,pussycat pussycat,diddle diddle dumpling,oh dear what can the matter be,mockingbird,brahms lullaby,bumblebee
+> Name a rapper or hip-hop artist
++ pusha t,nle choppa,flo milli,yasiin bey,dj khaled,lil dicky,death grips,brockhampton,joey badass,rae sremmurd,bryson tiller,mustard,dj jazzy jeff,kris kross,naz,tay k,iann dior,24kgoldn,bad bunny,bhad bhabie,azealia banks,rico nasty,bbno$,yung gravy,oliver tree,gloria,youngboy,a boogie,sheck wes,jelly roll,hobo johnson,quasimoto,madlib
+> Name a song you’d hear at a wedding or slow dance
++ i swear,god gave me you,the power of love,i loved her first,daddy's little girl,my little girl,over the rainbow,a mother's song,simple man,humble and kind,beautiful in white,turning page,can't stop the feeling,the wobble,every breath you take,always,hallelujah,wonderwall,yellow,grow old with you,wildest dreams,ordinary,birds of a feather,lose control,stargazing,this is how we roll,this i promise you,on bended knee,i'll make love to you,you are so beautiful,just the two of us,may i have this dance,shake it off,jump around,get low,wobble,another one bites the dust,conga,limbo rock,bouquet toss,girls just want to have fun,good riddance
+> Name a karaoke favorite
++ islands in the stream,jesse's girl,like a virgin,material girl,faithfully,any way you want it,separate ways,don't stop me now,bennie and the jets,achy breaky heart,save a horse ride a cowboy,redneck woman,wide open spaces,stan,my name is,without me,gold digger,in da club,hot in herre,ignition,oops i did it again,genie in a bottle,beautiful,fighter,dirrty,complicated,sk8er boi,teenage dirtbag,come on eileen,you give love a bad name,wanted dead or alive,don't cry,killing in the name,crawling,come as you are,black hole sun,plush,even flow,alive,californication,kiss me,barbie girl,mambo no 5,macarena,ymca,it's raining men,margaritaville,what's love got to do with it,simply the best,crazy,fallin,if i ain't got you,no one,just dance,roar,hot to go,suddenly i see,unwritten,a thousand miles,breakaway,because of you,the climb,vision of love,all by myself,it's all coming back to me now,i'd do anything for love,paradise by the dashboard light,wind beneath my wings,like a g6,low,yeah,super bass,starships,california gurls,the lazy song,hey ya,ms jackson,rapper's delight,it takes two,shoop,push it,u can't touch this,jump,my prerogative,poison
+> Name a movie or TV theme song, or a song made famous by a movie
++ flashdance,you never can tell,stuck in the middle with you,gotta catch em all,family guy,king of the hill,cantina band,avengers theme,lord of the rings theme,the godfather theme,mash,i love lucy,leave it to beaver,good times,sanford and son,all in the family,step by step,boy meets world,home improvement,frasier,charles in charge,who's the boss,perfect strangers,the oc,buffy,charmed,parks and rec,modern family,psych,monk,bones,house,csi,dun dun,firefly,the walking dead,breaking bad,better call saul,peaky blinders,wednesday,the mandalorian,arcane,enemy,cowboy bebop,tank,naruto,dragon ball z,sailor moon,attack on titan,avatar,lizzie mcguire,bill nye,thomas the tank engine,bluey,paw patrol,my little pony,barbie girl,city of stars,iris,hallelujah,everything is awesome,what's up danger,pure imagination,the time warp,tubular bells,halloween theme,psycho,requiem for a dream,crazy frog,everybody's talkin,the sound of silence,misirlou,son of a preacher man,immigrant song,come and get your love,hooked on a feeling,mr blue sky,brandy,i'm just ken,what was i made for,glory of love,the best around,cruel summer
+> Name a classical piece, opera or ballet
++ beethoven's 5th symphony,pathetique,spring,winter,2001 a space odyssey,jupiter,mars,nocturne in e flat,entry of the gladiators,barcarolle,vesti la giubba,queen of the night,the pearl fishers,orpheus,the moldau,prelude to the afternoon of a faun
+> Name a musical term, or a part of written music
++ clef,bar line,repeat,rit,acapella,opera,dissonance,consonance,articulation,double bar line,4\/4,3\/4,waltz,6\/8,do,re,mi,fa,sol,la,ti,transpose,chromatic,diatonic,lick,jam,encore,setlist,theme,variation,texture,monophonic,polyphonic,homophonic,atonal,tuplet,root,tritone,perfect fifth,score,b flat
+> Name a percussion instrument
++ jingle bells,drum pad,drum machine,808,pots and pans,body percussion,clapping,snapping,stomping,singing bowl,quints,field drum,ocean drum,bell tree,church bell,hammered dulcimer,beatbox,sandpaper blocks,afuche,donkey jaw
+> Name a part of a guitar, piano or drum set
++ frame,splash,china,brushes,mallet,double bass pedal,prop stick,low e string,volume pedal,amp cable,effects pedal,dots,horn
+@animals
+> Name a type of bear
++ red panda,koala,sun,teddy,gummy,yogi,smokey,pooh,winnie the pooh,andean,himalayan,care,paddington,baloo,glacier,water,berenstain,chicago,ice
+> Name a type of owl
++ elf,night,hedwig,whiskered,oriental bay,winnie the pooh owl
+> Name a penguin species
++ african black footed,black footed,club,pittsburgh
+> Name a type of parrot
++ ringneck,moluccan,blue macaw,alexandrine,norwegian blue,polly,lilac crowned amazon,yellow naped amazon,jenday,nanday
+> Name a popular dog name
++ bluey,chief,kylo,frodo,gandalf,sirius,fenrir,killer,cujo,fang
+@places
+> Name a territory or possession of the United States
++ washington dc,navassa,philippines,cuba,panama canal zone
+> Name one of the Seven Wonders (ancient or new)
++ pyramid of giza
+> Name a neighborhood, borough or street in New York City
++ the village,central park west,columbus circle,union square,washington square,herald square,rockefeller center,first avenue,125th street,jamaica estates
+> Name a Hawaiian island
++ coconut island
+@barbie
+> Name one of Barbie’s friends or family
++ barbie,barbie brooklyn roberts,malibu,scott,travis,skooter,grandma,taffy,weird barbie,earring magic ken,growing up skipper,trent,dexter
+> Name a Barbie movie
++ camping fun,toy story 3,my scene goes hollywood,a camping we will go
+> Name one of Barbie’s pets (Dreamhouse Adventures era)
++ tawny,bibble,sequin,serafina,lacey,cali
+> Name a famous Barbie doll or doll line
++ number one ponytail,swirl ponytail,walking barbie,talking barbie,sugar daddy ken,tattoo barbie,pregnant midge,oreo barbie,big mac barbie,presidential barbie,extra fly,butterfly princess,magic moves,loving you barbie,splash n color,hula hair,jewel hair mermaid,ultra hair,glitter hair,dance n twirl,cool shoppin,fashion model collection,collector,role models,i love lucy,marilyn monroe,scarlett o'hara,my size barbie,my first barbie,winter velvet,birthstone barbie,zodiac barbie,colorforms,cut and style,busy barbie,free moving barbie,sweet 16,growin pretty hair,mod barbie,enchanted evening,solo in the spotlight,dentist barbie,vet barbie,teacher barbie,totally yo yo barbie,creatable world,barbie style,bead blast,movin groovin,wnba barbie,nascar barbie
+> Name something that’s pink
++ corvette,energizer bunny,sakura,conversation hearts,brain,gender reveal,girls bedroom,prom dress,legally blonde,mean girls,on wednesdays we wear pink,p!nk,pink pony club,fluttershy's hair,my little pony,spoonbill,pink dolphin,nerds,homer's donut,homer simpson's donut,strawberry frosted donut,snowball,hostess snoball,pink slip,the pink ladies,franken berry,himalayan pink salt,sleeping beauty's dress,aurora's dress,princess bubblegum,majin buu,kabuto,mary kay cadillac,strawberry yogurt,medium rare steak,glitter,razor,lady speed stick,sweet n low,baskin robbins spoon,lyft,cosmopolitan
+> Name a Barbie accessory
++ boa,cell phone,cup,doctor bag,doctor's bag,beach towel,beach ball,pool float,flippers,snorkel,wedding dress,bouquet,skirt,jeans,cowboy boots,flats,wedges,barrette,clip in hair,stand,dog,kitten,leash,pet carrier,closet,car,corvette,fairy wings,paint palette,fan,blanket,pillow,sleep mask,teddy bear,record player,tray,teapot,whistle
+> Name a celebrity, movie or brand that had its own Barbie doll
++ destiny's child,aaliyah,celia cruz,zendaya,laverne cox,naomi osaka,serena williams,venus williams,ibtihaj muhammad,gabby douglas,simone biles,laurie hernandez,misty copeland,lebron james,dwyane wade,ava duvernay,shonda rhimes,nicki minaj,katy perry,heidi klum,rosie the riveter,brooke shields,twiggy,julia,diahann carroll,new kids on the block,spice girls,hilary duff,lindsay lohan,olsen twins,mary kate and ashley,goldie hawn,reba mcentire,faith hill,tim mcgraw,carmen miranda,clark gable,vivien leigh,dirty dancing,katniss,edward,bella,jacob,poison ivy,harley quinn,black canary,lord of the rings,legolas,arwen,mulder and scully,barbarella,downton abbey,jack sparrow,king arthur,wicked,elphaba,glinda,ted lasso,dallas cowboys cheerleaders,jeep,m&m's,burger king,gucci,coach,kate spade,louboutin,christian louboutin,kappa,tokidoki,pac man,uno,monopoly,sesame street,jane goodall,queen elizabeth,queen elizabeth ii,princess diana,kate middleton,prince william,day of the dead,dia de los muertos,wednesday addams,tippi hedren,the avengers,emma peel,kristi yamaguchi,tara lipinski,mia hamm,sue bird,diana taurasi,barbie x stranger things,stranger things
+> Name a Mattel toy, game or brand (besides Barbie)
++ thomas,pop the pig,blink,othello,upwords,jurassic world dinosaurs,wwe figures,disney princess,dc super hero girls,secret wars,battlestar galactica,vertibird,lie detector,barbie,skipper,disney cars,lightning mcqueen,diecast,hot wheels track,girl tech,password journal,bitty baby,trolls,gas out,kaboom,hydro strike,fireman sam,pingu,angelina ballerina,mike the knight,lady lovely locks,hot looks,dancerina,swingy,scooba doo,charmin chatty,rock flowers,upsy downsy,creatable world
+> Name a type of Ken doll or something Ken has been
++ magic earring ken,sunsational malibu ken,moon ken,military,army,navy,tennis,golfer,gamer,musician,ballet dancer,ballerino,scientist,businessman,country singer,cool ken,dream glow ken,rappin rockin ken,in line skating ken,camp ken,fraternity ken,sailor,yachtsman,just ken,i'm just ken,ryan gosling,simu liu,kenough,i am kenough,mojo dojo casa house,allan,ken 1961,flocked hair ken,bendable leg ken,new good looking ken,sun valley ken,rio de janeiro ken,arabian nights ken,little theatre ken,hunter,swimmer,diver,jogger,scuba diver,wizard,fairy,genie,vampire,barbie's boyfriend,bodybuilder,marine biologist,interior designer,waiter,construction worker,mailman,farmer,zookeeper,paramedic,judge,ken with prosthetic leg,blonde ken,slim ken,broad ken,original ken
+> Name something for a birthday or tea party
++ lemonade,cream,tarts,dresses,princess dress,wand,teddy bear,kazoo,happy birthday sign,face paint,camera,chocolate,fruit,strawberries,tray,spoons,little spoons,lace,mad hatter,white rabbit,alice in wonderland,the queen,pinky up,pinkies out,fairy lights,glitter,slime,juice boxes,hot dogs,cake topper,frosting,sprinkles,treasure hunt,friendship bracelets,nail polish,makeup
+> Name something sparkly or shiny
++ penny,quarter,watch,rolex,smile,cinderella's slipper,glass slipper,taylor swift's outfit,taylor swift,vampire,twilight vampire,unicorn,unicorn horn,rarity,mermaid,fairy,fairy dust,pixie dust,fish,dvd,spoon,hardwood floor,marble,bow,balloon,mylar balloon,spider web with dew,puddle,moonlight,lightning,sparkling cider,soda,rock candy,ring pop,pop rocks,jello,oil,beetle shell,hummingbird,peacock,abalone,bumper,motorcycle,spaceship,robot,c3po,c-3po,disco,vegas,las vegas,broadway sign,microphone,sunglasses,window,snow globe,magic wand,wand,michael jackson's glove,glove,cookware,pots and pans,plastic,vinyl,leather,latex,apple,waxed car,charizard,pokemon card,holographic card,shiny pokemon
+> Name a singer, song or thing you’d find at a girls’ sleepover or dance party
++ scary movie,chick flick,cucumbers,hair curlers,braiding hair,dance party,boys,slime,cookie dough,brownies,matching pajamas,fuzzy socks,magazines,board games,dynamite,miley cyrus,hannah montana,katy perry,selena gomez,ariana grande,billie eilish,justin bieber,jonas brothers,backstreet boys,nsync,bts,blackpink,huntrix,lady gaga,beyonce,rihanna,madonna,whitney houston,cyndi lauper,lizzo,dua lipa,carly rae jepsen,kesha,teddy bear,hot chocolate,mocktails,glow sticks,polaroid camera,macarena,cha cha slide,cupid shuffle,staying up late,no sleep,giggling,sibling,the notebook,twilight,dirty dancing,grease,13 going on 30,clueless,legally blonde
+@pony
+> Name a My Little Pony character (any generation)
++ storm king,grubber,capper,captain celaeno,queen novo,princess skystar,pharynx,garble,igneous rock,li'l cheese,mr cake,mrs cake,fleur de lis,countess coloratura,star swirl the bearded,star swirl,rockhoof,mistmane,flash magnus,somnambula,mage meadowbrook,stygian,ak yearling,ahuizotl,wind sprint,autumn blaze,little strongheart,chief thunderhooves,iron will,stellar flare,firelight,bow hothoof,windy whistles,bright mac,pear butter,grand pear,gummy,angel bunny,winona,opalescence,tank,owlowiscious,philomena,tiberius,roseluck,carrot top,berry punch,colgate,amethyst star,dinky,ruby pinch,noi,cup cake,carrot cake,mulia mild,donut joe,sprout cloverleaf,sprout,phyllis cloverleaf,phyllis,alphabittle,argyle,cloudpuff,mctippy,posey bloom,jazz hooves,rocky riff,dahlia,megan,danny,molly,wind whistler,spike the dragon,moochick,smooze,the smooze,hydia,reeka,draggle,catrina,grogar,tirac,scorpan,star catcher,skywishes,wysteria,sweetberry,sparkleworks,kimono,rainbow swirl,coconut cream,whimsey weatherbe,adagio dazzle,aria blaze,sonata dusk,gloriosa daisy,timber spruce,juniper montage,wallflower blush,sci twi,midnight sparkle,daydream shimmer,principal celestia,vice principal luna,principal cinch,sour sweet,sunny flare,indigo zap,sugarcoat,lemon zest,vignette valencia,medley,glory,twilight g1,mimic,fizzy,gusty,shady,magic star,paradise,galaxy,lofty,north star,ribbon,buttons,cupcake,truly,masquerade,gingerbread,lickety split,heart throb,sundance,skydancer,windy,moonstone,starshine,sunlight,tootsie,melody,sweetheart,bright eyes,patch,clover,bon bon tales,ace,teddy,lancer,cheval
+> Name a My Little Pony villain
++ the shadowbolts,shadowbolts,sci twi,rover,changelings,tatzlwurm,manticore,cockatrice,cerberus,bugbear,roc,spoiled rich,filthy rich,king charlatan,the ghastlies,trggle,fluttershy flutterbat,flutterbat,inspiration manifestation rarity,nightmare rarity,evil pie hater dopple,mean twilight,mirror pool pinkies,poison joke,plunder vines,sphinx,hoops,dumbbell,snips,snails
+> Name a place in Equestria (or the newer pony world)
++ friendship castle,whinnyapolis,joe's donuts,pie rock farm,cloudominium,starlight's village,royal guard barracks,train station,friendship express,clubhouse,cmc clubhouse,equestria girls world,breezie blossom,brighthouse,starscout island,isle of scaly dragons,lighthouse,undiscovered west,moon,the moon
+> Name one of the Pillars of Old Equestria
++ mage meadowbrook
+> Name a dragon from My Little Pony
++ crimson dragon,tumble,lava,spike the dog,jade singer
+> Name a cutie mark (what’s pictured)
++ gems,crescent moon,notes,green apple,green apple slice,apple core,puzzle piece,ice cream cone,peppermint,magnifying glass,question mark,cross,rose,daisy,lily,tulip,clover,necklace,hat,theater masks,scale,dollar sign,coin,fleur de lis,wind,phoenix,seahorse,dragonfly,turtle,cat,acorn,pinecone,mountain,accordion,beaker,equal sign,whistle,football,golf club,bowling pin,bow tie,safety pin,cog,boat,guitar,violin,drum,headphones,record,helmet,torch,unicorn horn,firework,fireworks,sunburst,sunflower,skateboard,apple with butterfly,mirror,perfume bottle,lotus flower,comb,tooth,toothpaste,letter,envelope,suitcase,hat with star,badge,horn,gumball machine,waffle,pretzel,blank flank
+> Name a shop, building or business in Ponyville or the pony world
++ toy store,toy shop,farmers market,restaurant,crusader clubhouse,animal sanctuary,wonderbolts headquarters,brighthouse,sheriff's office,tea room,smoothie cart,juice bar,trixie's wagon,trixie's stage,film studio,hotel,bridleway,museum,castle,royal castle,crystal castle,royal library,dress shop,hat shop,jewelry store,music store,bank,photo studio,hair salon,ice cream shop,candy shop,bon bon's candy shop,the pie shop,well,fountain,dam,stadium,clock tower,telegraph office,starlight's friendship school,friendship school,ogres and oubliettes shop,comic book shop,enchanted comics,antique shop
+> Name a pony pun, exclamation or phrase from the show
++ oh my gosh,nnope,of all the worst things that could happen,okie dokie lokie,cutie mark,cutie mark crusaders yay,blank flank,hoofwork,marestream,whinny,hay there,horseapples,the royal we,huzzah,fun,assuming direct control,celestia's sake,for celestia's sake,land sakes,silly filly,rutabaga,parasprite,you rock woohoo,woo hoo,party cannon,it's party time,winter wrap up,hoof to hoof,mark my words,make your mark,buckball,bucking apples,apple bucking,apple a day,honest as the day is long,great and powerful,behold,herd,rein in,bridle,hoofsies,hooves,sisterhooves social,hearth's warming,nightmare night,nightmare night what a fright give us something sweet to bite,sweet apple acres,princess of friendship,element of harmony,fluttershy yay,fluttershy's yay,this calls for a party
+> Name a horse color or marking
++ fleabitten,silver,white face,tiger stripes,golden,gold,red,blond,blonde,tan,freeze brand,pink nose,wall eye
+> Name something a horse wears or a rider uses
++ shoes,jeans,belt buckle,vest,curb chain,lariat,number,flower wreath,roses,garland of roses,turnout rug,gaiters,stock tie,bandana,poncho,sulky,cheek strap,tack,sweater,jersey,silks,racing silks,goggles,top hat,tailcoat,number bib,costume
+> Name a horse gait, riding style or horse event
++ three day eventing,saddle bronc,bull riding,trail ride,flat racing,quarter horse racing,chariot racing,rose parade,showmanship,halter,4-h,groundwork,lunging,ranch riding,mutton busting,therapeutic riding,plowing,flying lead change,lead change,side pass,half halt,spanish walk,bucking,rearing,posting,posting trot,sitting trot,two point,hand gallop,working trot,medium trot,run,sprint
+> Name a part of a horse
++ haunches,throat,feathering,chin,face,skin,fur,brain,hide,eyelashes,spine,skeleton,bones,butt
+> Name a famous horse, real or fictional
++ rachel alexandra,major,joey from war horse,fru fru,napoleon,buttercup,reckless,ichabod's horse,tanglefoot,baba looey,spirit stallion of the cimarron,unicorn,charlie,butt stallion,sardine,hoof hearted,potoooooooo,potoooooooo pot 8 os,kincsem,war emblem,justin morgan,figure,poco bueno,impressive,moorlands totilas,special week,gold ship,haru urara,tokai teio,brumby,penny,midnight,thunder,lightning
+> Name something you’d find in a barn, stable or on a ranch
++ rat,bat,cowboy hat,cowgirl,farmer,mud,spider webs,chicken coop,ranch hand,saddle blanket,blankets,blacksmith,salt block,wagon,hay wagon,rake,cattle,bull,pony,milk pail,sprinklers,irrigation,barrel,barrels,kittens,puppies,sheepdog,border collie,old car,fresh air,dust,vet,saddle soap,cattle prod,first aid kit,baler,crops,field,corn
+@screen
+> Name a Disney or Pixar animated movie
++ cars 2,cars 3,james and the giant peach,song of the south,ducktales the movie
+> Name a Harry Potter character
++ he who must not be named,malfoy,narcissa,fred and george,percy,padma,professor umbridge,sprout,uncle vernon,aunt petunia,petunia,kingsley,aberforth,ariana,queenie,credence,dolohov,sirius's mom,ernie prang,whomping willow,basilisk,dementor,trevor the toad
+> Name a Star Wars character
++ chewy,ben kenobi,the emperor,ewok,queen amidala,director krennic,kanan,hera,shmi,uncle owen,aunt beru,biggs,luminara,jocasta nu,captain panaka,boss nass,bastila,cere,stormtrooper,storm trooper,clone trooper,jawa,tusken raider,sand people,wampa,tauntaun,porg,lama su,dexter jettster,zam wesell,luthen,marrok,sabine,huyang,sol
+> Name a Marvel Cinematic Universe movie
++ gotg 3,hulk
+> Name a Friends character
++ dr green,the monkey,the scientist guy,chandler's dad,joanna,danny,the holiday armadillo,holiday armadillo,phoebe sr,crap bag,drake ramoray,the copy girl,bonnie,will,brad pitt,parker,kristen,cassie
+> Name a character from The Office
++ pete,bob vance vance refrigeration,jo,val,madge,lonny,esther,brian the boom guy,helene,pam's mom,donna,hunter,devon,blind guy mcsqueezy,santa bond,classy santa,agent michael scarn,big tuna,ashton kutcher,philip,threat level midnight,samuel l chang,broccoli rob,here comes treble,wally amos,justin,beth,troy underbridge,ravi,isabel,isabelle,zeke,jeb,fannie,dwight's cousin mose
+> Name a SpongeBob SquarePants character
++ old lady,nat,chocolate,johnny elaine,dood,squidward's house,mrs squarepants,gene,the french narrator,french narrator,kevin the sea cucumber,the strangler,sergeant sam roderick,nematode,clam,don the whale,the cyclops,cyclops,king triton,robot krabs,handsome squidward,squidina,star,dirty dan,pinhead,cannonball jenkins,captain jim,stanley,sherm,monroe rapp,the anchovies,anchovies,rube,purple doctorfish,officer,debbie rechid,slappy,king krabs,queen jellyfish,moth,the inspector,health inspector,sweet sue,tiki
+> Name an Avatar, Phineas & Ferb, Gravity Falls or Bluey character
++ cabbage merchant,cabbage guy,my cabbages guy,jake sully,neytiri,ducky momo,mitch,stan,lil gideon,jeff the gnome,tad strange,jack,the grannies,janet and rita,featherwand,bella,grandad,captain,juniper,digger,hercules,bentley,the magic xylophone,shaun,escape,lila,romeo mcflourish
+> Name a cartoon or animated TV show
++ all grown up,clifford,bugs bunny,road runner,mickey mouse,lilo and stitch the series,gumball,my gym partner's a monkey,superman,spider man the animated series,garfield,tiny toons,freakazoid,the tick,earthworm jim,sonic x,clone wars,hazbin hotel,helluva boss,final space,infinity train,centaurworld,love death and robots,primal,blue eye samurai,dr katz,duckman,clone high,drawn together,brickleberry,paradise pd,close enough,tuca and bertie,lego ninjago,ninjago,monster high,veggietales,liberty's kids,where in the world is carmen sandiego,carmen sandiego,digman,krapopolis,the great north,duncanville,praise petey,common side effects,creature commandos,long story short
+> Name an anime
++ naruto shippuden,boruto,dragon ball super,fullmetal alchemist brotherhood,ghibli,weathering with you,suzume,nichiren,kuroko no basket,great teacher onizuka,frieren beyond journey's end,dungeon meshi,zom 100,wind breaker,classroom of the elite,log horizon,accel world,date a live,high school dxd,food wars shokugeki no soma,uma musume,girls und panzer,lain,redline,ouran,special a,snow white with the red hair,yona of the dawn,moriarty the patriot,dororo,the way of the househusband,aggretsuko,laid back camp,toilet bound hanako kun,saiki k,the disastrous life of saiki k,tenchi muyo,vision of escaflowne,record of lodoss war,love hina,rosario vampire,to love ru,orb,gachiakuta,the fragrant flower blooms with dignity,lazarus,the summer hikaru died
+> Name a sitcom
++ girl meets world,a different world,martin,living single,third rock from the sun,the bernie mac show,schooled,don't trust the b,mary tyler moore,the bob newhart show,the parkers,kenan and kel,drake and josh,icarly,victorious,hannah montana,wizards of waverly place,suite life of zack and cody,the suite life of zack and cody,even stevens,lizzie mcguire,that's so raven,good luck charlie,jessie,austin and ally,dick van dyke,barry,atlanta,insecure,young and hungry,trial and error,the mindy project,workaholics,reno 911,grace under fire,animal control,going dutch,leanne,the studio
+> Name a drama, action or sci-fi TV show
++ a knight of the seven kingdoms,fear the walking dead,the white lotus,tulsa king,mayor of kingstown,lioness,torchwood,strange new worlds,picard,discovery,the book of boba fett,the acolyte,skeleton crew,falcon and the winter soldier,hawkeye,ms marvel,she hulk,secret invasion,agatha all along,jessica jones,luke cage,iron fist,the punisher,legends of tomorrow,batwoman,gen v,peacemaker,the penguin,watchmen,stargate atlantis,foundation,for all mankind,see,halo,the lord of the rings the rings of power,wheel of time,shadow and bone,the last kingdom,spartacus,rome,the tudors,reign,the originals,legacies,90210,elite,dark,lupin,manifest,the umbrella academy,umbrella academy,one piece,the terminal list,the night agent,hannibal,mindhunter,baywatch,911 lone star,seal team,the good wife,billions,the pacific,masters of the air,black sails,mayans mc,justified,longmire,poker face,only murders,elsbeth,big little lies,sharp objects,the bear,shameless,orange is the new black,the act,yellowjackets,from,dept q,adolescence,ballard,bosch,the lincoln lawyer,goliath,your honor,sweet magnolias,the chosen,house of david,heartland,xena,hercules,highlander,outer limits,alfred hitchcock presents,kung fu,emergency,days of our lives,the young and the restless,all my children,guiding light,as the world turns,one life to live,alien earth,murderbot,pluribus,it welcome to derry,talamasca,ironheart,heated rivalry
+> Name a reality, talent or competition TV show
++ dual survival,teen mom,16 and pregnant,the kardashians,the real housewives of salt lake city,real housewives of beverly hills,drag race,honey boo boo,this old house,iron chef america,gordon ramsay's 24 hours to hell and back,celebrity apprentice,supernanny,wife swap,nanny 911,rock of love,punk'd,candid camera,ninja warrior,la ink,miami ink,skin wars,blown away,glow up,making the cut,next in fashion,selling the oc,mystery diners,catfish,nathan for you,the rehearsal,jury duty,the gong show,rock star inxs,relative race,byutv relative race,floor is lava,tough as nails,rhythm and flow,pop the balloon,love on the spectrum,last one standing,love after lockup,the masked dancer,siesta key,duck family treasure,mountain monsters,life below zero,alaska the last frontier
+> Name a game show
++ classic concentration,global guts,beat shazam,russian roulette,the gong show,let's ask america,winsanity,cash explosion,distraction,friend or foe,taskmaster,qi,most extreme elimination challenge,american ninja warrior,nickelodeon guts,slime time live,bamzooki,think tank,trashed,make me laugh,25 words or less,person place or thing,pop culture jeopardy,the hustler,titan games,the $1000000 chance of a lifetime,sports jeopardy,rock and roll jeopardy,jep,wheel 2000,go,split second,the big spin,million dollar password,set for life,game show in my head,scattergories,flip side,lucky 13
+> Name a kids’ TV show (live action or educational)
++ out of the box,the magic school bus,mighty morphin power rangers,suite life on deck,legends of the hidden temple,guts,slime time live,figure it out,mathnet,odd squad,cyberchase,arthur,super simple songs,cocomelon,mr noodle,elmo's world,allegra's window,allegra's window,shining time station,thomas the tank engine,noddy,kidsongs,the friendly giant,the wonder years,smart guy,art attack,crafting,the joy of painting,bob ross,emily's wonder lab,brainchild,waffles and mochi,julie's greenroom,not too late show,jack's big music show,johnny and the sprites,the hoobs,bodger and badger,big bag,big bird,storytime,wimzie's house,the noddy shop,the huggabug club,the magic garden,zoobilee zoo,lidsville,shazam,isis,superhuman samurai syber squad,the zack files,saved by the bell the new class,one world,university,just add magic,gortimer gibbon's,annedroids,dino dan,percy jackson
+@sports
+> Name an NBA player
++ michael jordan/mj/his airness/air jordan,lebron james/king james/lebron/bron,kobe bryant/black mamba/kobe,magic johnson/magic,wilt chamberlain/wilt/wilt the stilt,stephen curry/steph/steph curry/chef curry,kevin durant/kd,anthony davis/ad,giannis antetokounmpo/greek freak/giannis,nikola jokic/joker/jokic,luka doncic/luka,anthony edwards/ant man/ant,kyrie irving/kyrie/uncle drew,chris paul/cp3,dwyane wade/d wade/flash,carmelo anthony/melo,damian lillard/dame/dame time,russell westbrook/russ/brodie,james harden/the beard,kawhi leonard/kawhi/the klaw,paul george/pg13/playoff p,karl malone/the mailman/mailman,jimmer fredette/jimmer,allen iverson/ai/the answer,tracy mcgrady/tmac/t-mac,charles barkley/sir charles/chuck,dennis rodman/the worm,hakeem olajuwon/hakeem/the dream,david robinson/the admiral,dirk nowitzki/dirk,kevin garnett/kg/the big ticket,klay thompson/klay,draymond green/draymond,zion williamson/zion,lamelo ball/lamelo,karl-anthony towns/kat,boban marjanovic/boban,bronny james/bronny,andrei kirilenko/ak47,pete maravich/pistol pete,derrick rose/d rose/d-rose,dwight howard/superman,shaquille o'neal/shaq/the big diesel/big aristotle,tim duncan/the big fundamental,victor wembanyama/wemby,shai gilgeous-alexander/sga/shai,julius erving/dr j/doctor j,vince carter/vinsanity/air canada,kristaps porzingis/kp/the unicorn,larry bird/larry legend,clyde drexler/clyde the glide,gary payton/the glove,shawn kemp/reign man,paul pierce/the truth,lamarcus aldridge/lma,anfernee hardaway/penny hardaway/penny,glen davis/big baby,cooper flagg/coop,aj dybantsa,ace bailey
+> Name an NFL player
++ eli manning/eli,lamar jackson/lamar,dak prescott/dak,ben roethlisberger/big ben,saquon barkley/saquon,christian mccaffrey/cmc,derrick henry/king henry,walter payton/sweetness,marshawn lynch/beast mode,ladainian tomlinson/lt,ezekiel elliott/zeke,terrell owens/t.o./to,chad johnson/ochocinco/chad ochocinco,odell beckham jr/obj/odell,tyreek hill/cheetah,antonio brown/ab,deion sanders/prime time/coach prime,joe greene/mean joe greene,joe namath/broadway joe,william perry/refrigerator perry/the refrigerator/the fridge,johnny manziel/johnny football,ryan fitzpatrick/fitzmagic,ziggy ansah/ezekiel ansah,baker mayfield/baker,tua tagovailoa/tua,tom brady/tb12/the goat,calvin johnson/megatron,rob gronkowski/gronk,joe burrow/joe cool/joey b,joe montana/joe cool,peyton manning/the sheriff/peyton,raghib ismail/rocket ismail,cam newton/superman,jim kelly/machine gun kelly,ed jones/too tall jones,elroy hirsch/crazy legs hirsch,adrian peterson/ap/all day,ja'marr chase/jamarr chase,marvin harrison jr/marv,travis kelce/killa trav,nick chubb,micah parsons/the lion
+> Name a soccer player
++ cristiano ronaldo/cr7/ronaldo,lionel messi/messi/leo messi/la pulga,mohamed salah/mo salah,kevin de bruyne/kdb,garrincha,guillermo ochoa/memo ochoa,hirving lozano/chucky lozano,javier morales,diego luna,oliver kahn,michael ballack,alfredo di stefano,just fontaine,vinicius junior/vini jr/vinicius jr,ronaldo nazario/r9/fat ronaldo,zinedine zidane/zizou,javier hernandez/chicharito,emiliano martinez/dibu martinez,david beckham/becks,kylian mbappe/mbappe,edson arantes do nascimento/pele
+@music
+> Name a classical or film composer
++ johann strauss/johann strauss ii,richard strauss
+@places
+> Name a country in South America
++ colombia/columbia
+> Name a country where Spanish is an official language
++ colombia/columbia
+> Name a country that starts with C
++ colombia/columbia
+@food
+> Name a breakfast food
++ jello
+@house
+> Name a piece of furniture
++ locker
+> Name something you’d find in a garage
++ seeds
+> Name something you’d find in a yard or garden
++ seeds
+> Name something soft
++ baby's butt,mittens
+> Name something round
++ tablet
+@food
+> Name a type of cheese
++ cheese whiz,head cheese
+> Name a type of potato or potato dish
++ fried
+> Name a type of cookie
++ alfajores
+> Name a seafood people eat
++ scampi
+> Name a type of sushi or sushi filling
++ onigiri
+> Name a food you eat with your hands
++ cheese curds
+> Name something you can do to an egg (or a way to cook one)
++ baste,coddle,smoke
+@sports
+> Name a sport played with a ball
++ tee ball
+> Name a position on a sports team
++ infield
+> Name a playground game
++ baseball
+> Name a martial art or fighting style
++ arm wrestling
+> Name a term from football (American)
++ pitch,hurdle,pick
+> Name a mode, weapon, building or skin term from Fortnite, or a gaming slang word
++ carry
+@science
+> Name a subatomic particle, atom part or physics term
++ particle accelerator
+@music
+> Name a music genre
++ christmas
+> Name a song you’d hear at a wedding or slow dance
++ crazy love,to make you feel my love
+@animals
+> Name a type of owl
++ snow
+@pony
+> Name a My Little Pony villain
++ ursa major,witches
+@screen
+> Name a Star Wars character
++ hondo
+> Name a drama, action or sci-fi TV show
++ wonder man

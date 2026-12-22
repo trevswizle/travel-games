@@ -1,0 +1,427 @@
+# Prompts that also accept another prompt's answers (never shown, at least Uncommon).
+# > category | prompt        then        % category | prompt [| word to add at the end]
+@animals
+> Name an animal that lives in the ocean
+% animals | Name a type of whale or dolphin
+% animals | Name a type of fish
+% animals | Name a type of shark
+% animals | Name a crab, lobster, shrimp or other crustacean
+% animals | Name a snail, clam, squid or other mollusk
+@animals
+> Name an insect
+% animals | Name a butterfly or moth
+% animals | Name a type of beetle
+@animals
+> Name a reptile
+% animals | Name a type of snake
+% animals | Name a type of lizard
+@animals
+> Name a bird
+% animals | Name a bird that can't fly
+% animals | Name a type of owl
+% animals | Name a type of duck, goose or swan
+% animals | Name a bird of prey
+% animals | Name a penguin species
+% animals | Name a type of parrot
+@animals
+> Name a mammal
+% animals | Name a big cat or wild cat
+% animals | Name a type of bear
+% animals | Name a type of whale or dolphin
+% animals | Name a rodent
+% animals | Name a monkey, ape or other primate
+% animals | Name a marsupial
+% animals | Name a type of deer or antelope
+@food
+> Name a pizza topping
+% food | Name a type of cheese
+% food | Name a vegetable
+% food | Name a hot or sweet pepper
+% food | Name a type of sausage
+@food
+> Name a fruit
+% food | Name a kind of berry
+% food | Name a citrus fruit
+% food | Name a tropical fruit
+@food
+> Name a breakfast food
+% food | Name a fruit
+% food | Name a breakfast cereal
+% food | Name a type of donut or pastry
+% food | Name a coffee drink
+% food | Name a type of tea | tea
+% food | Name a type of juice or juice brand | juice
+% food | Name a type of sausage
+@food
+> Name a dessert
+% food | Name an ice cream flavor | ice cream
+% food | Name a type of cookie | cookie
+% food | Name a flavor or type of cake | cake
+% food | Name a kind of pie | pie
+% food | Name a type of donut or pastry
+@food
+> Name something people put on a hot dog
+% food | Name a type of cheese
+% food | Name a vegetable
+% food | Name a hot or sweet pepper
+% food | Name a sauce or condiment
+@food
+> Name a fast food chain
+% food | Name an ice cream, donut, coffee or dessert chain
+@food
+> Name a kind of soup
+% food | Name a vegetable
+% food | Name a type of bean, pea or lentil
+@food
+> Name an ice cream flavor
+% food | Name a fruit
+% food | Name a dessert
+% food | Name a candy
+% food | Name a type of cookie
+@food
+> Name a flavor or type of cake
+% food | Name a fruit
+@food
+> Name a kind of pie
+% food | Name a fruit
+@food
+> Name a seafood people eat
+% animals | Name a type of fish
+% animals | Name a crab, lobster, shrimp or other crustacean
+% animals | Name a snail, clam, squid or other mollusk
+@food
+> Name a type of sushi or sushi filling
+% food | Name a seafood people eat
+% food | Name a vegetable
+@food
+> Name something in or on a taco
+% food | Name a type of cheese
+% food | Name a vegetable
+% food | Name a hot or sweet pepper
+% food | Name a sauce or condiment
+@food
+> Name a type of tea
+% food | Name a fruit
+% food | Name a spice or herb
+@food
+> Name a type of juice or juice brand
+% food | Name a fruit
+% food | Name a vegetable
+@food
+> Name something you'd find at a Thanksgiving dinner
+% food | Name a vegetable
+% food | Name a type of bread
+% food | Name a flavor or type of cake | cake
+% food | Name a kind of pie | pie
+@food
+> Name a food you eat with your hands
+% food | Name a fruit
+% food | Name a candy
+% food | Name a type of bread
+% food | Name a sandwich | sandwich
+% food | Name a type of cookie | cookie
+% food | Name a type of donut or pastry
+% food | Name a chip or salty snack
+@places
+> Name a famous landmark
+% places | Name one of the Seven Wonders (ancient or new)
+% places | Name a famous bridge, tower or skyscraper
+% places | Name a Great Lake
+% places | Name a national park or natural wonder outside the US
+% places | Name a famous street, square or road
+@places
+> Name an island
+% places | Name an island country
+% places | Name a Hawaiian island
+@places
+> Name a body of water
+% places | Name a famous river
+% places | Name a lake
+% places | Name a sea, bay or gulf
+% places | Name a waterfall
+@places
+> Name a mountain or mountain range
+% places | Name a volcano
+@house
+> Name something in a kitchen
+% house | Name a kitchen appliance
+% food | Name a spice or herb
+% food | Name a sauce or condiment
+@house
+> Name something in a toolbox
+% house | Name a tool (hand or power)
+@house
+> Name something you'd find in a garage
+% house | Name something in a toolbox
+% house | Name a tool (hand or power)
+% house | Name a holiday decoration
+@house
+> Name something you'd find in a bedroom
+% house | Name a piece of furniture
+% house | Name an article of clothing
+@house
+> Name something you'd find on a desk
+% house | Name a school supply
+% house | Name something you'd find in an office
+@house
+> Name an article of clothing
+% house | Name a type of shoe or footwear
+% house | Name a type of hat or headwear
+% house | Name a piece of jewelry or an accessory
+@house
+> Name something you'd find in a living room
+% house | Name a piece of furniture
+@house
+> Name something you'd find in a yard or garden
+% house | Name a type of flower
+% house | Name a type of tree
+% house | Name a type of bush, shrub or vine
+% house | Name a weed or wild plant
+@house
+> Name a toy
+% barbie | Name a Mattel toy, game or brand (besides Barbie)
+% barbie | Name a doll or doll brand that isn't Barbie
+@house
+> Name a type of vehicle or transportation
+% house | Name a type of boat or ship
+@house
+> Name something you'd find in a purse or backpack
+% house | Name a school supply
+% house | Name a piece of jewelry or an accessory
+@house
+> Name something you'd find in an office
+% house | Name something you'd find on a desk
+% science | Name a computer part, accessory or device
+@house
+> Name something you'd find in an attic, basement or storage unit
+% house | Name a piece of furniture
+% house | Name a holiday decoration
+% house | Name a tool (hand or power)
+% house | Name a toy
+@house
+> Name something you'd see at a grocery store
+% food | Name a fruit
+% food | Name a type of cheese
+% food | Name a soda or soft drink
+% food | Name a vegetable
+% food | Name a candy
+% food | Name a spice or herb
+% food | Name a type of bread
+% food | Name a breakfast cereal
+% food | Name a sauce or condiment
+% food | Name a chip or salty snack
+@barbie
+> Name a Barbie movie
+% barbie | Name a Barbie movie from 2001 to 2010
+% barbie | Name a Barbie movie or special from 2011 or later
+@barbie
+> Name a job Barbie has had
+% barbie | Name something Barbie does for work in medicine, science or tech
+% barbie | Name a sport Barbie plays or an athlete she has been
+% barbie | Name an artistic, fashion or entertainment job for Barbie
+% barbie | Name a public service, business or everyday job for Barbie
+@barbie
+> Name a Barbie accessory
+% house | Name a piece of jewelry or an accessory
+% house | Name a type of shoe or footwear
+% house | Name a type of hat or headwear
+@barbie
+> Name a sport Barbie plays or an athlete she has been
+% sports | Name a sport (any sport)
+@barbie
+> Name a character from any animated Barbie movie
+% barbie | Name a character Barbie plays in one of her animated movies
+% barbie | Name a villain from a Barbie movie
+% barbie | Name a pet or animal from a Barbie movie or show
+% barbie | Name a prince, love interest or male character in a Barbie movie
+% barbie | Name a fairy, mermaid or magical being from a Barbie movie
+% barbie | Name a royal character (princess, prince, king or queen) from a Barbie movie
+@barbie
+> Name something in Barbie's closet
+% house | Name an article of clothing
+% house | Name a type of shoe or footwear
+% house | Name a type of hat or headwear
+% house | Name a piece of jewelry or an accessory
+@barbie
+> Name a princess, real or made up
+% screen | Name a Disney princess or heroine
+% barbie | Name a royal character (princess, prince, king or queen) from a Barbie movie
+% pony | Name a princess from My Little Pony
+@barbie
+> Name a mythical or magical creature or person
+% science | Name a greek, roman, norse or egyptian god or mythical figure
+% sports | Name a Dungeons & Dragons or fantasy class, race or creature
+@barbie
+> Name something for a birthday or tea party
+% food | Name a dessert
+@barbie
+> Name something sparkly or shiny
+% science | Name a gemstone
+% science | Name a metal or alloy
+@barbie
+> Name a singer, song or thing you'd find at a girls' sleepover or dance party
+% music | Name a famous solo female singer
+% music | Name a boy band or girl group
+@barbie
+> Name a hobby, sport or activity Barbie and her sisters do
+% sports | Name a sport (any sport)
+% sports | Name a hobby or pastime
+@pony
+> Name a My Little Pony character (any generation)
+% pony | Name one of the Mane Six from Friendship Is Magic
+% pony | Name a My Little Pony villain
+% pony | Name a member of the Apple family
+% pony | Name a pet or animal friend from Friendship Is Magic
+% pony | Name a princess from My Little Pony
+% pony | Name a My Little Pony: A New Generation / Make Your Mark character
+% pony | Name an original 1980s (G1) My Little Pony
+% pony | Name an Equestria Girls character
+% pony | Name one of the Pillars of Old Equestria
+% pony | Name a dragon from My Little Pony
+% pony | Name a Wonderbolt or a fast flyer
+% pony | Name a unicorn from any My Little Pony generation
+% pony | Name a pegasus from any My Little Pony generation
+% pony | Name an earth pony from any My Little Pony generation
+% pony | Name a male pony, stallion or colt
+% pony | Name a foal, student or young character
+% pony | Name a character who isn't a pony
+% pony | Name a crystal pony, sea pony, flutter pony, breezie or kirin
+% pony | Name a G2, G3 or "newborn cutie" era pony (1997 to 2010)
+% pony | Name a relative of one of the main ponies
+@pony
+> Name a cutie mark (what's pictured)
+% house | Name a type of flower
+% food | Name a fruit
+% science | Name a gemstone
+@pony
+> Name a food or drink in the pony world
+% food | Name a fruit
+% food | Name a dessert
+% food | Name a vegetable
+@pony
+> Name a job or role ponies have
+% house | Name a job or occupation
+@pony
+> Name a famous horse, real or fictional
+% pony | Name a My Little Pony character (any generation)
+@pony
+> Name something you'd find in a barn, stable or on a ranch
+% animals | Name a farm animal
+% animals | Name a chicken breed
+% animals | Name a cattle breed
+@pony
+> Name another toy or cartoon brand from the '80s or '90s (like My Little Pony)
+% barbie | Name a Mattel toy, game or brand (besides Barbie)
+% barbie | Name a doll or doll brand that isn't Barbie
+@pony
+> Name something the Cutie Mark Crusaders have tried (or a talent a pony could have)
+% sports | Name a sport (any sport)
+% sports | Name a hobby or pastime
+@pony
+> Name something Rarity would love
+% science | Name a gemstone
+% house | Name a type of fabric or material for clothes
+@sports
+> Name a party or sleepover game
+% sports | Name a board game
+% sports | Name a card game
+@sports
+> Name a sport (any sport)
+% sports | Name a sport played with a ball
+% sports | Name an Olympic sport
+% sports | Name a winter sport
+% sports | Name a martial art or fighting style
+@sports
+> Name a hobby or pastime
+% sports | Name a sport (any sport)
+% sports | Name a sport played with a ball
+% sports | Name a dance or dance style
+@science
+> Name a type of rock or mineral
+% science | Name a gemstone
+@science
+> Name something in outer space
+% science | Name a planet or dwarf planet
+% science | Name a moon in our solar system
+% science | Name a constellation
+% science | Name a star or galaxy you can name
+% science | Name a NASA mission, rocket or spacecraft
+@science
+> Name a body part (outside or inside)
+% science | Name a bone in the human body
+% science | Name an organ in the human body
+% science | Name a muscle in the human body
+@science
+> Name a chemical, compound or acid
+% science | Name a chemical element
+% science | Name a gas
+@science
+> Name a famous historical figure (not a US president)
+% science | Name a famous scientist
+% science | Name an inventor or engineer
+% science | Name an astronaut or space explorer
+@science
+> Name an animal, plant or biology word from science class
+% science | Name a part of a cell
+@science
+> Name an IT or networking term
+% science | Name a computer programming, scripting or markup language
+% science | Name a computer part, accessory or device
+% science | Name a tech company, website or app
+@music
+> Name a musical instrument
+% music | Name a brass, woodwind or string instrument
+% music | Name a percussion instrument
+@music
+> Name a karaoke favorite
+% music | Name a Michael Jackson song
+% music | Name a Taylor Swift song
+% music | Name an Elvis Presley song
+% music | Name a Queen song
+% music | Name an ABBA song
+% music | Name a Beyoncé or Destiny's Child song
+% music | Name a Rihanna song
+% music | Name a Katy Perry, Lady Gaga or Kesha song
+% music | Name a Bruno Mars, Ed Sheeran or Justin Bieber song
+% music | Name an Adele, Ariana Grande, Billie Eilish, Olivia Rodrigo or Sabrina Carpenter song
+% music | Name an Imagine Dragons, OneRepublic, Coldplay or Maroon 5 song
+% music | Name a Madonna, Whitney Houston, Mariah Carey or Celine Dion song
+% music | Name a song by Eagles, Fleetwood Mac, Journey or Elton John
+% music | Name a song by AC/DC, Guns N' Roses, Aerosmith, Metallica, Bon Jovi or KISS
+% music | Name a Nirvana, Green Day, Blink-182, Fall Out Boy or My Chemical Romance song
+% music | Name a Garth Brooks, George Strait, Dolly Parton, Shania Twain or Carrie Underwood song
+% music | Name a Disney song (movie or parks)
+% music | Name a #1 hit song from the 1960s or 1970s
+% music | Name a #1 hit song from the 1980s
+% music | Name a #1 hit song from the 1990s
+% music | Name a #1 hit song from the 2000s
+% music | Name a #1 hit song from 2010 or later
+@music
+> Name a song you'd hear at a wedding or slow dance
+% music | Name a Michael Jackson song
+% music | Name a Taylor Swift song
+% music | Name a Queen song
+% music | Name an ABBA song
+% music | Name a Beyoncé or Destiny's Child song
+% music | Name a Bruno Mars, Ed Sheeran or Justin Bieber song
+% music | Name an Adele, Ariana Grande, Billie Eilish, Olivia Rodrigo or Sabrina Carpenter song
+% music | Name an Imagine Dragons, OneRepublic, Coldplay or Maroon 5 song
+% music | Name a Madonna, Whitney Houston, Mariah Carey or Celine Dion song
+% music | Name a song by Eagles, Fleetwood Mac, Journey or Elton John
+% music | Name a Garth Brooks, George Strait, Dolly Parton, Shania Twain or Carrie Underwood song
+% music | Name a Disney song (movie or parks)
+% music | Name a #1 hit song from the 1960s or 1970s
+% music | Name a #1 hit song from the 1980s
+% music | Name a #1 hit song from the 1990s
+% music | Name a #1 hit song from the 2000s
+% music | Name a #1 hit song from 2010 or later
+@screen
+> Name a cartoon or animated TV show
+% screen | Name an anime
+@screen
+> Name a drama, action or sci-fi TV show
+% screen | Name an anime
+> Name a cartoon or animated TV show
+% screen | Name a kids' TV show (live action or educational)
+> Name a sitcom
+% screen | Name a cartoon or animated TV show

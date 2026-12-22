@@ -1,0 +1,108 @@
+@words
+? Name a word that starts with Q
+! word w=>w[0]==='q'
+? Name a word that starts with X or Z
+! word w=>w[0]==='x'||w[0]==='z'
+? Name a word that ends in X
+! word w=>w.endsWith('x')
+? Name a word with a double Z
+! word w=>w.includes('zz')
+? Name a word of 10 or more letters
+! word w=>w.length>9
+? Name a 3-letter word with no A, E or I
+! word w=>w.length===3&&!/[aei]/.test(w)
+? Name a 4-letter word that starts with J
+! word w=>w.length===4&&w[0]==='j'
+? Name a word that ends in -OLOGY
+! word w=>/olog(y|ies)$/.test(w)
+? Name a word that ends in -ISM
+! word w=>w.endsWith('ism')
+? Name a word that ends in -OUS
+! word w=>w.endsWith('ous')
+? Name a word that ends in -TION with 6 letters or fewer
+! word w=>w.length<7&&/tions?$/.test(w)
+? Name a word that ends in -IGHT
+! word w=>w.endsWith('ight')
+? Name a word with OUGH in it
+! word w=>w.includes('ough')
+? Name a word that starts with KN
+! word w=>w.startsWith('kn')
+? Name a word with PH in the middle or at the end
+! word w=>w.indexOf('ph',1)>0
+? Name a palindrome (a word that reads the same backwards)
+! word w=>w.length>2&&w===[...w].reverse().join('')
+? Name a word that contains every vowel: A, E, I, O and U
+! word w=>/a/.test(w)&&/e/.test(w)&&/i/.test(w)&&/o/.test(w)&&/u/.test(w)
+? Name a word with no A, E, I, O or U (any length)
+! word w=>w.length>1&&!/[aeiou]/.test(w)
+? Name a word with three or more of the same letter
+! word w=>/(.).*\1.*\1/.test(w)&&w.length<9
+? Name a word with two sets of double letters (like "balloon")
+! word w=>/(.)\1.*(.)\2/.test(w)
+? Name a word whose letters are in alphabetical order (like "almost")
+! word w=>w.length>3&&[...w].every((c,i)=>!i||c>=w[i-1])
+? Name a word you can type on just the top row of a keyboard (QWERTYUIOP)
+! word w=>w.length>3&&/^[qwertyuiop]+$/.test(w)
+? Name a word you can type on just the middle row of a keyboard (ASDFGHJKL)
+! word w=>w.length>2&&/^[asdfghjkl]+$/.test(w)
+? Name a word made only from the letters in AIRPLANE
+! word w=>w.length>3&&(l=>[...w].every(c=>{const i=l.indexOf(c);if(i<0)return false;l.splice(i,1);return true}))([...'airplane'])
+? Name a word made only from the letters in CHRISTMAS
+! word w=>w.length>3&&(l=>[...w].every(c=>{const i=l.indexOf(c);if(i<0)return false;l.splice(i,1);return true}))([...'christmas'])
+? Name a word made only from the letters in SUBWAY TRAIN
+! word w=>w.length>3&&(l=>[...w].every(c=>{const i=l.indexOf(c);if(i<0)return false;l.splice(i,1);return true}))([...'subwaytrain'])
+? Name a word made only from the letters in RAINBOW DASH
+! word w=>w.length>3&&(l=>[...w].every(c=>{const i=l.indexOf(c);if(i<0)return false;l.splice(i,1);return true}))([...'rainbowdash'])
+? Name a word with CAT in it
+! word w=>w.includes('cat')&&w!=='cat'
+? Name a word with ANT in it
+! word w=>w.includes('ant')&&w!=='ant'
+? Name a word that starts with FIRE, WATER or SNOW
+! word w=>/^(fire|water|snow)./.test(w)
+? Name a word that starts with SUN, MOON or STAR
+! word w=>/^(sun|moon|star)./.test(w)
+? Name a word that ends with BALL, BOARD or BOOK
+! word w=>/.(ball|board|book)s?$/.test(w)
+? Name a word that ends with HOUSE, ROOM or LAND
+! word w=>/.(house|room|land)s?$/.test(w)
+? Name a word that starts with UNDER or OVER
+! word w=>/^(under|over)./.test(w)
+? Name a word that starts with BACK, HEAD or HAND
+! word w=>/^(back|head|hand)./.test(w)
+? Name a word that ends in -AT
+! word w=>w.length>2&&w.endsWith('at')
+? Name a word that ends in -AKE
+! word w=>w.length>3&&w.endsWith('ake')
+? Name a word that ends in -ING but isn't an action (like "ceiling")
+= thing,king,ring,spring,morning,something,nothing,everything | evening,string,wing,ceiling,building,wedding,anything,sling,pudding,clothing,earring,shoestring,meaning,feeling,painting,sibling,duckling,darling,during,awning,herring,wing,bling,lightning,offspring | sterling,dumpling,lemming,viking,shilling,starling,farthing,stocking,icing,frosting,filling,topping,seasoning,stuffing,shortening,dressing,lining,siding,roofing,flooring,bedding,opening,landing,railing,plumbing,wiring,ping,zing,ding,fling,cling,bowstring,hamstring,drawstring,sapling,yearling,fledgling,gosling,changeling,weakling,underling,earthling,hireling,nestling,seedling,ending,beginning,warning,blessing,crossing,drawing,engraving,carving,casting,clearing,dwelling,gathering,greeting,hearing,holding,inning,killing,leaning,lodging,longing,misgiving,mooring,offering,outing,parking,proceeding,reading,saying,sitting,standing,steering,surrounding,training,turning,undertaking,upbringing,wrapping,writing | atheling,bunting,cutting,ducking,easing,fairing,flouting,gelding,grayling,groundling,halfling,inkling,kipling,lapwing,mainspring,notching,packing,sideling,spiderling,stripling,suckling,ting,vestling,whiting,wilding,worldling,foundling,witling,princeling,lordling,latchstring,g-string,first-string,bowling,xing,beijing,nursling,shaveling,teasing,tiding,tidings
+? Name a word that ends in O (not counting names)
+! word w=>w.endsWith('o')&&w.length>3
+? Name a word that ends in I or U
+! word w=>/[iu]$/.test(w)&&w.length>2
+? Name a word that starts and ends with a vowel
+! word w=>/^[aeiou].*[aeiou]$/.test(w)&&w.length>3&&w.length<8
+? Name an 8-letter word where every letter is different
+! word w=>w.length===8&&new Set(w).size===8
+? Name a word that starts with a silent letter or ends in -MB (like "knee" or "lamb")
+! word w=>/^(kn|gn|wr|ps|pn|pt)|mb$/.test(w)
+? Name a word with both J and U in it
+! word w=>w.includes('j')&&w.includes('u')
+? Name a word with a Q that isn't the first letter
+! word w=>w.indexOf('q')>0
+? Name a word that starts with WH or WR
+! word w=>/^w[rh]/.test(w)
+? Name a word of 6+ letters with only one group of vowels (like "stretch")
+! word w=>w.length>5&&/^[^aeiouy]*[aeiouy]+[^aeiouy]*$/.test(w)
+? Name a word that starts with SQU, SPL or SCR
+! word w=>/^(squ|spl|scr)/.test(w)
+? Name a word that starts with TH and ends with a vowel or Y
+! word w=>/^th.*[aeiouy]$/.test(w)
+? Name a word with three or more vowels in a row (like "queue")
+! word w=>/[aeiou]{3}/.test(w)
+? Name a word with four or more consonants in a row (like "length")
+! word w=>/[^aeiouy]{4}/.test(w)
+? Name a silly or fun-to-say word
+= bubble,banana,noodle,pickle,wiggle,giggle,doodle | bamboozle,flabbergasted,discombobulated,shenanigans,kerfuffle,hullabaloo,lollygag,gobbledygook,booger,squishy,waffle,burrito,spaghetti,platypus,hippopotamus,onomatopoeia,snuggle,wobble,bumblebee,fluffy,oops,boo,kazoo,yo-yo,ukulele,razzle dazzle,abracadabra | brouhaha,cattywampus,skedaddle,whippersnapper,lackadaisical,persnickety,rigmarole,flibbertigibbet,canoodle,codswallop,balderdash,poppycock,hodgepodge,higgledy-piggledy,willy-nilly,hootenanny,dillydally,fuddy-duddy,namby-pamby,nincompoop,malarkey,thingamajig,doohickey,whatchamacallit,gizmo,gadget,bodacious,cowabunga,kumquat,guacamole,quesadilla,supercalifragilisticexpialidocious,hocus pocus,bumfuzzle,squeegee,zamboni,bazooka,didgeridoo,rhododendron,aardvark,wombat,narwhal,blobfish,schnitzel,pumpernickel,bubblegum,bugaboo,caboodle,cahoots,chimichanga,foofaraw,gubbins,gazebo,guffaw,hoopla,jalopy,jiggle,lollapalooza,loofah,moist,mugwump,muumuu,nugget,oodles,pantaloons,pizzazz,plop,pogo,razzmatazz,ragamuffin,scallywag,smorgasbord,snickerdoodle,snorkel,spatula,splat,squabble,tater tot,tomfoolery,topsy-turvy,turducken,twerp,wackadoodle,wigwam,yabba dabba doo,yahoo,zigzag,zucchini | absquatulate,argle-bargle,bibble,blatherskite,borborygmus,bumbershoot,callipygian,collywobbles,crapulence,donnybrook,fartlek,finifugal,flummox,folderol,formication,futz,gardyloo,goombah,gongoozler,hobbledehoy,humdudgeon,jentacular,kakorrhaphiophobia,kibitz,logorrhea,mollycoddle,mumpsimus,nudiustertian,pandiculation,pauciloquent,quire,quomodocunquize,ratoon,sialoquent,snollygoster,taradiddle,tatterdemalion,tintinnabulation,troglodyte,ulotrichous,umpteen,vomitory,wabbit,widdershins,xertz,yarborough,zoanthropy,pneumonoultramicroscopicsilicovolcanoconiosis,antidisestablishmentarianism,bloviate,cantankerous,curmudgeon,dingleberry,gewgaw,katzenjammer,oocephalus,oxter,piffle,skullduggery,spelunker,squeamish,ragtag,riffraff,namby pamby,mumbo jumbo,okey-dokey,itsy bitsy,teeny weeny,fiddle-faddle,helter-skelter,harum-scarum,hanky-panky,heebie-jeebies,hoity-toity,hurly-burly,humdrum,jeepers creepers,knickknack,pitter-patter,riffraff,roly-poly,super-duper,tittle-tattle,walkie-talkie,wishy-washy,jibber-jabber,dilly-dally
+? Name a compound word (two words stuck together, like "sunflower")
+= sunflower,baseball,basketball,football,cupcake,butterfly,rainbow,snowman,toothbrush | airplane,airport,backpack,bathroom,bedroom,birthday,blackberry,blueberry,bookcase,cowboy,doorbell,doghouse,dragonfly,earthquake,eyeball,fingernail,fireman,firefly,fireplace,fireworks,goldfish,grandma,haircut,homework,horseshoe,jellyfish,keyboard,ladybug,lighthouse,moonlight,notebook,oatmeal,pancake,playground,popcorn,quicksand,railroad,raincoat,sailboat,sandbox,scarecrow,seashell,skateboard,skyscraper,snowball,snowflake,spaceship,starfish,strawberry,sunglasses,sunset,superman,sweetheart,thunderstorm,toenail,underwear,watermelon,waterfall,weekend,wheelchair,windmill | afternoon,anybody,armpit,ashtray,babysitter,backyard,barefoot,beehive,bellhop,bookworm,breakfast,broomstick,buttercup,candlestick,cardboard,carpool,cheesecake,classroom,crossword,daydream,deadline,dishwasher,downtown,driveway,drumstick,eggshell,everyone,eyelash,farmhouse,fishbowl,flashlight,footprint,gingerbread,grasshopper,greenhouse,hairbrush,handshake,headache,highway,honeymoon,iceberg,jackpot,jumpsuit,junkyard,kneecap,lawnmower,lipstick,lunchbox,mailbox,meatball,newspaper,nightmare,overcoat,passport,peanut,pinecone,ponytail,postcard,rattlesnake,rowboat,runway,saucepan,shoelace,sidewalk,silverware,staircase,stopwatch,sunburn,tablecloth,teaspoon,textbook,timeline,toothpaste,treehouse,tugboat,uproot,volleyball,wallpaper,washcloth,wristwatch,zookeeper
+& [r for r in compounds()]
