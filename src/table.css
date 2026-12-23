@@ -119,5 +119,6 @@ body.tbon{overflow:hidden}body.tbon main{padding:0;max-width:none}
 .shoe{width:60px!important;height:84px!important;background:none!important;box-shadow:none!important;border:0;padding:0;touch-action:none;--cw:60px}.shoe .pc{width:60px;height:84px}.shoe .pc:nth-child(1){left:6px;top:-5px}.shoe .pc:nth-child(2){left:3px;top:-2.5px}.shoe.out .pc:last-child{visibility:hidden}.shoe.live .pc:last-child{animation:dkn 2.2s ease-in-out infinite}
 .bjh .pc.bk{touch-action:none}
 .whand.mine .uc:not(.ok){opacity:1;filter:saturate(.5) brightness(.72)}
-@media(prefers-color-scheme:dark){.wop .pawn,.tbc .pawn,.tav .pawn,.tbseat .pawn{filter:drop-shadow(0 0 .7px #fff4e0) drop-shadow(0 0 .7px #fff4e0)}}
 @media(max-width:380px){.tbp.n4 .tbc b{font-size:15px}}
+.cfx,.pc,.uc{color-scheme:light}/* a card looks the same in light and dark */
+:is(.wop,.tbc,.tav,.tbseat) .pawn>g:first-child{stroke:light-dark(#1f1d1a,#efe6d4)}
