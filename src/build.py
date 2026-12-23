@@ -3,7 +3,7 @@
 import re,subprocess,hashlib,json,os
 d=os.path.dirname(os.path.abspath(__file__))+'/';out_dir=d if os.path.exists(d+'deepcuts.js') else os.path.dirname(d[:-1])+'/'
 rd=lambda f:open(d+f).read()
-out=''.join(rd(f) for f in['a_head.html','b_core.js','g_helpers.js','c_home.js','g_mods.js','d_arcade.js','k_snake.js','i_drop.js','e_dom.js','h_cards.js','j_deep.js','m_table.js','n_heist.js','o_boom.js','p_life.js','q_hex.js','f_tail.js']).replace('/*TABLE_CSS*/',rd('table.css'))
+out=''.join(rd(f) for f in['a_head.html','b_core.js','g_helpers.js','c_home.js','g_mods.js','d_arcade.js','k_snake.js','i_drop.js','e_dom.js','h_cards.js','j_deep.js','m_table.js','g_feel.js','n_heist.js','o_boom.js','p_life.js','q_hex.js','f_tail.js']).replace('/*TABLE_CSS*/',rd('table.css'))
 v=hashlib.sha1(open(out_dir+'deepcuts.js','rb').read()+open(out_dir+'deepcuts-words.js','rb').read()).hexdigest()[:8]
 cnt={};tot=0;c=None
 for l in open(out_dir+'deepcuts.js'):
