@@ -107,7 +107,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(menuEl)return closeMenu()
 /* ---------- SWIPE BACK ANYWHERE (edge-only over game boards) ---------- */
 {const sbk=$('#sbk');let sx=0,sy=0,on=false,track=false,edge=false,pid=null;
   const ok=t=>!t.closest('canvas,.stage,.wb,.b2,.sb,.db,.c4,input,select,textarea,.modal,.menu,.pill,.kb,.pad,.dpad,.bpad,[data-noswipe]');
-  addEventListener('pointerdown',e=>{if(!location.hash.slice(1)||!modal.hidden||menuEl||e.button>0)return;edge=e.clientX<=26;if(!edge&&(!ok(e.target)||document.documentElement.classList.contains('lock')))return;sx=e.clientX;sy=e.clientY;track=true;on=false;pid=e.pointerId},true);
+  addEventListener('pointerdown',e=>{if(!location.hash.slice(1)||!modal.hidden||menuEl||e.button>0||document.documentElement.classList.contains('snkon'))return;edge=e.clientX<=26;if(!edge&&(!ok(e.target)||document.documentElement.classList.contains('lock')))return;sx=e.clientX;sy=e.clientY;track=true;on=false;pid=e.pointerId},true);
   addEventListener('pointermove',e=>{if(!track||e.pointerId!==pid)return;const dx=e.clientX-sx,dy=e.clientY-sy;
     if(!on){if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(dx)){track=false;return}if(dx>16&&dx>Math.abs(dy)*1.4){on=true}else return}
     const p=Math.min(1,Math.max(0,dx/innerWidth));app.style.transform=`translateX(${dx*.9}px)`;app.style.opacity=1-p*.5;topb.style.transform=`translateX(${dx*.45}px)`;sbk.style.opacity=Math.min(1,p*3);sbk.style.transform=`translateX(${Math.min(40,dx*.2)}px) scale(${.7+Math.min(.3,p)})`},true);
@@ -155,7 +155,7 @@ const GAMES=[
  {id:'raccoon',n:'Raccoon Run',s:'ALLEY MAZE',c:'arcade'},
  {id:'frog',n:'Frog Crossing',s:'HOP THE TRAFFIC',c:'arcade'},
  {id:'pigeon',n:'Pigeon Flap',s:'TAP TO FLY',c:'arcade'},
- {id:'snake',n:'Subway Snake',s:'PICK UP RIDERS',c:'arcade'},
+ {id:'snake',n:'Subway Snake',s:'SEVEN MODES',c:'arcade'},
  {id:'bricks',n:'Brick Breaker',s:'SMASH WINDOWS',c:'arcade'},
  {id:'paddle',n:'Paddle Ball',s:'1 OR 2 PLAYERS',c:'arcade duo'},
  {id:'drop',n:'Neon Drop',s:'AIM · BOUNCE · LIGHT UP',c:'arcade'},

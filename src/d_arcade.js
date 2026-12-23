@@ -353,37 +353,6 @@ const PaddleBall=()=>Arcade({id:'paddle',n:'Paddle Ball',how:'Slide in the strip
     tr.forEach((t,i)=>{c.globalAlpha=i/tr.length*.35;c.fillStyle=FUN.orange;c.beginPath();c.arc(t[0],t[1],R*(.4+.6*i/tr.length),0,7);c.fill()});c.globalAlpha=1;
     if(serve<=0||b.vx||b.vy){c.fillStyle=FUN.orange;c.strokeStyle=FUN.ink;c.lineWidth=1.4;c.beginPath();c.arc(b.x,b.y,R,0,7);c.fill();c.stroke();c.beginPath();c.moveTo(b.x-R,b.y);c.lineTo(b.x+R,b.y);c.moveTo(b.x,b.y-R);c.lineTo(b.x,b.y+R);c.stroke()}}}}});
 
-/* ---------- SUBWAY SNAKE ---------- */
-const SubwaySnake=()=>Arcade({id:'snake',liveSwipe:true,n:'Subway Snake',how:'Swipe or use the arrows to steer. Pick up riders, don’t hit the walls or your own cars.',W:300,H:360,pad:'dpad',
- create(api){const CO=15,RO=18,T=20;let sn=[{x:7,y:9},{x:6,y:9},{x:5,y:9}],old={x:4,y:9},grew=false,dir=[1,0],q=[],st=0,iv=.14,score=0,food,dead=false,deadT=0,overSent=false,pulse=0,bulges=[],foodT=1;
-  const place=()=>{let p;do{p={x:rand(CO),y:rand(RO)}}while(sn.some(s=>s.x===p.x&&s.y===p.y));food=p;foodT=0};place();
-  const turn=d=>{const v={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[d];if(!v||dead)return;const l=q.length?q[q.length-1]:dir;if(v[0]===-l[0]&&v[1]===-l[1]||v[0]===l[0]&&v[1]===l[1])return;if(q.length<2){if(!q.length)st=Math.max(st,iv*.6);q.push(v)}};
-  const cx=p=>p.x*T+10,cy=p=>p.y*T+10;
-  return{dir:turn,swipe:turn,
-   update(dt){pulse+=dt;foodT+=dt;if(dead){deadT+=dt;if(deadT>.55&&!overSent){overSent=true;api.over({score})}return}
-    st+=dt;if(st<iv)return;st-=iv;iv=Math.max(.07,.14-sn.length*.002);if(q.length)dir=q.shift();
-    const h={x:sn[0].x+dir[0],y:sn[0].y+dir[1]},grow=h.x===food.x&&h.y===food.y;
-    if(h.x<0||h.y<0||h.x>=CO||h.y>=RO||sn.slice(0,grow?sn.length:-1).some(s=>s.x===h.x&&s.y===h.y)){dead=true;st=iv;api.shake(7);api.buzz('bad');api.burst(cx(sn[0]),cy(sn[0]),16,FUN.coral,{sp:180,life:.6,size:3.5,sq:1,g:300});return}
-    sn.unshift(h);bulges=bulges.map(b=>b+1).filter(b=>b<sn.length);
-    if(grow){grew=true;score+=10;api.score(score);api.buzz('ok');bulges.push(0);api.burst(cx(food),cy(food),12,food.col||FUN.mustard,{sp:110,life:.5,size:3,g:0});place()}else{grew=false;old=sn.pop()}},
-   draw(c){const d=this._d||(this._d=1);
-    c.fillStyle='#fbf3e4';c.fillRect(0,0,300,360);c.fillStyle='#cfe8b8';rr(c,180,210,110,90,18);c.fill();c.fillStyle='#bfe3f2';c.beginPath();c.moveTo(0,250);c.bezierCurveTo(60,230,100,300,170,290);c.lineTo(170,330);c.bezierCurveTo(100,340,60,270,0,290);c.fill();
-    const LN=[[FUN.coral,[[0,90],[110,90],[160,140],[300,140]]],[FUN.sky,[[210,0],[210,360]]],[FUN.lime,[[40,0],[40,200],[120,280],[120,360]]],[FUN.mustard,[[0,40],[300,40]]],[FUN.lilac,[[300,300],[240,240],[240,180],[300,120]]]];
-    c.lineCap='round';c.lineJoin='round';for(const[col,p] of LN){c.strokeStyle=col;c.globalAlpha=.55;c.lineWidth=6;c.beginPath();c.moveTo(p[0][0],p[0][1]);p.slice(1).forEach(q=>c.lineTo(q[0],q[1]));c.stroke()}c.globalAlpha=1;
-    for(const[x,y] of [[40,40],[210,40],[210,140],[110,90],[40,90],[240,240],[120,280]]){c.fillStyle='#fff';c.strokeStyle=FUN.ink;c.lineWidth=2;c.beginPath();c.arc(x,y,5,0,7);c.fill();c.stroke()}
-    c.fillStyle='rgba(0,0,0,.08)';for(let y=0;y<RO;y++)for(let x=0;x<CO;x++)c.fillRect(x*T+9,y*T+9,2,2);
-    if(!food.col)food.col=[FUN.pink,FUN.teal,FUN.orange,FUN.lilac,FUN.coral][rand(5)];
-    const ft=foodT,fs=ft>1?1+.08*Math.sin(pulse*7):1-Math.exp(-9*ft)*Math.cos(16*ft);c.save();c.translate(cx(food),cy(food));c.scale(fs,fs);c.fillStyle=food.col;c.strokeStyle=FUN.ink;c.lineWidth=1.5;c.beginPath();c.arc(0,0,8.5,0,7);c.fill();c.stroke();c.fillStyle=FUN.cream;c.beginPath();c.arc(0,-3,2.4,0,7);c.fill();rr(c,-3.2,0,6.4,5,2);c.fill();c.fillStyle=FUN.ink;c.fillRect(-3,-6.6,6,1.6);c.restore();
-    const p=dead?1:Math.min(1,st/iv),L=(a,b)=>[cx(a)+(cx(b)-cx(a))*p,cy(a)+(cy(b)-cy(a))*p];
-    const pts=[L(sn[1],sn[0]),...sn.slice(1).map(s=>[cx(s),cy(s)])];const last=sn[sn.length-1];pts.push(grew?[cx(last),cy(last)]:L(old,last));
-    const path=()=>{c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1])};
-    c.strokeStyle=FUN.ink;c.lineWidth=17;path();c.stroke();const CAR=[FUN.coral,FUN.mustard,FUN.teal,FUN.sky,FUN.lilac,FUN.pink];
-    for(let i=0;i<pts.length-1;i++){c.strokeStyle=CAR[i%CAR.length];c.lineWidth=12.5;c.beginPath();c.moveTo(pts[i][0],pts[i][1]);c.lineTo(pts[i+1][0],pts[i+1][1]);c.stroke()}
-    bulges.forEach(b=>{const i=Math.min(pts.length-1,b+1),a=pts[Math.max(0,i-1)],z=pts[i],q2=[a[0]+(z[0]-a[0])*p,a[1]+(z[1]-a[1])*p];c.fillStyle=CAR[i%CAR.length];c.strokeStyle=FUN.ink;c.lineWidth=2;c.beginPath();c.arc(q2[0],q2[1],9.5,0,7);c.fill();c.stroke()});
-    c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=4;c.setLineDash([5,7]);c.lineDashOffset=-4;path();c.stroke();c.setLineDash([]);
-    const[hx,hy]=pts[0],[bx,by]=pts[1],dl=Math.hypot(hx-bx,hy-by)||1,ux=dl>.5?(hx-bx)/dl:dir[0],uy=dl>.5?(hy-by)/dl:dir[1];
-    c.fillStyle=dead&&Math.sin(deadT*40)>0?FUN.red:FUN.ink;c.beginPath();c.arc(hx,hy,9,0,7);c.fill();c.save();c.shadowColor=FUN.neonY;c.shadowBlur=8;c.fillStyle=FUN.neonY;for(const s of[-1,1]){c.beginPath();c.arc(hx+ux*4-uy*4*s,hy+uy*4+ux*4*s,2.4,0,7);c.fill()}c.restore()}}}});
-
 /* ---------- BRICK BREAKER ---------- */
 const BrickBreaker=()=>Arcade({id:'bricks',n:'Brick Breaker',how:'Slide in the strip under the board to move. Tap to launch.',strip:()=>'bottom',W:300,H:460,extra:'Lives',
  create(api){const W=300,H=460,PW=66,R=6,PY=430;let px=150,b={x:150,y:PY-R-6,vx:0,vy:0},stuck=true,lives=3,level=1,score=0,bricks=[],sp=290,trail=[],squash=0;
