@@ -1,7 +1,7 @@
 {
   "name": "Travel Games",
   "short_name": "Travel Games",
-  "description": "A pocket arcade of 15 offline games, plus a flight countdown.",
+  "description": "A pocket arcade of 24 offline games, plus a flight countdown.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

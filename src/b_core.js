@@ -147,10 +147,19 @@ close:'<path class="st" style="stroke:currentColor" d="M14 14l20 20M34 14L14 34"
 solitaire:'<rect x="5" y="12" width="20" height="28" rx="3" class="tx" style="stroke:var(--ink);stroke-width:2" transform="rotate(-12 15 26)"/><rect x="14" y="9" width="20" height="28" rx="3" class="br" style="stroke:var(--ink);stroke-width:2" transform="rotate(-2 24 23)"/><rect x="23" y="8" width="20" height="28" rx="3" class="pp" style="stroke:var(--ink);stroke-width:2.2" transform="rotate(10 33 22)"/><text x="33" y="27" text-anchor="middle" class="ik" transform="rotate(10 33 22)" style="font:700 13px var(--disp)">A♠</text>',
 wild:'<rect x="4" y="12" width="20" height="28" rx="4" style="fill:#2bb3a3;stroke:var(--ink);stroke-width:2" transform="rotate(-16 14 26)"/><rect x="14" y="9" width="20" height="28" rx="4" style="fill:#f4b63f;stroke:var(--ink);stroke-width:2" transform="rotate(-2 24 23)"/><rect x="24" y="9" width="20" height="28" rx="4" style="fill:#ff6f59;stroke:var(--ink);stroke-width:2" transform="rotate(14 34 23)"/><text x="34" y="28" text-anchor="middle" transform="rotate(14 34 23)" style="font:700 12px var(--disp);fill:#fff;stroke:var(--ink);stroke-width:.6">+2</text>',
 blackjack:'<rect x="6" y="8" width="20" height="28" rx="3" class="pp" style="stroke:var(--ink);stroke-width:2" transform="rotate(-10 16 22)"/><text x="15" y="25" text-anchor="middle" class="ik" transform="rotate(-10 16 22)" style="font:700 12px var(--disp)">A</text><rect x="18" y="8" width="20" height="28" rx="3" class="pp" style="stroke:var(--ink);stroke-width:2" transform="rotate(8 28 22)"/><text x="28" y="25" text-anchor="middle" class="br" transform="rotate(8 28 22)" style="font:700 12px var(--disp)">K♥</text><circle cx="34" cy="37" r="8" class="br" style="stroke:var(--ink);stroke-width:2"/><circle cx="34" cy="37" r="4" style="fill:none;stroke:#fff4e0;stroke-width:1.6;stroke-dasharray:2 2"/>'};
+Object.assign(IC,{
+heist:'<path class="ik" d="M5 21L24 6l19 15z"/><path class="br" d="M15 19h18l4 7-13 16L11 26z" style="stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round"/><path class="st" style="stroke-width:1.9" d="M11 26h26M19 19l5 23 5-23"/><path class="kr" d="M15.5 21.5h5l-1.6 3h-5.4z"/>',
+boom:'<rect class="ik" x="5" y="22" width="12" height="21" rx="1.5"/><rect class="br" x="18" y="8" width="13" height="35" rx="1.5" style="stroke:var(--ink);stroke-width:2"/><rect class="tx" x="32" y="17" width="12" height="26" rx="1.5" style="stroke:var(--ink);stroke-width:2"/>'+[[9,27],[9,34],[22.5,13],[22.5,20],[22.5,27],[22.5,34],[36,22],[36,29],[36,36]].map(([x,y])=>`<rect class="kr" x="${x}" y="${y}" width="4" height="4"/>`).join(''),
+life:'<path class="st" style="stroke:var(--sign);stroke-width:5" d="M10 7v10q0 7 7 7h14q7 0 7 7v10"/><path class="st" style="stroke:var(--brick);stroke-width:5" d="M24 24v17"/>'+[[10,8],[24,24],[38,40],[24,40]].map(([x,y])=>`<circle class="pp" cx="${x}" cy="${y}" r="5" style="stroke:var(--ink);stroke-width:2.6"/>`).join(''),
+hex:[[24,13,'br'],[14.5,29.5,'tx'],[33.5,29.5,'sg']].map(([x,y,c])=>`<path class="${c}" style="stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round" d="M${x} ${y-10.5}l9.2 5.25v10.5L${x} ${y+10.5}l-9.2-5.25v-10.5z"/>`).join('')+'<path class="ik" d="M19.5 17v-6l4.5-3.6 4.5 3.6v6z"/>'});
 const svgI=(k,cls='')=>`<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#ink)">${IC[k]||''}</g></svg>`;
 
 /* ---------- GAME REGISTRY ---------- */
 const GAMES=[
+ {id:'heist',n:'Midnight Heist',s:'WHO TOOK IT?',c:'board duo'},
+ {id:'boom',n:'Boomtown',s:'BUY · BUILD · RENT',c:'board duo'},
+ {id:'life',n:'Lifelines',s:'RIDE YOUR LIFE',c:'board duo'},
+ {id:'hex',n:'Hexton',s:'TRADE & BUILD',c:'board duo'},
  {id:'blocks',n:'Block Drop',s:'STACK & CLEAR',c:'arcade'},
  {id:'raccoon',n:'Raccoon Run',s:'ALLEY MAZE',c:'arcade'},
  {id:'frog',n:'Frog Crossing',s:'HOP THE TRAFFIC',c:'arcade'},
@@ -173,8 +182,8 @@ const GAMES=[
  {id:'dots',n:'Dots & Boxes',s:'CLOSE THE BOX',c:'duo'}];
 const GMAP=Object.fromEntries(GAMES.map(g=>[g.id,g]));
 const gicon=id=>svgI({g2048:'g2048'}[id]||id);
-const CATS=[['all','All'],['arcade','Arcade'],['cards','Cards'],['puzzle','Puzzle'],['words','Words'],['duo','2 Player']];
-const bestOf=id=>{if(id==='blackjack')return`Bank ${LS.get('bj_bank',1000)}`;if(id==='solitaire'){const t=LS.get('best_solitaire_t',0);return t?`Best ${fmt(t)}`:''}if(id==='wild'){const w=LS.get('wild_sc',null);return w?`Wins ${w.you}–${w.phone}`:''}
+const CATS=[['all','All'],['arcade','Arcade'],['board','Board'],['cards','Cards'],['puzzle','Puzzle'],['words','Words'],['duo','2 Player']];
+const bestOf=id=>{if(GMAP[id]&&/board/.test(GMAP[id].c)){const w=LS.get('w_'+id,0);return LS.get('g_'+id,null)?'Game saved':w?`${w} win${w>1?'s':''}`:''}if(id==='blackjack')return`Bank ${LS.get('bj_bank',1000)}`;if(id==='solitaire'){const t=LS.get('best_solitaire_t',0);return t?`Best ${fmt(t)}`:''}if(id==='wild'){const w=LS.get('wild_sc',null);return w?`Wins ${w.you}–${w.phone}`:''}
   const b=LS.get('best_'+id,0);if(b)return`Best ${b}`;
   if(id==='sudoku'){const s=LS.get('sstats',{w:0});return s.w?`${s.w} solved`:''}if(id==='words'){const s=LS.get('wsstats',{w:0});return s.w?`${s.w} cleared`:''}
   if(id==='wordle'){const s=LS.get('wdstats',{p:0,s:0});return s.p?`Streak ${s.s}`:''}
