@@ -1,22 +1,5 @@
 
 /* ---------- HOME ---------- */
-function sceneSVG(){let seed=11;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;const G=780;
-  let far='',x=-10;while(x<410){const w=26+r()*34,h=250+r()*190;far+=`<rect x="${x.toFixed(1)}" y="${(G-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h}"/>`;x+=w+3}
-  let near='',wins='',lit='',tw='';x=-6;let k=0;
-  while(x<410){const w=44+r()*40,h=190+r()*250,y=G-h;near+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h}"/>`;
-    if((k===2||k===5)){const cx=x+w*.5;tw+=`<g class="ik"><rect x="${cx-14}" y="${y-38}" width="28" height="26" rx="2"/><path d="M${cx-17} ${y-38}l17-13 17 13z"/><rect x="${cx-11}" y="${y-12}" width="3" height="12"/><rect x="${cx+8}" y="${y-12}" width="3" height="12"/></g><path class="kr" d="M${cx-14} ${y-28}h28v2h-28z"/>`}
-    for(let wy=y+12;wy<G-14;wy+=15)for(let wx=x+7;wx<x+w-9;wx+=11){const q=r();if(q<.1)lit+=`<rect x="${wx.toFixed(1)}" y="${wy}" width="5.5" height="8"/>`;else if(q<.66)wins+=`<rect x="${wx.toFixed(1)}" y="${wy}" width="5.5" height="8"/>`}
-    x+=w+4;k++}
-  const pig=(px,py,f)=>`<g transform="translate(${px} ${py}) scale(${f?-1.3:1.3} 1.3)"><ellipse class="ik" cx="0" cy="0" rx="7" ry="4.6"/><circle class="ik" cx="6" cy="-4.5" r="3.2"/><path class="tx" d="M9 -4.5l3 1-3 1z"/><path class="ik" d="M-7 0l-4 2 5 .5z"/></g>`;
-  return`<svg viewBox="0 0 400 860" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g filter="url(#ink)">
-   <circle class="tx" cx="336" cy="112" r="34"/>
-   <g class="i2" opacity=".32">${far}</g>
-   <path class="st" style="stroke-width:1.8" d="M-10 372 Q190 432 410 358"/>${pig(70,394)}${pig(118,406,1)}${pig(250,400)}
-   <g class="ik">${near}</g>${tw}<g class="kr">${wins}</g><g class="tx">${lit}</g>
-   <rect class="ik" x="0" y="${G}" width="400" height="90"/><path d="M0 ${G+40}h400" style="stroke:var(--kraft);stroke-width:3;stroke-dasharray:22 16"/>
-   <g transform="translate(26 0)"><rect class="ik" x="0" y="${G-130}" width="6" height="130"/><path class="ik" d="M-12 ${G-130}h30l-6-13h-18z"/><circle class="tx" cx="3" cy="${G-125}" r="4.5"/></g>
-   <g transform="translate(230 ${G-26}) scale(1.4)"><path class="tx" d="M4 18v-9q0-4 4-5l10-2 8-8h30l9 9q12 1 14 6v9z" style="stroke:var(--ink);stroke-width:2.2"/><path class="kr" d="M30 -1h24l6 7h-34z"/><rect class="ik" x="36" y="-10" width="14" height="5" rx="1"/><circle class="ik" cx="20" cy="18" r="6"/><circle class="ik" cx="62" cy="18" r="6"/><circle class="kr" cx="20" cy="18" r="2.2"/><circle class="kr" cx="62" cy="18" r="2.2"/></g>
-  </g></svg>`}
 function passHTML(F){return`<a class="pass mag" href="#flight" id="pass"><div><small>FROM</small><b>${esc(F.from||'—')}</b></div><div class="pm"><svg viewBox="0 0 200 28" preserveAspectRatio="none"><path d="M4 22Q100 -6 196 22" fill="none" stroke="rgb(239 231 214/.45)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/><g id="pplane"><path d="${PLANE}" fill="#e2b23e" transform="scale(.8)"/></g></svg></div><div class="pr"><small>TO</small><b>${esc(F.to||'—')}</b></div><div class="pf"><span id="plbl"></span><b id="pcd"></b></div></a>`}
 function updPass(F){const f=fi(F,Date.now()),l=$('#plbl'),c=$('#pcd'),pl=$('#pplane');if(!l)return;
   swap(l,f.s==='pre'?'Takeoff in':f.s==='air'?`Landing in · ${Math.round(f.p*100)}%`:f.s==='done'?`Landed in ${F.to||'town'}`:'Check your times');

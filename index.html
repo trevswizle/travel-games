@@ -518,7 +518,40 @@ body.tbon{overflow:hidden}body.tbon main{padding:0;max-width:none}
 .cfx,.pc,.uc{color-scheme:light}/* a card looks the same in light and dark */
 :is(.wop,.tbc,.tav,.tbseat) .pawn>g:first-child{stroke:light-dark(#1f1d1a,#efe6d4)}
 
+/* ---------- LOADING SCREEN: the city poster drifts out of focus, then the lens snaps sharp on the app ---------- */
+#boot{position:fixed;inset:0;z-index:200;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;animation:btx .01s 9s forwards}@keyframes btx{to{visibility:hidden}}/* if anything ever goes wrong, it still gets out of the way */
+.btw{position:absolute;inset:0;background:linear-gradient(light-dark(#d4c7af,#33404f) 44%,light-dark(#4a463d,#1a1d22) 64%,light-dark(#1f1d1a,#121110) 90%)}/* sits behind the poster so its soft blurred edges never show the page underneath */
+.bts{position:absolute;inset:0;background:light-dark(#d4c7af,#33404f);will-change:filter,opacity;animation:btb .62s .34s cubic-bezier(.5,0,.3,1) forwards}@keyframes btb{to{filter:blur(24px);transform:scale(1.07)}}
+.btc{--kraft:light-dark(#d4c7af,#33404f);--ink:light-dark(#1f1d1a,#121110);--ink2:light-dark(#5b5347,#56637a);position:absolute;inset:0;background:var(--kraft)}.btc svg{position:absolute;inset:0;width:100%;height:100%}
+.btm{position:relative;max-width:520px;margin:0 auto;padding:12px 12px 0}.btm .hdr{visibility:hidden}.btm .bigt{margin-top:10px}
+.btk{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:btk .6s .5s ease-out forwards}@keyframes btk{to{opacity:1}}.btk circle{transform-box:fill-box;transform-origin:50% 50%;mix-blend-mode:screen}
+.btf{position:absolute;left:50%;top:46%;width:148px;height:148px;margin:-74px;opacity:0;color:#fff4e0;filter:drop-shadow(0 1px 3px rgb(0 0 0/.6));animation:btk .3s .55s ease-out forwards,bth .92s .55s ease-in-out infinite alternate}@keyframes bth{from{transform:scale(1.16)}to{transform:scale(.97)}}.btf svg{width:100%;height:100%;display:block}.btf b{position:absolute;left:-60px;right:-60px;top:calc(100% + 12px);text-align:center;font:700 21px/1 var(--disp);text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){.bts,.btk,.btf{animation:none}.btk{display:none}.btf{opacity:1}}
 </style></head><body>
+<div id="boot" aria-hidden="true"><div class="btw"><div class="bts"><div class="btc"></div><div class="btm"><header class="hdr"><span></span><h1>&nbsp;</h1><div class="cap"><button></button><i></i><button></button></div></header><div class="bigt">Travel<br>Games<small>A POCKET ARCADE · NO WI-FI NEEDED</small></div></div></div></div><svg class="btk" viewBox="0 0 400 860" preserveAspectRatio="xMidYMax slice"></svg><div class="btf"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 26V10q0-6 6-6h16M74 4h16q6 0 6 6v16M96 74v16q0 6-6 6H74M26 96H10q-6 0-6-6V74M50 44v12M44 50h12"/></svg><b>Loading</b></div></div>
+<script>
+/* Runs before the rest of the app has even arrived, so the loading screen is up first. The city drawing is shared with the home screen */
+function sceneSVG(){let seed=11;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;const G=780;
+  let far='',x=-10;while(x<410){const w=26+r()*34,h=250+r()*190;far+=`<rect x="${x.toFixed(1)}" y="${(G-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h}"/>`;x+=w+3}
+  let near='',wins='',lit='',tw='';x=-6;let k=0;
+  while(x<410){const w=44+r()*40,h=190+r()*250,y=G-h;near+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h}"/>`;
+    if((k===2||k===5)){const cx=x+w*.5;tw+=`<g class="ik"><rect x="${cx-14}" y="${y-38}" width="28" height="26" rx="2"/><path d="M${cx-17} ${y-38}l17-13 17 13z"/><rect x="${cx-11}" y="${y-12}" width="3" height="12"/><rect x="${cx+8}" y="${y-12}" width="3" height="12"/></g><path class="kr" d="M${cx-14} ${y-28}h28v2h-28z"/>`}
+    for(let wy=y+12;wy<G-14;wy+=15)for(let wx=x+7;wx<x+w-9;wx+=11){const q=r();if(q<.1)lit+=`<rect x="${wx.toFixed(1)}" y="${wy}" width="5.5" height="8"/>`;else if(q<.66)wins+=`<rect x="${wx.toFixed(1)}" y="${wy}" width="5.5" height="8"/>`}
+    x+=w+4;k++}
+  const pig=(px,py,f)=>`<g transform="translate(${px} ${py}) scale(${f?-1.3:1.3} 1.3)"><ellipse class="ik" cx="0" cy="0" rx="7" ry="4.6"/><circle class="ik" cx="6" cy="-4.5" r="3.2"/><path class="tx" d="M9 -4.5l3 1-3 1z"/><path class="ik" d="M-7 0l-4 2 5 .5z"/></g>`;
+  return`<svg viewBox="0 0 400 860" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g filter="url(#ink)">
+   <circle class="tx" cx="336" cy="112" r="34"/>
+   <g class="i2" opacity=".32">${far}</g>
+   <path class="st" style="stroke-width:1.8" d="M-10 372 Q190 432 410 358"/>${pig(70,394)}${pig(118,406,1)}${pig(250,400)}
+   <g class="ik">${near}</g>${tw}<g class="kr">${wins}</g><g class="tx">${lit}</g>
+   <rect class="ik" x="0" y="${G}" width="400" height="90"/><path d="M0 ${G+40}h400" style="stroke:var(--kraft);stroke-width:3;stroke-dasharray:22 16"/>
+   <g transform="translate(26 0)"><rect class="ik" x="0" y="${G-130}" width="6" height="130"/><path class="ik" d="M-12 ${G-130}h30l-6-13h-18z"/><circle class="tx" cx="3" cy="${G-125}" r="4.5"/></g>
+   <g transform="translate(230 ${G-26}) scale(1.4)"><path class="tx" d="M4 18v-9q0-4 4-5l10-2 8-8h30l9 9q12 1 14 6v9z" style="stroke:var(--ink);stroke-width:2.2"/><path class="kr" d="M30 -1h24l6 7h-34z"/><rect class="ik" x="36" y="-10" width="14" height="5" rx="1"/><circle class="ik" cx="20" cy="18" r="6"/><circle class="ik" cx="62" cy="18" r="6"/><circle class="kr" cx="20" cy="18" r="2.2"/><circle class="kr" cx="62" cy="18" r="2.2"/></g>
+  </g></svg>`}
+var BOOT0=performance.now();(function(){var s=sceneSVG(),C=['#ffd45c','#ff7a68','#ff9fbc','#7fd9c4','#ffd45c','#8ecbf0','#ffb35c'],k=0,o='';document.querySelector('.btc').innerHTML=s.replace(' filter="url(#ink)"','');
+  // lit windows seen through a lens that isn't focused yet
+  s.slice(s.lastIndexOf('<g class="tx">')).replace(/<rect x="([\d.]+)" y="([\d.]+)"/g,function(m,x,y){if(k++%2===0&&k<76)o+='<circle cx="'+x+'" cy="'+y+'" r="'+(11+k*7%13)+'" fill="'+C[k%7]+'" opacity="'+(.34+k%5*.07).toFixed(2)+'"/>'});document.querySelector('.btk').innerHTML=o})();
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></svg>
 <header class="top" hidden><button class="tb" id="back" aria-label="Back to all games" style="padding:0;width:44px;font-size:24px;line-height:1">‹</button><h1><span class="ti" id="ti"></span><span id="ttl"></span></h1><button class="tb" id="act">New</button></header>
 <div class="scene" id="scene" aria-hidden="true"></div>
@@ -737,23 +770,6 @@ function arcSVG(p,a,b){const P=[[24,96],[170,-6],[316,96]],t=Math.min(1,Math.max
   return`<svg class="arc" viewBox="0 0 340 136" aria-hidden="true"><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#ffc93c" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="${(t*100).toFixed(2)} 200"/><circle cx="24" cy="96" r="6" fill="#ffc93c"/><circle cx="316" cy="96" r="6" fill="#fff"/><g font-family="ui-rounded,system-ui,sans-serif" font-weight="700" font-size="17" fill="#fff" text-anchor="middle"><text x="26" y="132">${a}</text><text x="314" y="132">${b}</text></g><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(1.25)"><path d="${PLANE}" fill="#fff"/></g></svg>`}
 
 /* ---------- HOME ---------- */
-function sceneSVG(){let seed=11;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;const G=780;
-  let far='',x=-10;while(x<410){const w=26+r()*34,h=250+r()*190;far+=`<rect x="${x.toFixed(1)}" y="${(G-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h}"/>`;x+=w+3}
-  let near='',wins='',lit='',tw='';x=-6;let k=0;
-  while(x<410){const w=44+r()*40,h=190+r()*250,y=G-h;near+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h}"/>`;
-    if((k===2||k===5)){const cx=x+w*.5;tw+=`<g class="ik"><rect x="${cx-14}" y="${y-38}" width="28" height="26" rx="2"/><path d="M${cx-17} ${y-38}l17-13 17 13z"/><rect x="${cx-11}" y="${y-12}" width="3" height="12"/><rect x="${cx+8}" y="${y-12}" width="3" height="12"/></g><path class="kr" d="M${cx-14} ${y-28}h28v2h-28z"/>`}
-    for(let wy=y+12;wy<G-14;wy+=15)for(let wx=x+7;wx<x+w-9;wx+=11){const q=r();if(q<.1)lit+=`<rect x="${wx.toFixed(1)}" y="${wy}" width="5.5" height="8"/>`;else if(q<.66)wins+=`<rect x="${wx.toFixed(1)}" y="${wy}" width="5.5" height="8"/>`}
-    x+=w+4;k++}
-  const pig=(px,py,f)=>`<g transform="translate(${px} ${py}) scale(${f?-1.3:1.3} 1.3)"><ellipse class="ik" cx="0" cy="0" rx="7" ry="4.6"/><circle class="ik" cx="6" cy="-4.5" r="3.2"/><path class="tx" d="M9 -4.5l3 1-3 1z"/><path class="ik" d="M-7 0l-4 2 5 .5z"/></g>`;
-  return`<svg viewBox="0 0 400 860" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g filter="url(#ink)">
-   <circle class="tx" cx="336" cy="112" r="34"/>
-   <g class="i2" opacity=".32">${far}</g>
-   <path class="st" style="stroke-width:1.8" d="M-10 372 Q190 432 410 358"/>${pig(70,394)}${pig(118,406,1)}${pig(250,400)}
-   <g class="ik">${near}</g>${tw}<g class="kr">${wins}</g><g class="tx">${lit}</g>
-   <rect class="ik" x="0" y="${G}" width="400" height="90"/><path d="M0 ${G+40}h400" style="stroke:var(--kraft);stroke-width:3;stroke-dasharray:22 16"/>
-   <g transform="translate(26 0)"><rect class="ik" x="0" y="${G-130}" width="6" height="130"/><path class="ik" d="M-12 ${G-130}h30l-6-13h-18z"/><circle class="tx" cx="3" cy="${G-125}" r="4.5"/></g>
-   <g transform="translate(230 ${G-26}) scale(1.4)"><path class="tx" d="M4 18v-9q0-4 4-5l10-2 8-8h30l9 9q12 1 14 6v9z" style="stroke:var(--ink);stroke-width:2.2"/><path class="kr" d="M30 -1h24l6 7h-34z"/><rect class="ik" x="36" y="-10" width="14" height="5" rx="1"/><circle class="ik" cx="20" cy="18" r="6"/><circle class="ik" cx="62" cy="18" r="6"/><circle class="kr" cx="20" cy="18" r="2.2"/><circle class="kr" cx="62" cy="18" r="2.2"/></g>
-  </g></svg>`}
 function passHTML(F){return`<a class="pass mag" href="#flight" id="pass"><div><small>FROM</small><b>${esc(F.from||'—')}</b></div><div class="pm"><svg viewBox="0 0 200 28" preserveAspectRatio="none"><path d="M4 22Q100 -6 196 22" fill="none" stroke="rgb(239 231 214/.45)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/><g id="pplane"><path d="${PLANE}" fill="#e2b23e" transform="scale(.8)"/></g></svg></div><div class="pr"><small>TO</small><b>${esc(F.to||'—')}</b></div><div class="pf"><span id="plbl"></span><b id="pcd"></b></div></a>`}
 function updPass(F){const f=fi(F,Date.now()),l=$('#plbl'),c=$('#pcd'),pl=$('#pplane');if(!l)return;
   swap(l,f.s==='pre'?'Takeoff in':f.s==='air'?`Landing in · ${Math.round(f.p*100)}%`:f.s==='done'?`Landed in ${F.to||'town'}`:'Check your times');
@@ -3282,6 +3298,18 @@ function route(){const h=location.hash.slice(1),fn=ROUTES[h]||Home,prev=curRoute
   else{run();anim(app,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:SPR.snap.d,easing:SPR.snap.e})}}
 addEventListener('hashchange',route);
 route();
+/* loading done: swap the blurred poster for the real page while nobody can tell, then pull focus. The lens overshoots and hunts once before it locks. Tap to skip */
+(()=>{const b=$('#boot');if(!b)return;const bye=()=>b.remove(),lens=v=>{const s=v>.05?`blur(${v.toFixed(2)}px)`:'none';b.style.webkitBackdropFilter=s;b.style.backdropFilter=s};let going=false;
+  const focus=skip=>{if(going||!b.isConnected)return;going=true;if(RM){const a=b.animate({opacity:[1,0]},{duration:200,fill:'forwards'});a.onfinish=bye;return}
+    const pg=b.querySelector('.btw'),fr=b.querySelector('.btf'),dots=[...b.querySelectorAll('.btk circle')],bk=b.querySelector('.btk');lens(24);
+    const K=skip?[[0,24],[260,0]]:[[0,24],[210,24],[430,8],[590,12.5],[830,1.6],[930,3.4],[1060,0]],END=K[K.length-1][0],LOCK=skip?0:830,t0=performance.now();bk.getAnimations().forEach(a=>a.finish());
+    pg.animate({opacity:[1,0]},{duration:skip?120:200,easing:'linear',fill:'forwards'});fr.getAnimations().forEach(a=>a.pause());fr.querySelector('b').animate({opacity:[1,0]},{duration:160,fill:'forwards'});
+    let locked=false;const tick=n=>{const t=n-t0;let i=1;while(i<K.length-1&&t>K[i][0])i++;const[a,p]=K[i-1],[z,q]=K[i],u=Math.max(0,Math.min(1,(t-a)/(z-a))),e=u*u*(3-2*u),v=t>=END?0:p+(q-p)*e;lens(v);
+      dots.forEach(d=>d.style.transform=`scale(${(v/24).toFixed(3)})`);bk.style.opacity=Math.min(1,v/7);
+      if(!locked&&t>=LOCK){locked=true;fr.getAnimations().forEach(a=>a.cancel());fr.style.opacity='1';fr.style.color='#ffe45c';const a=fr.animate([{transform:'scale(1.1)',opacity:1},{transform:'scale(.9)',opacity:1,offset:.3},{transform:'scale(.94)',opacity:.35,offset:.45},{transform:'scale(.94)',opacity:1,offset:.6},{transform:'scale(.94)',opacity:0}],{duration:skip?200:430,easing:'ease-out',fill:'forwards'});a.onfinish=bye}
+      if(t<END)requestAnimationFrame(tick)};requestAnimationFrame(tick);b.style.pointerEvents='none'};
+  b.onpointerdown=()=>focus(true);
+  Promise.all([document.fonts?document.fonts.ready:0,new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))]).then(()=>setTimeout(focus,Math.max(0,1050-(performance.now()-BOOT0))))})();
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
