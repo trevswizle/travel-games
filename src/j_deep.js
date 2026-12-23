@@ -47,6 +47,10 @@ const dcSg1=x=>x.length>3&&/[^s]s$/.test(x)?x.slice(0,-1):x,dcSg2=x=>x.length>4&
 const dcFormsW=w=>{const a=w.join(''),b=w.map(dcSg1).join(''),c=w.map(dcSg2).join('');return a===b&&b===c?[a]:[...new Set([a,b,c])]};
 // words from the prompt itself are optional: "cheddar cheese" = "cheddar" for a cheese, "Lake Superior" = "Superior" for a lake
 const dcTrim=(w,core)=>{const o=[];if(w.length>1){if(core.has(dcSg2(w[w.length-1])))o.push(w.slice(0,-1));if(core.has(dcSg2(w[0])))o.push(w.slice(1))}return o};
+// first word with and without -ing: "sweep" = "sweeping", "make the bed" = "making the bed", "mop" = "mopping"
+const dcIng=w=>{const m=/^(..+[a-z])ing$/.exec(w[0]);if(!m)return[];const b=m[1],o=[b,b+'e'];if(/([^aeiouls])\1$/.test(b))o.push(b.slice(0,-1));return o.map(x=>[x,...w.slice(1)])};
+// how a word sounds, roughly: soft c = s, ph = f, silent letters and vowels dropped ("hoicen" = "hoisin")
+const dcSound=x=>{const f=x[0],y=x.replace(/ph/g,'f').replace(/^kn/,'n').replace(/^wr/,'r').replace(/sch|tio|tia|sio|cio|cia|tch/g,'x').replace(/ght/g,'t').replace(/sc(?=[eiy])|c(?=[eiy])/g,'s').replace(/ch|sh/g,'x').replace(/ck|c|q/g,'k').replace(/z/g,'s').replace(/g(?=[eiy])|dg/g,'j').replace(/[aeiouyhw]/g,'').replace(/(.)\1+/g,'$1');return (/[aeiou]/.test(f)?'a':'')+y};
 const DC_LEAD=/^(it'?s |its |um+ |i think |my |some |your |his |her |pair of |piece of |bag of |box of |cup of |glass of |bottle of |can of |a pair of |a piece of |a bag of |a box of |a cup of |a glass of |a bottle of |a can of |type of )+/i;
 // typo distance (two swapped letters count as one slip), giving up once it passes lim
 function dcLev(a,b,lim=2){const n=a.length,m=b.length;if(Math.abs(n-m)>lim)return 9;let o=new Uint8Array(m+1),p=new Uint8Array(m+1),c=new Uint8Array(m+1);for(let j=0;j<=m;j++)p[j]=j;
@@ -60,7 +64,7 @@ function dcPrep(p){if(p._m)return p;
   const add=(s,tier,hid,end)=>{for(const item of s.split('~')){if(!item)continue;const al=item.split('^'),e={show:al[0].replace(/^=/,''),tier};if(!hid)E.push(e);
     for(const a0 of al){const ex=a0[0]==='=',w=dcBase(ex?a0.slice(1):a0);if(!w.length)continue;if(end&&!end.every((x,i)=>w[w.length-end.length+i]===x))w.push(...end);for(const f of dcFormsW(w))if(!M.has(f)){M.set(f,e);if(!ex&&f.length>=(hid?7:5))F.push([f,e,hid])}
       if(!end){const r=dcRaw(a0);if(r&&!M.has(r))M.set(r,e)}
-      if(!ex)for(const t of dcTrim(w,core))if(t.join('').length>3)soft.push([t,e])}}};
+      if(!ex){for(const t of dcTrim(w,core))if(t.join('').length>3)soft.push([t,e]);for(const t of dcIng(w))soft.push([t,e])}}}};
   p.t.forEach((s,i)=>add(s,i,0));if(p.x)p.x.forEach((s,i)=>add(s,i+1,1));
   // p.r: other prompts whose answers count here too, as [category, number, optional last word]
   if(p.r)for(const [c,i,end] of p.r){const o=DC_CATS.find(x=>x.id===c).ps[i],E2=end?dcBase(end):null;o.t.forEach((s,i)=>add(s,Math.max(1,i),1,E2));if(o.x)o.x.forEach((s,i)=>add(s,i+1,1,E2))}
@@ -70,12 +74,14 @@ function dcPrep(p){if(p._m)return p;
 const dcPlain=s=>dcBase(s).join('');
 function dcMatch(p,input){dcPrep(p);if(p.w){const w=input.toLowerCase().normalize('NFD').replace(/[^a-z]/g,''),i=w&&p.w(w)?dcFind(w):-1;return i<0?null:{show:w,tier:dcDict().t[i]}}
   const M=p._m,w0=dcBase(input);if(!w0.length)return null;const tries=[w0],lead=input.trim().replace(DC_LEAD,'');if(lead&&lead!==input.trim())tries.push(dcBase(lead));
-  for(const w of tries.slice())tries.push(...dcTrim(w,p._c));
+  for(const w of tries.slice())tries.push(...dcTrim(w,p._c),...dcIng(w));
   if(M.has(dcRaw(input)))return M.get(dcRaw(input));const F=[];for(const w of tries)for(const f of dcFormsW(w)){if(!f)continue;if(M.has(f))return M.get(f);F.push(f)}
   // everyday things: a describing word in front is fine ("rubber mallet" = mallet, "old toys" = toys)
-  if(/^Name (some|a (kitchen|household|cleaning|school|holiday|piece|room|tool|type of (bag|shoe|hat|vehicle|container|flower)|pizza|break|dess|sand|sauce|kind|job))/.test(p.q)&&!/that[’']s/.test(p.q))for(const w of tries)for(let k=1;k<w.length;k++)for(const f of dcFormsW(w.slice(k)))if(f.length>3&&M.has(f))return M.get(f);
+  if(/^Name (some|a (kitchen|household|cleaning|school|holiday|piece|room|tool|type of (bag|shoe|hat|vehicle|container|flower)|pizza|break|dess|sand|sauce|kind|job|car model))/.test(p.q)&&!/that[’']s/.test(p.q))for(const w of tries)for(let k=1;k<w.length;k++)for(const f of dcFormsW(w.slice(k)))if(f.length>3&&M.has(f))return M.get(f);
   if(p.inc){let b=null,bl=0;for(const [x,e,h] of p._f){if(h)continue;for(const y of F)if(x.length>bl&&y.includes(x)||y.length>5&&x.startsWith(y)&&y.length*2>=x.length&&y.length>bl){b=e;bl=Math.min(x.length,y.length)}}if(b)return b}
   let best=null,bd=9;for(const [x,e,h] of p._f){const lim=h||x.length<8?1:2;for(const y of F){if(y.length<4)continue;const d=dcLev(y,x,Math.min(lim,bd-1));if(d<=lim&&d<bd){bd=d;best=e}}}
+  // still nothing: something that sounds the same and is spelled fairly close
+  if(!best)for(const y of F){if(y.length<5)continue;const q=dcSound(y),lim=Math.max(2,Math.round(y.length*.4));if(q.length<2)continue;for(const [x,e] of p._f){if(x[0]!==y[0]||dcSound(x)!==q)continue;const d=dcLev(y,x,lim);if(d<=lim&&d<bd){bd=d;best=e}}}
   // "South Dakota" is not a typo for North Dakota: if what you typed is itself an answer elsewhere in the category, it's not a near miss
   return best&&p.c&&dcKnown(p.c,input)?null:best}
 function dcKnown(c,input){const x=input.trim().replace(/^(the|an?) /i,'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/['’]/g,"['’]");if(x.length<4)return false;const re=new RegExp('(^|[~^])(the )?'+x+'($|[~^])','i');

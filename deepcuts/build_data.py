@@ -108,7 +108,7 @@ def master(letter):
 def run(only=None):
     cats=load();ix={c:ps for c,ps in cats};errs=[]
     for f in sorted(glob.glob(HERE+'/*.txt')):
-        if os.path.basename(f) in('blocked.txt',):continue
+        if os.path.basename(f) in('blocked.txt','added.txt'):continue
         cid=None;cur=None;late=[]
         for ln,line in enumerate(open(f),1):
             line=line.rstrip('\n')

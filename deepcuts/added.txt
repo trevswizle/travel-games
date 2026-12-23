@@ -1,2 +1,17 @@
 # Answers added from the missing-answer log. One per line:
 # category | prompt | answer/alias/alias | common, uncommon, rare or deep
+
+# From GitHub issue #1, Dec 22 2026. Left out because they don't fit: duck, africa, cherry (a stone fruit), kia and tesla
+# (makes, not models), scout knot, and slips like "fie", "sishez", "tea" and "ble".
+animals | Name an animal that starts with C | chihuahua/chuwawa/chiwawa/chihuaha/chiuaua | rare
+animals | Name a dog breed | chihuahua/chuwawa/chiwawa/chihuaha/chiuaua | uncommon
+food | Name a sauce or condiment | yum yum sauce/yum yum/yum sauce/yum | rare
+food | Name a food that’s yellow or orange | fried rice | rare
+food | Name a food that’s yellow or orange | yellow rice/saffron rice | rare
+house | Name a weed or wild plant | daisy/common daisy/english daisy | uncommon
+house | Name something you’d find in an attic, basement or storage unit | dead body/body/a body | deep
+house | Name a household chore | cleaning the pool/pool cleaning | rare
+house | Name a car model | slate truck/slate/blank slate/slate auto | deep
+house | Name a household chore | cleaning the house/cleaning/clean/clean the house | common
+house | Name a household chore | scrubbing the floor/scrub/scrubbing/scrub the floor | uncommon
+house | Name a household chore | laundry/washing clothes/wash clothes/doing the laundry | common

@@ -29,8 +29,18 @@ def main(quiet=False):
         try:p=json.loads(l.rstrip(','))
         except ValueError:bad.append(raw+'   (Word Play prompts use the dictionary: add words to deepcuts-words via build_data.py)');continue
         al=[s.strip().replace("'",'’') for s in a.split('/') if s.strip()]
-        have=[[norm(k) for k in it.split('^')] for tier in p['t'] for it in tier.split('~')]
-        if any(norm(al[0])==h[0] for h in have):skip+=1;continue
+        # already there: add any new spellings to it instead of listing it twice
+        hit=None
+        for k,tier in enumerate(p['t']):
+            its=tier.split('~')
+            for n,it in enumerate(its):
+                if norm(al[0]) in [norm(z.lstrip('=')) for z in it.split('^')]:hit=(k,n,its,it);break
+            if hit:break
+        if hit:
+            k,n,its,it=hit;new=[z for z in al if norm(z) not in [norm(y) for y in it.split('^')]]
+            if not new:skip+=1;continue
+            its[n]='^'.join([it]+new);p['t'][k]='~'.join(its)
+            lines[i]=json.dumps(p,ensure_ascii=False,separators=(',',':'))+(',' if comma else '');done+=1;continue
         p['t'][t]='~'.join(filter(None,[p['t'][t],'^'.join(al)]))
         lines[i]=json.dumps(p,ensure_ascii=False,separators=(',',':'))+(',' if comma else '');done+=1
     open(path,'w').write('\n'.join(lines))
