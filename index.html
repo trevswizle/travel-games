@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Travel Games</title>
-<meta name="claude:search" content="Travel Games: a pack of offline phone games for flights and long trips, with a colorful city theme. Has sudoku, word search, a five-letter word game, falling blocks, a full-screen subway snake with seven modes, solitaire, blackjack, a color card game, peg drop, two-player pong four board games for 1 to 4 players (Midnight Heist, a whodunit; Boomtown, buying and building property; Lifelines, a life path game; Hexton, a hex trading and building game) and Deep Cuts, a rarest-answer trivia game with animals, food, music, movies, Barbie and My Little Pony categories.">
+<meta name="claude:search" content="Travel Games: a pack of offline phone games for flights and long trips, with a colorful city theme. Has sudoku, word search, a five-letter word game, falling blocks, a full-screen subway snake with seven modes, solitaire, blackjack, a color card game, peg drop, two-player pong four board games for 1 to 4 players (Midnight Heist, a whodunit; Boomtown, buying and building property; Lifelines, a life path game; Hexton, a hex trading and building game), City Life, a card-based life simulator where you play the hand you're dealt, and Deep Cuts, a rarest-answer trivia game with animals, food, music, movies, Barbie and My Little Pony categories.">
 <style>
 /* VOICE: a pocket arcade printed like a city transit poster: warm, inky, a little worn
    IDEA: kraft-paper woodcut print of a downtown block; each game is a shop on the street
@@ -517,6 +517,58 @@ body.tbon{overflow:hidden}body.tbon main{padding:0;max-width:none}
 @media(max-width:380px){.tbp.n4 .tbc b{font-size:15px}}
 .cfx,.pc,.uc{color-scheme:light}/* a card looks the same in light and dark */
 :is(.wop,.tbc,.tav,.tbseat) .pawn>g:first-child{stroke:light-dark(#1f1d1a,#efe6d4)}
+/* city life */
+html.clon,html.clon body{overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html.clon main{max-width:none;padding:0}
+.clw{--wl:light-dark(#f3dcb4,#3a4152);--ws:light-dark(#ecd09c,#333a4a);--tr:light-dark(#fff6e4,#59627a);--fl:light-dark(#c78f56,#5a4334);--f2:light-dark(#a87342,#46342a);--sk:light-dark(#a9dcec,#1d2540);--bd:light-dark(#6f8fae,#0f1424);--wi:light-dark(#fff2bd,#ffd45c);--sn:light-dark(#ffd45c,#f4ecd2);--dr:light-dark(#d9825b,#7a4a3a);--po:light-dark(#fffaf0,#d8cfbc);--rg:light-dark(#e9776a,#8c4650);display:flex;flex-direction:column;height:calc(100vh - var(--clt,58px));height:calc(100dvh - var(--clt,58px));max-width:560px;margin:0 auto;position:relative;overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
+.cli0{display:block;width:100%;height:100%;stroke:#1f1d1a;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;fill:none}.clA{fill:#f4b63f}.clB{fill:#fff4e0}.clK{fill:#1f1d1a}.clR{fill:#ff6f59}.clT{fill:#2bb3a3}
+.clms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:9px 14px 10px;flex:none}.clm{position:relative}.clm span{display:block;font:700 15px/1 var(--disp);margin-bottom:5px}.clm i{display:block;height:10px;border-radius:6px;background:color-mix(in srgb,var(--c) 26%,var(--kraft));overflow:hidden;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 55%,transparent)}.clm i b{display:block;height:100%;background:var(--c);transform-origin:0 50%;transition:transform .5s var(--spr)}.clm.cllow i{animation:clow 1s ease-in-out infinite alternate}@keyframes clow{to{box-shadow:inset 0 0 0 1.5px var(--ink),0 0 0 3px color-mix(in srgb,var(--brick) 60%,transparent)}}
+.clm u{position:absolute;right:2px;top:2px;width:11px;height:11px;margin-right:-5px;border-radius:50%;background:var(--ink);transform:translateX(-50%) scale(0);transition:transform .16s var(--spr)}.clm em{position:absolute;left:50%;top:18px;z-index:3;font:700 19px/1 var(--disp);font-style:normal;padding:4px 8px 3px;border-radius:9px;color:#1f1d1a;background:var(--c);border:2px solid #1f1d1a;transform:translate(-50%,0);pointer-events:none}.clm em.clneg{background:#1f1d1a;color:#fff4e0}
+.clsc{position:relative;flex:1 1 0;min-height:0;overflow:hidden;border-block:2.5px solid #1f1d1a}.clrw{position:absolute;inset:0}.clrm{position:absolute;inset:0;width:100%;height:100%;display:block}
+.clwl{fill:var(--wl)}.clst1{stroke:var(--ws);stroke-width:7;fill:none}.clbrk{fill:var(--ws)}.cltr{fill:var(--tr)}.clfl{fill:var(--fl)}.clfl2{stroke:var(--f2);stroke-width:1.6;fill:none}.clsk{fill:var(--sk,light-dark(#a9dcec,#1d2540))}.clbd{fill:var(--bd)}.clwi{fill:var(--wi)}.clsn{fill:var(--sn)}.cldr{fill:var(--dr)}.clpo{fill:var(--po)}.clrg{fill:var(--rg)}.clsd{fill:rgb(0 0 0/.24)}
+.clrm.k0{--wl:light-dark(#e9c3a1,#403a45);--ws:light-dark(#dcae88,#363039)}.clrm.k2{--wl:light-dark(#cfe0cf,#2f4447);--ws:light-dark(#fff6e4,#59627a);--fl:light-dark(#9c6240,#46342c)}
+.clmk path{stroke:light-dark(#1f1d1a,#fff4e0);stroke-width:2;stroke-dasharray:20;fill:none}.clmk text{font:700 12px/1 var(--disp);fill:light-dark(#1f1d1a,#fff4e0)}.clmk .clnew{stroke:#ff6f59;stroke-width:3.400}
+.clp,.clbr,.clbk,.clpr{transform-box:fill-box;transform-origin:50% 100%}.clpr{transform-origin:50% 50%}.clbk{transform-origin:50% 50%;animation:clbk 4.6s infinite}@keyframes clbk{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}.clbr{animation:clbr 3.4s ease-in-out infinite alternate}@keyframes clbr{to{transform:scale(1.012,.985)}}.cltail{transform-box:fill-box;transform-origin:0 100%;animation:cltl .5s ease-in-out infinite alternate}@keyframes cltl{to{transform:rotate(16deg)}}
+.clag{position:absolute;left:12px;top:10px;color-scheme:light;background:#fff4e0;color:#1f1d1a;border:2.5px solid #1f1d1a;border-radius:14px;padding:6px 12px 5px;display:grid;justify-items:start;box-shadow:0 3px 0 rgb(0 0 0/.28)}.clag b{font:700 38px/.9 var(--disp);display:block}.clag span{font:700 15px/1.1 var(--disp)}
+.clct{position:absolute;right:12px;top:10px;display:grid;justify-items:end;gap:6px}.clct span{display:flex;align-items:center;gap:4px;font:700 20px/1 var(--disp);background:#8ccf74;color:#1f1d1a;border:2.5px solid #1f1d1a;border-radius:11px;padding:6px 10px 4px;box-shadow:0 3px 0 rgb(0 0 0/.28)}.clct span[hidden]{display:none}#clheat{background:#ffb39a;font-size:16px;padding:4px 9px 3px 5px}#clheat .cli0{width:19px;height:19px}
+.clst{position:relative;flex:none;height:clamp(238px,37.5dvh,356px);margin:12px 14px 0;z-index:3}.clst.drop::after{content:'Let go to play it';position:absolute;inset:-6px;z-index:9;border:4px dashed #1f1d1a;border-radius:26px;background:rgb(76 192 178/.82);color:#1f1d1a;display:grid;place-items:end center;padding-bottom:22px;font:700 30px/1 var(--disp);pointer-events:none}
+.clek i{position:absolute;inset:0;border-radius:22px;background:#e4d3ac;border:2.5px solid #1f1d1a;transform:translateY(calc(var(--i)*5px)) scale(calc(1 - var(--i)*.018));transition:transform .3s var(--spr)}
+.clc{position:absolute;inset:0;-webkit-perspective:1100px;perspective:1100px;color-scheme:light;color:#1f1d1a}.cli{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}.clsh{position:absolute;inset:0;border-radius:24px;background:rgb(0 0 0/.3);filter:blur(12px)}
+.clf,.clb{position:absolute;inset:0;border-radius:22px;border:2.5px solid #1f1d1a;background:#fffaf0;overflow:hidden;display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden}.clb{transform:rotateY(180deg)}
+.clbn{position:relative;flex:1 1 44px;min-height:44px;max-height:138px;background:repeating-linear-gradient(-45deg,rgb(255 255 255/.17) 0 9px,transparent 9px 20px) var(--c);border-bottom:2.5px solid #1f1d1a;display:grid;place-items:center;overflow:hidden}.clbn .cli0{position:absolute;left:50%;top:50%;height:min(80%,96px);width:auto;aspect-ratio:1;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 0 rgb(0 0 0/.2))}.clbn small{position:absolute;left:12px;top:11px;font:700 17px/1 var(--disp)}
+.clwhy{margin:10px 14px -3px;display:flex;gap:6px;align-items:center;font:700 14.5px/1.2 system-ui,sans-serif;background:#ffe3a3;border-radius:10px;padding:5px 9px;flex:none}.clwhy .cli0{width:16px;height:16px;flex:none}
+.cltx{flex:1 0 auto;min-height:0;margin:0;padding:12px 18px 11px;display:grid;place-content:center;text-align:center;font:700 25px/1.14 var(--disp);text-wrap:balance}.cltx.lg{font-size:22.5px}.cltx.sm{font-size:33px}.clwhy+.cltx{font-size:22px}
+.clos{display:grid;grid-template-columns:1fr 1fr;flex:none;border-top:2.5px solid #1f1d1a}.clos button{border:0;margin:0;background:#fff1d2;color:#1f1d1a;padding:10px 12px 11px;min-height:74px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;text-align:center;font:inherit;transition:background .12s,color .12s;touch-action:none}.clos .l{border-right:2.5px solid #1f1d1a}.clos b{font:700 20px/1.08 var(--disp);text-wrap:balance}.clos .l b::before{content:'← '}.clos .r b::after{content:' →'}.clos small{font:700 12.5px/1.25 system-ui,sans-serif;color:#5b5347}.clos em{font:700 14px/1 var(--disp);font-style:normal;background:#ff8a70;border-radius:7px;padding:4px 7px 2px}.clos s{text-decoration-thickness:2.5px;text-decoration-color:#d8402a}.clos button.on{background:#1f1d1a;color:#fff4e0}.clos button.on small{color:#d9cfba}.clos button.off b,.clos button.off small{opacity:.35}
+.clsp{position:absolute;top:12px;max-width:74%;padding:8px 14px 6px;border-radius:12px;background:#1f1d1a;color:#fff4e0;font:700 23px/1.05 var(--disp);opacity:0;pointer-events:none;z-index:2;box-shadow:0 0 0 3px #fff4e0}.clsp.l{right:12px;transform:rotate(-5deg);text-align:right}.clsp.r{left:12px;transform:rotate(5deg)}
+.clbn2{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px 7px;min-height:44px;border-bottom:2.5px solid #1f1d1a;background:var(--c);flex:none;text-align:center}.clbn2.hl{padding:5px 14px 4px}.clb .cltx{font-size:27px;flex:1 1 0}.clb .cltx.lg{font-size:24px}.clbn2 b{font:700 20px/1.05 var(--disp);text-wrap:balance}.clbn2 .cli0{width:32px;height:32px;flex:none}
+.clcs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:2px 12px 12px;flex:none}.clcs b{font:700 16.5px/1 var(--disp);padding:6px 9px 4px;border-radius:9px;background:var(--c);border:2px solid #1f1d1a}.clcs b.clneg{background:#fffaf0;border-color:var(--c);border-width:3px;padding:5px 8px 3px}
+.clmem{margin:0;padding:7px 12px 6px;display:flex;gap:6px;justify-content:center;align-items:center;font:700 14.5px/1.2 system-ui,sans-serif;background:#ffe3a3;border-top:2px solid #1f1d1a;flex:none}.clmem .cli0{width:15px;height:15px}.clmem.ht{background:none;border:0;color:#6b6152;padding-top:0}
+.clmf{flex:1;display:grid;place-content:center;justify-items:center;gap:10px;background:var(--c)}.clmf .cli0{width:84px;height:84px}.clmf b{font:700 26px/1 var(--disp)}
+.clh{position:relative;flex:none;height:calc(var(--cw,96px)*1.2 + 28px);margin-top:14px;z-index:4}.clhc{position:absolute;top:6px;width:var(--cw);height:calc(var(--cw)*1.2);border:0;background:none;padding:0;touch-action:none;transform:translateY(var(--y)) rotate(var(--r));transition:transform .24s var(--spr);-webkit-tap-highlight-color:transparent}.clhc.fit{transform:translateY(calc(var(--y) - 9px)) rotate(var(--r))}
+.clmc{position:absolute;inset:0;border:2.5px solid #1f1d1a;border-radius:14px;background:linear-gradient(var(--c) 0 58%,#fffaf0 58%);color:#1f1d1a;display:grid;grid-template-rows:58% 42%;justify-items:center;align-items:center;overflow:hidden;box-shadow:0 3px 0 rgb(0 0 0/.3)}.clmc .cli0{width:calc(var(--cw,74px)*.5);height:calc(var(--cw,74px)*.5)}.clmc b{font:700 clamp(10.5px,calc(var(--cw,100px)*.152),15.5px)/1.02 var(--disp);text-align:center;padding:0 4px;text-wrap:balance}
+.clhc em{position:absolute;left:50%;top:-10px;translate:-50% 0;white-space:nowrap;font:700 14px/1 var(--disp);font-style:normal;background:#1f1d1a;color:#fff4e0;border-radius:8px;padding:5px 8px 3px}.clhc em.go{background:#ffe45c;color:#1f1d1a;box-shadow:0 0 0 2px #1f1d1a}.clhc.rest .clmc{filter:saturate(.25) brightness(.8)}.clhc.fit .clmc{box-shadow:0 0 0 3px #ffe45c,0 6px 14px rgb(0 0 0/.35)}
+.clpp{position:absolute;right:6px;top:6px;display:grid;gap:3px}.clpp u{width:9px;height:9px;border-radius:50%;border:2px solid #1f1d1a;background:#fff4e0}.clpp u.on{background:#ff6f59}
+.clmvs{position:absolute;inset:0;display:flex;flex-direction:column}.clmvs h3{margin:0 0 9px;font:700 24px/1 var(--disp);text-align:center;color:var(--ink)}.clmvs>div{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.clmv{border:2.5px solid #1f1d1a;border-radius:18px;background:#fffaf0;color:#1f1d1a;padding:0 7px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;box-shadow:0 4px 0 rgb(0 0 0/.28);position:relative;touch-action:manipulation}.clmv:nth-child(1){transform:rotate(-1.5deg)}.clmv:nth-child(3){transform:rotate(1.5deg)}.clmv:active{scale:.97}.clmv>i{align-self:stretch;margin:0 -7px;height:38%;background:var(--c);border-bottom:2.5px solid #1f1d1a;display:grid;place-items:center;padding:8px}.clmv>i .cli0{height:clamp(38px,7dvh,62px);width:clamp(38px,7dvh,62px)}.clmv>b{flex:1;display:grid;place-items:center;font:700 19px/1.06 var(--disp);text-wrap:balance}.clmv>small{font:700 13px/1.2 system-ui,sans-serif;color:#5b5347}.clmv>u{position:absolute;right:6px;top:6px;text-decoration:none;font:700 14px/1 var(--disp);background:#1f1d1a;color:#fff4e0;border-radius:7px;padding:4px 6px 2px}.clmv.asp{box-shadow:0 0 0 3px #ffe45c,0 6px 14px rgb(0 0 0/.3)}
+/* the opening deal */
+.clop{padding-inline:14px}.clhd{text-align:center;padding:12px 0 8px}.clhd h2{margin:0;font:700 36px/1 var(--disp)}.clhd p{margin:5px 0 0;color:var(--ink2);font-weight:600;min-height:22px;text-wrap:balance}
+.clgr{flex:1;min-height:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-content:center}.cldc{--w:min(calc((100% - 21px)/3),150px,calc((100dvh - 390px)*.355 - 5px));width:var(--w);aspect-ratio:.71;border:0;background:none;padding:0;position:relative;-webkit-perspective:800px;perspective:800px;transition:transform .22s var(--spr);touch-action:none}.clgr.n3 .cldc{--w:min(41%,190px,calc((100dvh - 390px)*.355 - 5px))}.cldi{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}.cldf,.cldb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.cldb{transform:rotateY(180deg)}
+.cldc.on{transform:translateY(-7px) scale(1.03)}.cldc.on::after{content:'';position:absolute;right:-6px;top:-8px;width:30px;height:30px;border-radius:50%;border:2.5px solid #1f1d1a;background:#ffe45c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.500l4 4 8-9' stroke='%231f1d1a' stroke-width='3.600' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat}.cldc.on .cldf{border-radius:16px;box-shadow:0 0 0 4px #ffe45c,0 10px 20px -6px rgb(0 0 0/.5)}
+.cldc .cfx.ct{padding:0 7px 7px}.cldc .cfx.ct>small{margin:0 -7px;font-size:15px;padding:7px 4px 5px}.cldc .cfx.ct>i{height:30%;margin-top:7px}.cldc .cfx.ct>i svg{width:auto;height:100%;max-height:82px;aspect-ratio:1}.n3 .cldc .cfx.ct>small{font-size:18px;padding:9px 4px 6px}.n3 .cldc .cfx.ct>b{font-size:23px;margin-top:7px}.n3 .cldc .cfx.ct>p{font-size:14.5px;margin-top:6px}.cldc .cfx.ct>b{flex:none;font-size:18.5px;line-height:1.02;margin-top:4px;padding:0}.cldc .cfx.ct>p{margin:5px 0 0;font:600 12.5px/1.22 system-ui,sans-serif;color:#4a4339;border:0;padding:0}.cfx.ct>i .cli0{aspect-ratio:1}
+.clkp{flex:none;display:flex;justify-content:center;gap:8px;height:92px;margin-top:8px}.clmini{position:relative;width:74px;height:88px}.clmini .clmc b{font-size:11.5px}.clmini{--cw:70px}
+.cldkw{flex:none;height:172px;display:grid;justify-items:center;align-content:center;gap:12px;padding-bottom:10px}.cldkw>b{font:700 21px/1 var(--disp)}.cldkw .dk{width:92px;height:128px}.cldkw .btn{margin:0;width:min(340px,100%);height:58px;align-self:center}.btn.wt{opacity:.6}
+/* before and after */
+.clti,.clyb{text-align:center;padding-bottom:30px}.clti h2{margin:14px 0 0;font:700 clamp(52px,16vw,72px)/.9 var(--disp)}.clti>p{margin:8px auto 4px;font-size:18px;color:var(--ink2);font-weight:600;max-width:320px;text-wrap:balance}.clfam svg{display:block;width:100%;margin:8px 0 14px;overflow:visible}
+.clnm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.clnm input{height:54px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 24px/1 var(--disp);padding:3px 16px 0;width:100%;text-align:left}.clnm .btn{margin:0;height:54px;width:auto;padding:0 18px}.clti>.btn{height:60px;font-size:23px}
+.clti .clearly,.clyb .clearly{font-size:15px;margin:14px auto;max-width:330px;color:var(--ink2);text-wrap:balance}.clti h3,.clyb h3,.clh3{font:700 24px/1 var(--disp);margin:26px 0 10px;text-align:left}.box .clh3{margin-top:18px;font-size:21px}
+.clshelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.clshelf button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 8px;display:grid;justify-items:center;gap:3px;font:inherit}.clshelf b{font:700 20px/1 var(--disp);margin-top:5px}.clshelf small{font-size:13px;line-height:1.25;color:var(--ink2);text-wrap:balance}
+.clhdp{border:2.5px solid #1f1d1a;border-radius:16px;display:block;background:light-dark(#a9dcec,#1d2540)}.clph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;text-align:left;margin-top:14px}.clph h2{margin:0;font:700 44px/.95 var(--disp);overflow-wrap:anywhere}.clph p{margin:8px 0 0;font:700 22px/1.1 var(--disp);color:var(--brick);text-wrap:balance}
+.clyh{--cw:88px;display:flex;gap:9px;justify-content:center;margin:18px 0 0}.clyh .clmc{position:relative;inset:auto;flex:1;max-width:112px;aspect-ratio:.84}
+.clys{list-style:none;margin:0;padding:0;display:grid;gap:7px;text-align:left}.clys li{position:relative;padding:3px 0 3px 32px;font-weight:600;color:var(--ink2)}.clys li::before{content:'';position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink2)}.clys li.on{color:var(--ink)}.clys li.on::before{background:#ff6f59;border-color:var(--ink)}.clys small{white-space:nowrap}
+.clyt{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;text-align:left}.clyt span{font:700 17px/1 var(--disp)}.clyt i{display:block;height:13px;margin-top:5px;border-radius:7px;background:color-mix(in srgb,var(--c) 26%,var(--kraft));overflow:hidden}.clyt i b{display:block;height:100%;background:var(--c);transform-origin:0 50%}.clyc{font:700 20px/1.1 var(--disp);text-align:left;margin:14px 0 0}
+.clyp{margin:0;display:grid;gap:0;text-align:left}.clyp div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.clyp dt{font:700 20px/1.1 var(--disp)}.clyp dd{margin:0;color:var(--ink2);font-weight:600;font-size:15px;align-self:center;text-align:right}
+.clyl{list-style:none;margin:0;padding:0;text-align:left;display:grid;gap:9px}.clyl li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:baseline}.clyl b{font:700 21px/1 var(--disp);text-align:right;color:var(--brick)}.clyl span{line-height:1.35}.clyl li.asp span{font-weight:800}
+.clyd{display:flex;flex-wrap:wrap;gap:8px;margin:0}.clyd span{font:700 18px/1 var(--disp);border:2px solid var(--ink);border-radius:11px;padding:9px 12px 7px}
+@media(max-height:760px){.clst{height:clamp(226px,38dvh,300px);margin-top:9px}.cltx,.clb .cltx{font-size:22px;padding:7px 14px}.cltx.lg,.clb .cltx.lg{font-size:19.5px}.n3 .cldc .cfx.ct>small{font-size:14px;padding:6px 4px 4px}.n3 .cldc .cfx.ct>b{font-size:17px;margin-top:4px}.n3 .cldc .cfx.ct>p,.cldc .cfx.ct>p{font-size:11.5px;margin-top:3px}.cldc .cfx.ct>b{font-size:15.5px}.cldc .cfx.ct>small{padding:5px 4px 3px;font-size:13px}.cldc .cfx.ct>i{height:24%;margin-top:4px}.clos button{min-height:60px;padding:7px 9px}.clos b{font-size:18px}.clh{margin-top:12px}.clwhy+.cltx{font-size:19px}.cldkw{height:132px}.cldkw .dk{width:72px;height:100px}.clkp{position:absolute;left:0;right:0;bottom:140px;opacity:0;pointer-events:none}.cldc{--w:min(calc((100% - 21px)/3),calc((100dvh - 312px)*.355 - 5px))}.clgr.n3 .cldc{--w:min(41%,calc((100dvh - 312px)*.355 - 5px))}.cltx.sm{font-size:26px}.clhd h2{font-size:30px}.clag b{font-size:30px}.clmv>b{font-size:17px}.clcs{padding-bottom:9px}}
+@media(prefers-reduced-motion:reduce){.clbr,.clbk,.cltail,.clm.cllow i{animation:none}}
 
 /* ---------- LOADING SCREEN: the city poster drifts out of focus, then the lens snaps sharp on the app ---------- */
 #boot{position:fixed;inset:0;z-index:200;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;animation:btx .01s 9s forwards}@keyframes btx{to{visibility:hidden}}/* if anything ever goes wrong, it still gets out of the way */
@@ -668,7 +720,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(menuEl)return closeMenu()
 /* ---------- SWIPE BACK ANYWHERE (edge-only over game boards) ---------- */
 {const sbk=$('#sbk');let sx=0,sy=0,on=false,track=false,edge=false,pid=null;
   const ok=t=>!t.closest('canvas,.stage,.wb,.b2,.sb,.db,.c4,input,select,textarea,.modal,.menu,.pill,.kb,.pad,.dpad,.bpad,[data-noswipe]');
-  addEventListener('pointerdown',e=>{if(!location.hash.slice(1)||!modal.hidden||menuEl||e.button>0||document.documentElement.classList.contains('snkon'))return;edge=e.clientX<=26;if(!edge&&(!ok(e.target)||document.documentElement.classList.contains('lock')))return;sx=e.clientX;sy=e.clientY;track=true;on=false;pid=e.pointerId},true);
+  addEventListener('pointerdown',e=>{if(!location.hash.slice(1)||!modal.hidden||menuEl||e.button>0||document.documentElement.classList.contains('snkon'))return;edge=e.clientX<=26;if(document.documentElement.classList.contains('clon')||!edge&&(!ok(e.target)||document.documentElement.classList.contains('lock')))return;sx=e.clientX;sy=e.clientY;track=true;on=false;pid=e.pointerId},true);
   addEventListener('pointermove',e=>{if(!track||e.pointerId!==pid)return;const dx=e.clientX-sx,dy=e.clientY-sy;
     if(!on){if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(dx)){track=false;return}if(dx>16&&dx>Math.abs(dy)*1.4){on=true}else return}
     const p=Math.min(1,Math.max(0,dx/innerWidth));app.style.transform=`translateX(${dx*.9}px)`;app.style.opacity=1-p*.5;topb.style.transform=`translateX(${dx*.45}px)`;sbk.style.opacity=Math.min(1,p*3);sbk.style.transform=`translateX(${Math.min(40,dx*.2)}px) scale(${.7+Math.min(.3,p)})`},true);
@@ -712,6 +764,7 @@ Object.assign(IC,{
 heist:'<path class="ik" d="M5 21L24 6l19 15z"/><path class="br" d="M15 19h18l4 7-13 16L11 26z" style="stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round"/><path class="st" style="stroke-width:1.9" d="M11 26h26M19 19l5 23 5-23"/><path class="kr" d="M15.5 21.5h5l-1.6 3h-5.4z"/>',
 boom:'<rect class="ik" x="5" y="22" width="12" height="21" rx="1.5"/><rect class="br" x="18" y="8" width="13" height="35" rx="1.5" style="stroke:var(--ink);stroke-width:2"/><rect class="tx" x="32" y="17" width="12" height="26" rx="1.5" style="stroke:var(--ink);stroke-width:2"/>'+[[9,27],[9,34],[22.5,13],[22.5,20],[22.5,27],[22.5,34],[36,22],[36,29],[36,36]].map(([x,y])=>`<rect class="kr" x="${x}" y="${y}" width="4" height="4"/>`).join(''),
 life:'<path class="st" style="stroke:var(--sign);stroke-width:5" d="M10 7v10q0 7 7 7h14q7 0 7 7v10"/><path class="st" style="stroke:var(--brick);stroke-width:5" d="M24 24v17"/>'+[[10,8],[24,24],[38,40],[24,40]].map(([x,y])=>`<circle class="pp" cx="${x}" cy="${y}" r="5" style="stroke:var(--ink);stroke-width:2.6"/>`).join(''),
+city:'<rect class="tx" x="6" y="9" width="25" height="33" rx="4" style="stroke:var(--ink);stroke-width:2.200" transform="rotate(-9 18 26)"/><rect class="pp" x="17" y="6" width="26" height="35" rx="4" style="stroke:var(--ink);stroke-width:2.400" transform="rotate(7 30 24)"/><g transform="rotate(7 30 24)"><circle class="ik" cx="30" cy="17" r="5.200"/><path class="br" d="M20.500 34q0-10 9.500-10t9.500 10z" style="stroke:var(--ink);stroke-width:2"/></g>',
 hex:[[24,13,'br'],[14.5,29.5,'tx'],[33.5,29.5,'sg']].map(([x,y,c])=>`<path class="${c}" style="stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round" d="M${x} ${y-10.5}l9.2 5.25v10.5L${x} ${y+10.5}l-9.2-5.25v-10.5z"/>`).join('')+'<path class="ik" d="M19.5 17v-6l4.5-3.6 4.5 3.6v6z"/>'});
 const svgI=(k,cls='')=>`<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#ink)">${IC[k]||''}</g></svg>`;
 
@@ -720,6 +773,7 @@ const GAMES=[
  {id:'heist',n:'Midnight Heist',s:'WHO TOOK IT?',c:'board duo'},
  {id:'boom',n:'Boomtown',s:'BUY · BUILD · RENT',c:'board duo'},
  {id:'life',n:'Lifelines',s:'RIDE YOUR LIFE',c:'board duo'},
+ {id:'city',n:'City Life',s:'EARLY · BIRTH TO 18',c:'cards'},
  {id:'hex',n:'Hexton',s:'TRADE & BUILD',c:'board duo'},
  {id:'blocks',n:'Block Drop',s:'STACK & CLEAR',c:'arcade'},
  {id:'raccoon',n:'Raccoon Run',s:'ALLEY MAZE',c:'arcade'},
@@ -744,7 +798,7 @@ const GAMES=[
 const GMAP=Object.fromEntries(GAMES.map(g=>[g.id,g]));
 const gicon=id=>svgI({g2048:'g2048'}[id]||id);
 const CATS=[['all','All'],['arcade','Arcade'],['board','Board'],['cards','Cards'],['puzzle','Puzzle'],['words','Words'],['duo','2 Player']];
-const bestOf=id=>{if(GMAP[id]&&/board/.test(GMAP[id].c)){const w=LS.get('w_'+id,0);return LS.get('g_'+id,null)?'Game saved':w?`${w} win${w>1?'s':''}`:''}if(id==='blackjack')return`Bank ${LS.get('bj_bank',1000)}`;if(id==='solitaire'){const t=LS.get('best_solitaire_t',0);return t?`Best ${fmt(t)}`:''}if(id==='wild'){const w=LS.get('wild_sc',null);return w?`Wins ${w.you}–${w.phone}`:''}
+const bestOf=id=>{if(id==='city'){const c=LS.get('g_city',null),n=LS.get('cl_shelf',[]).length;return c?`${c.name}, age ${c.age}`:n?`${n} ${n>1?'yearbooks':'yearbook'}`:''}if(GMAP[id]&&/board/.test(GMAP[id].c)){const w=LS.get('w_'+id,0);return LS.get('g_'+id,null)?'Game saved':w?`${w} win${w>1?'s':''}`:''}if(id==='blackjack')return`Bank ${LS.get('bj_bank',1000)}`;if(id==='solitaire'){const t=LS.get('best_solitaire_t',0);return t?`Best ${fmt(t)}`:''}if(id==='wild'){const w=LS.get('wild_sc',null);return w?`Wins ${w.you}–${w.phone}`:''}
   const b=LS.get('best_'+id,0);if(b)return`Best ${b}`;
   if(id==='sudoku'){const s=LS.get('sstats',{w:0});return s.w?`${s.w} solved`:''}if(id==='words'){const s=LS.get('wsstats',{w:0});return s.w?`${s.w} cleared`:''}
   if(id==='wordle'){const s=LS.get('wdstats',{p:0,s:0});return s.p?`Streak ${s.s}`:''}
@@ -786,7 +840,7 @@ function addFlight(after){const n=Math.round(Date.now()/300000)*300000,F=LS.get(
 function shortcuts(card,g){buzz('ok');const b=bestOf(g.id);
   openMenu(card,`<small>${esc(g.n.toUpperCase())}</small><button data-a="play"><span>Play</span>›</button>${RESETS[g.id]?'<button data-a="reset"><span>Start fresh</span>↺</button>':''}<button data-a="best"><span>${b||'No score yet'}</span></button>`,
    {play:()=>{closeMenu();location.hash=g.id},reset:()=>{closeMenu();RESETS[g.id]();toast('Fresh start');location.hash=g.id},best:closeMenu},'left')}
-const RESETS={solitaire:()=>LS.set('sol',null),sudoku:()=>LS.set('sudoku',null),words:()=>LS.set('ws',null),wordle:()=>LS.set('wordle',null),g2048:()=>LS.set('g2048',null),ttt:()=>LS.set('ttt',null),four:()=>LS.set('four',null),dots:()=>LS.set('dots',null),heist:()=>LS.set('g_heist',null),boom:()=>LS.set('g_boom',null),life:()=>LS.set('g_life',null),hex:()=>LS.set('g_hex',null)};
+const RESETS={solitaire:()=>LS.set('sol',null),sudoku:()=>LS.set('sudoku',null),words:()=>LS.set('ws',null),wordle:()=>LS.set('wordle',null),g2048:()=>LS.set('g2048',null),ttt:()=>LS.set('ttt',null),four:()=>LS.set('four',null),dots:()=>LS.set('dots',null),heist:()=>LS.set('g_heist',null),boom:()=>LS.set('g_boom',null),life:()=>LS.set('g_life',null),hex:()=>LS.set('g_hex',null),city:()=>LS.set('g_city',null)};
 let fromGame=null;
 function Home(){topb.hidden=true;document.body.classList.add('home');const scn=$('#scene');if(!scn.firstChild)scn.innerHTML=sceneSVG();const sv=scn.firstChild;const F=LS.get('flight',null),hasF=!!(F&&F.set&&F.depL),last=LS.get('last',null);let cat=LS.get('cat','all'),q='';
   app.innerHTML=`<header class="hdr" id="hdr"><span></span><h1>Travel Games</h1><div class="cap"><button id="mn" aria-label="Menu" data-quiet="1">${svgI('more')}</button><i></i><button id="rg" aria-label="Surprise me">${svgI('dice')}</button></div></header>
@@ -3283,9 +3337,988 @@ function hexPlay(S){const T=tableScreen(HEXT,S),n=S.p.length,b=$('#tbb'),K=40;le
     async end(w){draw();const won=!bot(w),t=S.p.map((_,i)=>[i,C.pts(i)]).sort((a,z)=>(z[0]===w)-(a[0]===w)||z[1]-a[1]),L=i=>{const s=S.vo.filter((o,v)=>o===i&&S.vl[v]===1).length,q=S.vo.filter((o,v)=>o===i&&S.vl[v]===2).length,l=[...S.p[i].cards,...S.p[i].fresh].filter(c=>c==='land').length;return[`${s} shop${s===1?'':'s'}`,`${q} tower${q===1?'':'s'}`,l?`${l} landmark${l>1?'s':''}`:'',S.long===i?'longest street':'',S.most===i?'breadcrumbs':''].filter(Boolean).join(', ')};T.over(`<h2>${me(w)?'Hexton is yours!':esc(S.p[w].n)+' runs Hexton'}</h2><div class="tbres lf">${t.map(([i,k])=>`<div>${pawn(S.p[i].c)}<span>${esc(S.p[i].n)}<small>${L(i)}</small></span><b>${k} pts</b></div>`).join('')}</div>`,won)}};
   C=hexCore(S,ui);const c0=cleanup;cleanup=()=>{tap=null;c0()};draw();T.log(S.set<2*n?'A fresh island. Time to settle in.':'Welcome back.');(S.set===0?T.intro():Promise.resolve()).then(()=>C.run())}
 
+/* ==================================================================================
+   CITY LIFE: THE CARDS
+   Everything the game can deal you is in this file. To add an event, copy one and change it.
+
+   ev('id', FROM_AGE, TO_AGE, 'place', "What happens.",
+      { t:"Left answer",  r:"What comes of it", joy:4 },          // swipe left
+      { t:"Right answer", r:"What comes of it", rep:6, hp:-3 },   // swipe right
+      { brave:{ t:"What the trait card does", r:"What comes of it", rep:8 } },   // trait cards you can play on it (optional)
+      { if:'dog' })                                               // extra rules (optional)
+
+   What an answer can change:   hp health · joy happiness · iq smarts · rep your name around town · cash dollars · heat trouble
+                                fam family · fr best friend · riv rival (up means you get along)
+   What else it can do:         set:'flag'  remember something          un:'flag'  forget it
+                                later:['id',2,5]  deal that card 2 to 5 years from now
+                                s:"A line for your life story"
+                                k:'lie' | 'sneak' | 'body' | 'show' | 'tech' | 'adult'   lets quirks bend it
+                                odds:.5, by:'hp', win:{...}, lose:{...}   a gamble. The chance is printed on the card, and that stat moves it
+                                boost:.2      makes your next aspiration step likelier
+   Extra rules:                 if:'flag' or if:['dog','!tight']   need:{iq:60}   max:{iq:40}   q:'quirk id'   only:true (never dealt at random)
+   Places:                      home school street park shop doc night stage sport hall people pets
+   Names:                       {P} the grown-up who raises you · {F} best friend · {R} rival · {S} brother or sister · {T} teacher · {N} you · {D} your pet
+   ================================================================================== */
+const CL_EV=[],ev=(id,a,b,at,t,l,r,p,x)=>CL_EV.push({id,a,b,at,t,l,r,p:p||{},...x});
+
+/* ---------- 0: BORN ---------- */
+ev('born1',0,0,'doc',"You are four minutes old. A doctor is holding you up like a trophy.",
+ {t:"Scream",r:"Strong lungs. The whole floor knows you're here.",rep:4,hp:2},
+ {t:"Stare him down",r:"He blinks first. “This one's going to be trouble,” he says, impressed.",iq:3,rep:2,s:"Won a staring contest at four minutes old"});
+ev('born2',0,0,'home',"Nine relatives lean over the crib and wait for you to do something.",
+ {t:"Grab a nose",r:"It's Uncle Ray's. He cries. Everyone else cheers.",joy:5,fam:4,s:"Made Uncle Ray cry in your first week"},
+ {t:"Fall asleep",r:"They whisper for two hours straight. You have power now.",hp:4,fam:2});
+ev('born3',0,0,'street',"Your first ride home. The taxi driver asks if you're the new boss.",
+ {t:"Smile",r:"He turns the meter off. You're already saving the family money.",fam:5,joy:3},
+ {t:"Throw up",r:"He turns the meter off. For different reasons.",hp:-2,joy:4,s:"Threw up in a taxi on day two"});
+
+/* ---------- 1 TO 2 ---------- */
+ev('word',1,2,'home',"The whole family leans in for your first word.",
+ {t:"“{P}”",r:"{P} calls everyone in the phone book.",fam:9,joy:3,s:"First word: “{P}”"},
+ {t:"“No”",r:"You like how it feels. You say it for eleven months.",iq:4,fam:-3,rep:3,s:"First word: “No”"});
+ev('crayon',1,2,'home',"There's a clean white wall. There's a crayon in your hand.",
+ {t:"One small dot",r:"Tasteful. Nobody notices for a year.",iq:2,joy:2},
+ {t:"The whole wall",r:"{P} sighs, then takes a photo. It stays up.",joy:7,fam:-2,set:'wall',later:['mural',9,12],s:"Drew on the entire living room wall"});
+ev('walk',1,2,'home',"You just learned to walk. The front door is open.",
+ {t:"Walk to {P}",r:"Four steps and a face-plant into a hug.",fam:6,joy:4},
+ {t:"Walk to the door",r:"You make it to the bakery on the corner. They give you a roll and call home.",joy:6,rep:4,fam:-3,s:"Ran away to a bakery at age one"});
+ev('peas',1,2,'home',"Peas.",
+ {t:"Eat them",r:"Fine. FINE.",hp:5,joy:-2},
+ {t:"Launch them",r:"One sticks to the ceiling. It is still there. It will always be there.",joy:6,hp:-1,set:'pea'});
+ev('bath',1,2,'home',"Bath time. The bathroom door is not locked.",
+ {t:"Get in",r:"You flood it a little, but in a clean way.",hp:4},
+ {t:"Run for it",r:"You do two laps of the hallway, soaking wet and free. A neighbor claps.",joy:7,rep:2});
+ev('sibday',1,3,'home',"{S} built a tower out of every block in the house.",
+ {t:"Add a block",r:"It's the best block. {S} says so.",fam:6,joy:2},
+ {t:"Become a dinosaur",r:"The tower falls. So does your relationship, until lunch.",joy:6,fam:-4},null,{if:'sib'});
+
+/* ---------- 3 TO 4 ---------- */
+ev('elevator',3,4,'home',"Your imaginary friend, Mr. Elevator, would like a seat at dinner.",
+ {t:"Set him a plate",r:"He doesn't touch his food. {P} pretends not to worry.",joy:6,iq:2,set:'elevator',later:['elevator2',8,12],s:"Best friend: an elevator nobody else could see"},
+ {t:"Tell him it's over",r:"He takes it badly. He goes down. All the way down.",iq:3,joy:-3},
+ {heart:{t:"Ask how he's doing",r:"He's had a rough week. You talk for an hour. {P} writes it down for later.",joy:7,fam:4}});
+ev('haircut',3,5,'home',"Scissors. A mirror. Nobody watching.",
+ {t:"Put them back",r:"You will wonder about this for the rest of your life.",iq:3,fam:2},
+ {t:"Give yourself a haircut",r:"It's bold. It's uneven. It's picture day tomorrow.",joy:8,rep:4,fam:-2,set:'badhair',s:"Cut your own hair the night before picture day"},
+ {hands:{t:"Do it properly",r:"It's genuinely good. {P} asks for one too.",joy:5,rep:4,fam:5}});
+ev('swing',3,5,'park',"A bigger kid is sitting on your swing and not even swinging.",
+ {t:"Wait",r:"You wait forty minutes. You learn patience, and also his name. It's Gary.",iq:3,joy:-3},
+ {t:"“That's mine”",r:"He looks at you. He looks at the swing. He gets off.",rep:6,joy:4},
+ {tongue:{t:"Offer him a deal",r:"He pushes, you swing, then you trade. Gary has never been treated this fairly.",rep:7,joy:6},
+  fuse:{t:"Yell his full name",r:"You don't know his full name. You make one up. It works anyway.",rep:8,heat:3},
+  heart:{t:"Ask why he's sad",r:"His fish died. You sit in the sand together. You get the swing and a friend for the day.",joy:7,rep:4}});
+ev('goldfish',3,5,'pets',"{P} says your goldfish “went to live upstate.”",
+ {t:"Believe it",r:"You hope he likes trees.",joy:4,fam:2},
+ {t:"Ask for the address",r:"There's a long silence. Then a very honest talk, and ice cream.",iq:6,joy:-3,fam:4,s:"Learned the truth about the goldfish"},
+ {eyes:{t:"Point at the toilet",r:"{P} puts down the newspaper. “How long have you known?”",iq:8,fam:2}});
+ev('lost',3,5,'shop',"You're lost in a department store the size of the moon.",
+ {t:"Stand very still",r:"A guard finds you in ninety seconds. You're a natural.",iq:3,fam:3},
+ {t:"Take the microphone",r:"“ATTENTION. I HAVE LOST A {P}.” {P} is found in seconds, and red as a stop sign.",rep:7,joy:5,k:'show',s:"Paged your own family over a store loudspeaker"},
+ {ice:{t:"Go furniture shopping",r:"They find you in the beds, feet up, comparing two pillows.",joy:8,rep:3},
+  tongue:{t:"Ask for the manager",r:"You get a tour, a balloon and a ride home in the store van.",rep:8,joy:4},
+  brave:{t:"Climb the display",r:"You wave from the top of forty towels. Everyone sees you, including {P}, who has stopped breathing.",rep:7,joy:6,fam:-2}});
+ev('pigeon',3,6,'pets',"A pigeon walks into the kitchen like it pays rent.",
+ {t:"Feed it",r:"It eats, nods and leaves. It'll be back.",joy:5,set:'pigeon',later:['pigeon2',5,9]},
+ {t:"Shoo it out",r:"It looks back once, from the window ledge. You've made an enemy.",hp:1,joy:-1,set:'pigeonfoe',later:['pigeon3',5,9]},
+ {ice:{t:"Charge it rent",r:"It pays in a bottle cap, two buttons and a dollar. Fair.",cash:1,joy:6,iq:2}});
+ev('nap',3,4,'school',"Preschool. Nap time. You are not tired.",
+ {t:"Pretend",r:"You study the ceiling and hear the teachers gossip. You learn a lot.",iq:5,k:'sneak'},
+ {t:"Start a parade",r:"Fourteen kids, one drum, no witnesses. Well, three teachers.",rep:7,joy:6,heat:3,s:"Led a nap-time uprising"},
+ {clown:{t:"Snore as a joke",r:"You snore so loud that everyone laughs, and then you really fall asleep.",joy:7,rep:4,hp:2}});
+
+/* ---------- 5 TO 7 ---------- */
+ev('friend',5,5,'school',"First day of school. A kid named {F} holds out half a sandwich. It's only ketchup.",
+ {t:"Take a bite",r:"It's terrible. You eat all of it. You've just made a best friend.",fr:16,joy:5,hp:-1,set:'ketchup',s:"Met {F} over a ketchup sandwich"},
+ {t:"Trade your pudding",r:"Fair deal. You shake on it, and you've just made a best friend.",fr:11,joy:6,iq:2,s:"Met {F} in a pudding trade"},
+ {clown:{t:"Wear it as a hat",r:"{F} laughs so hard that milk happens. Best friends, instantly.",fr:20,joy:9,rep:4,s:"Met {F} while wearing a sandwich"},
+  hustle:{t:"Sell it to Gary",r:"You get a dollar and split it with {F}. Best friends and business partners.",fr:14,cash:1,iq:3,s:"Met {F}, sold a sandwich, split the money"}},{first:true});
+ev('rival',6,6,'school',"{R} tells the whole class you still sleep with a blanket. You do.",
+ {t:"“No I don't”",r:"{R} pulls out a photo. Where did {R} get a photo?",rep:-5,riv:-10,joy:-3,k:'lie',truth:{r:"“Yes. His name is Blanket.” The honesty stuns the room. Two other kids admit theirs.",rep:6,riv:-4,joy:4},s:"{R} became your rival over a blanket"},
+ {t:"“So what?”",r:"Silence. Then somebody says “...me too.” {R} isn't happy about it.",rep:6,riv:-7,joy:3,s:"{R} became your rival over a blanket"},
+ {fuse:{t:"Throw a glue stick",r:"Direct hit. {R} has glue in one eyebrow for a week. This isn't over.",rep:5,heat:7,riv:-16,s:"Opened the war with {R} with a glue stick"},
+  tongue:{t:"Ask about {R}'s blanket",r:"{R} goes very quiet. {R} has two.",rep:9,riv:-5,s:"Out-talked {R} on day one of the rivalry"},
+  heart:{t:"Offer to share it",r:"{R} doesn't know what to do with that. Neither does anybody. You win?",rep:4,riv:12,joy:3,s:"Offered your rival {R} a blanket"}},{first:true});
+ev('showtell',5,7,'school',"Show and tell. You forgot. It's your turn.",
+ {t:"Hold up a pencil",r:"You talk about the pencil for five minutes. People start to care about the pencil.",iq:4,rep:3},
+ {t:"Tell a family secret",r:"The class learns what {P} said about the neighbors. The neighbors' kid is in the class.",rep:7,fam:-7,joy:3,k:'show'},
+ {clown:{t:"Show them your walk",r:"You have eleven walks. The last one gets applause.",rep:9,joy:6},
+  tongue:{t:"Sell the empty hands",r:"“This,” you say, “is what nothing looks like.” {T} tears up a little.",iq:4,rep:7},
+  photo:{t:"Recite the bus map",r:"Every stop, both directions, with transfers. {T} asks you to sit down, gently.",iq:8,rep:3}});
+ev('tooth',5,7,'home',"You lost your first tooth. Really lost it. It's gone.",
+ {t:"Leave an IOU",r:"The tooth fairy respects paperwork. Two dollars.",cash:2,iq:3,joy:3},
+ {t:"Use a bit of chalk",r:"One dollar, and a note: “Nice try.”",cash:1,joy:4,k:'lie',truth:{r:"You write “this is chalk” next to the chalk. The tooth fairy leaves three dollars.",cash:3,joy:4}},
+ {hustle:{t:"Ask for half up front",r:"The tooth fairy leaves a counter-offer. You settle at four dollars.",cash:4,iq:3,joy:4},
+  eyes:{t:"Find it",r:"Behind the radiator, next to three pens and a fork. Two dollars and a clean radiator.",cash:2,fam:4}});
+ev('bike',5,8,'street',"Training wheels come off today. The big hill is right there.",
+ {t:"One more week",r:"You circle the block at walking speed. A pigeon overtakes you.",hp:1,joy:-1},
+ {t:"Take the hill",odds:.55,by:'hp',k:'body',win:{r:"You fly. The whole block hears you yelling all the way down.",joy:11,rep:6,s:"Rode down the big hill with no training wheels"},lose:{r:"You fly. Then you land. Seven stitches and a very good story.",hp:-11,rep:5,joy:-2,s:"Got seven stitches from the big hill"}},
+ {brave:{t:"No hands",r:"Two cars stop to watch. An old man takes off his hat.",joy:12,rep:9,hp:-2,s:"Rode down the big hill with no hands"},
+  tinker:{t:"Rebuild the brakes first",r:"It's now the safest and strangest bike on the block. Kids line up for tune-ups.",iq:7,cash:4,joy:4}});
+ev('spelling',6,8,'school',"Spelling test in ten minutes. You haven't looked at the list.",
+ {t:"Cram",r:"Six out of ten. “Necessary” was not necessary.",iq:4,joy:-2},
+ {t:"Write it on your hand",odds:.5,by:'iq',k:'sneak',win:{r:"Ten out of ten. Your hand is the smartest part of you.",rep:4,heat:3},lose:{r:"Your hand sweats. {T} asks why you're blue.",rep:-4,heat:9,joy:-3}},
+ {photo:{t:"Look at the list once",r:"Once is enough. {T} checks both your hands anyway.",iq:8,rep:4},
+  tongue:{t:"Argue about the word “receipt”",r:"Why is there a P in it? {T} has no answer. The test is moved to Friday.",rep:7,iq:3}});
+ev('hamster',6,9,'pets',"It's your weekend with Captain Biscuit, the class hamster.",
+ {t:"Follow the care sheet",r:"He goes back on Monday slightly heavier and very loved.",rep:4,iq:2,joy:3},
+ {t:"Show him the city",odds:.45,by:'joy',win:{r:"He sees the harbor. He'll never be the same. Neither will you.",joy:10,rep:3,s:"Took the class hamster to see the harbor"},lose:{r:"You turn around for one second. He's gone. You buy a look-alike before Monday.",joy:-6,cash:-6,heat:4,set:'biscuit',later:['biscuit2',5,9],s:"Lost the class hamster and told nobody"}},
+ {tinker:{t:"Build him an apartment",r:"Three floors and a working elevator. He refuses to leave on Monday.",iq:7,joy:6,rep:4},
+  ice:{t:"Teach him poker face",r:"He gives nothing away. You both go far that weekend.",joy:7},
+  hands:{t:"Take him out, but hold on",r:"He sees the harbor from your top pocket. One near miss with a gull. Home by six.",joy:10,rep:4,s:"Took the class hamster to see the harbor, and brought him back"}});
+ev('lemonade',6,9,'street',"You and {F} open a lemonade stand. What does a cup cost?",
+ {t:"Fifty cents",r:"You sell out by noon and wipe down the table like professionals.",cash:9,rep:4,fr:4},
+ {t:"Four dollars",r:"Two customers. One of them is a lawyer. He respects it.",cash:8,iq:3,fr:-2},
+ {hustle:{t:"Free lemonade, paid cups",r:"A crowd forms. A man in a suit writes something down.",cash:24,iq:5,rep:3,s:"Invented free lemonade with paid cups"},
+  tongue:{t:"Sell the view",r:"It's a view of a parking garage. They leave feeling lucky.",cash:17,rep:5}});
+ev('change',6,9,'street',"The ice cream man hands you five dollars too much change.",
+ {t:"Give it back",r:"He looks at you for a long time. “Name's Sal,” he says. “I'll remember this.”",joy:3,rep:4,set:'salgood',later:['sal1',4,8]},
+ {t:"Keep walking",r:"Five dollars. That night the truck's jingle sounds a bit like your name.",cash:5,heat:3,set:'salbad',later:['sal2',4,8],k:'sneak'},
+ {ice:{t:"Say “We're even”",r:"He nods slowly. You have no idea what just happened, but you respect each other.",cash:5,rep:5}});
+ev('lunch',6,9,'school',"Someone has been stealing lunches. Today it was yours.",
+ {t:"Go hungry",r:"By two o'clock you can hear colors.",hp:-4,joy:-4},
+ {t:"Set a trap",r:"You pack a mustard and marshmallow sandwich. At 12:15, Gary screams.",iq:5,rep:7,joy:5,s:"Solved the case of the stolen lunches"},
+ {eyes:{t:"Follow the crumbs",r:"They lead to the teachers' lounge. You close the door. You say nothing. You eat well all year.",iq:6,heat:2,hp:3},
+  heart:{t:"Leave an extra lunch",r:"It's gone by noon. The next day there's a thank-you drawing in your cubby.",joy:8,rep:4},
+  fuse:{t:"Stand on the table",r:"“WHOEVER IT IS, I WILL FIND YOU.” The stealing stops. So do some friendships.",rep:6,joy:-1,heat:3},
+  hands:{t:"Catch the thief's sleeve",r:"It's Gary. He's holding your pudding. He gives it back, and then his own.",rep:7,joy:5}});
+ev('blackout',6,10,'night',"The power goes out on the whole block.",
+ {t:"Read by flashlight",r:"You finish the book as the lights come back. Perfect timing.",iq:6,joy:2},
+ {t:"Go up on the roof",r:"Everybody's up there. Someone has a grill. You can see actual stars.",joy:9,fam:5,rep:2,s:"Saw real stars from the roof during the blackout"},
+ {tinker:{t:"Look at the fuse box",r:"You flip one switch. The whole building cheers. You take a bow in the dark.",iq:6,rep:9,s:"Turned the lights back on for the whole building"},
+  tongue:{t:"Tell ghost stories",r:"Three grown men sleep with the hall light on for a month.",rep:7,joy:6},
+  hustle:{t:"Sell candles",r:"You had six candles. Now you have eighteen dollars and no candles.",cash:18,iq:3,rep:-2},
+  hands:{t:"Catch Mr. Diaz's cake",r:"It leaves the plate in total darkness. You catch it. You don't know how. There's cake for everyone.",rep:7,joy:7}});
+ev('snow',6,11,'street',"Snow day.",
+ {t:"Build a fort with {F}",r:"It has two rooms and a policy on visitors.",joy:8,fr:7,hp:2},
+ {t:"Shovel for money",r:"Eleven stoops, thirty dollars, and arms like noodles.",cash:30,hp:2,rep:3},
+ {brave:{t:"Sled down the library steps",r:"Forty-one steps. The librarian holds up a card that says 9.5.",joy:11,rep:7,hp:-3},
+  hands:{t:"Start the snowball war",r:"You don't miss. By noon they're offering you terms.",joy:8,rep:7,riv:-3}});
+ev('train',6,10,'street',"The train doors close. You're inside. {P} is not.",
+ {t:"Off at the next stop",r:"{P} runs there and beats the train. You didn't know {P} could run.",fam:7,iq:3,joy:2},
+ {t:"Ride to the end",r:"The end of the line is a beach. You come home at six with a shell and a police officer.",joy:8,fam:-6,rep:5,s:"Rode the train to the end of the line, alone"},
+ {ice:{t:"Wave calmly",r:"You mouth “it's fine.” Strangers take notes on how to be you.",rep:6,iq:3,fam:2},
+  photo:{t:"You know the map",r:"Two transfers later, you're home before {P} is. You've made tea.",iq:7,fam:4},
+  brave:{t:"Pull the emergency cord",r:"Eight hundred people are late. {P} hugs you so hard that nobody can stay mad.",fam:8,heat:5,rep:4,s:"Stopped a whole train to get back to {P}"}});
+ev('shot',5,8,'doc',"The doctor says you'll feel “a little pinch.”",
+ {t:"Look away",r:"It was a pinch. You get a sticker that says HERO.",hp:6,joy:1},
+ {t:"Hide under the table",r:"They get you anyway, but now it's a story they tell at parties.",hp:4,joy:-3,rep:2},
+ {brave:{t:"Watch the needle",r:"The doctor gets nervous. You get two stickers.",hp:6,rep:5,joy:3},
+  hustle:{t:"Negotiate stickers",r:"Eleven stickers. You sell six in the waiting room.",hp:5,cash:3,joy:4}});
+
+/* ---------- 8 TO 10 ---------- */
+ev('window',7,10,'street',"Your baseball just went through Mrs. Okafor's window.",
+ {t:"Walk away whistling",r:"You make it around the corner. The ball has your name on it.",heat:6,joy:-2,set:'okbad',later:['okafor2',3,6],k:'sneak'},
+ {t:"Knock on her door",r:"She makes you sweep up the glass. Then she makes you soup. Then she makes you practice piano.",rep:4,joy:1,cash:-6,set:'okgood',later:['okafor1',4,7],s:"Broke Mrs. Okafor's window and owned up"},
+ {tongue:{t:"Congratulate her on the breeze",r:"She laughs until she has to sit down. You still pay half.",rep:6,joy:5,cash:-3,set:'okgood',later:['okafor1',4,7]},
+  tinker:{t:"Fix it yourself",r:"The new one opens smoother than the old one did. She tells the entire building.",iq:6,rep:8,set:'okgood',later:['okafor1',4,7]},
+  hands:{t:"Catch the second ball",r:"{F} threw another one. You catch it an inch from the other window. Mrs. Okafor saw all of it. She claps.",rep:6,joy:5,cash:-4,set:'okgood',later:['okafor1',4,7]}});
+ev('cardgood',8,12,'school',"Report card. It's the good kind.",
+ {t:"Put it on the fridge",r:"{P} moves the pizza menu for it. That's love.",fam:7,joy:5},
+ {t:"Keep it quiet",r:"You don't need them to know. You just need to know.",iq:4,joy:3},
+ {hustle:{t:"Bill {P} per A",r:"{P} pays. Slowly. In coins.",cash:20,fam:-1,joy:3}},{need:{iq:58}});
+ev('cardbad',8,14,'school',"Report card. {T} wrote that you “treat homework as a rumor.”",
+ {t:"Hand it over",r:"A long talk at the kitchen table. Then help with fractions. It works, a little.",iq:7,fam:3,joy:-3},
+ {t:"Turn the D into a B",odds:.45,by:'iq',k:'sneak',win:{r:"It's beautiful work. If only they graded this.",heat:4,joy:4},lose:{r:"You used a different color pen. A very different color.",heat:9,fam:-8,joy:-4}},
+ {tongue:{t:"Present it as growth",r:"With a chart. {P} ends up apologizing to you. Nobody knows how.",fam:4,rep:4,iq:2},
+  heart:{t:"Admit you're struggling",r:"{P} sits down. “Me too, sometimes.” You start doing homework together.",iq:8,fam:9}},{max:{iq:46}});
+ev('fair',8,12,'school',"Science fair. You need a project by tomorrow.",
+ {t:"The volcano",r:"There are nine volcanoes. Yours is the fourth best.",iq:3,joy:1},
+ {t:"“Which soda eats paint?”",odds:.5,by:'iq',win:{r:"All of them. Second prize, and nobody drinks soda for a month.",iq:7,rep:7,s:"Proved that soda eats paint"},lose:{r:"It eats the table, too. And the judge's sleeve.",iq:3,rep:-3,heat:5}},
+ {tinker:{t:"Build a robot arm",r:"It shakes hands with the principal and won't let go. First prize.",iq:9,rep:9,s:"Won the science fair with a robot that wouldn't let go"},
+  photo:{t:"Quote the textbook, all of it",r:"The judges give you a ribbon so that you'll stop.",iq:7,rep:3}});
+ev('tryout',8,12,'sport',"Soccer tryouts. The coach asks what position you play.",
+ {t:"“Bench”",r:"You bring orange slices and excellent commentary.",joy:3,rep:2},
+ {t:"“Striker”",odds:.5,by:'hp',k:'body',win:{r:"You score off your face. A goal is a goal. You're on the team.",hp:6,rep:8,joy:6,set:'team',s:"Made the soccer team with a goal off your face"},lose:{r:"You run very fast in the wrong direction. The other team thanks you.",hp:3,rep:-4,joy:-3}},
+ {hands:{t:"Go in goal",r:"Nothing gets past you. Not even a bird.",hp:6,rep:9,joy:5,set:'team',s:"Became the goalkeeper nobody could beat"},
+  fuse:{t:"Argue with the referee",r:"It's tryouts. There's no referee. It's a dad. He quits.",rep:5,heat:3,joy:3}});
+ev('play',8,13,'stage',"The school play is casting. They need a lead, and they need a tree.",
+ {t:"Tree number two",r:"You are so still that a bird lands on you. Real applause.",joy:4,rep:3},
+ {t:"Try for the lead",odds:.5,by:'rep',k:'show',win:{r:"You forget one line and invent a better one. {T} cries.",rep:11,joy:9,set:'lead',s:"Played the lead and improved the ending"},lose:{r:"You forget one line. Then all of them. You sing the bus schedule instead.",rep:-3,joy:-3,iq:2}},
+ {clown:{t:"Play the tree for laughs",r:"They write the tree a song. The tree is now the lead.",rep:12,joy:9,set:'lead',s:"Turned Tree Number Two into the star of the show"},
+  photo:{t:"Learn every part",r:"Three kids get sick. You play all of them, including the horse.",rep:10,iq:4,set:'lead'},
+  brave:{t:"Do your own stunts",r:"There weren't any stunts in “Our Town.” There are now.",rep:12,joy:8,hp:-2,set:'lead',s:"Added stunts to a very quiet play"}});
+ev('trip',8,12,'people',"{F} says they're “busy” the day of the class trip. You know it's about the money.",
+ {t:"Say nothing",r:"You bring {F} a magnet. {F} says thanks. It's a quiet week.",fr:-4,iq:1},
+ {t:"Split your savings",r:"You sit together on the bus. {F} says “I'll pay you back.” You say “for what?”",cash:-22,fr:15,joy:6,set:'loan',later:['loan2',4,8],s:"Paid for {F}'s class trip"},
+ {tongue:{t:"Get the school to pay",r:"By lunch there's a fund. By Friday four kids are going who weren't.",fr:12,rep:10,s:"Talked the school into paying for four kids' trips"},
+  heart:{t:"Skip it together",r:"You take the ferry back and forth all day for a dollar. Best trip ever.",fr:17,joy:8,cash:-2},
+  brave:{t:"March into the office",r:"You ask why a museum costs money at all. They don't have an answer. {F} goes for free.",fr:13,rep:6}},{needcash:22});
+ev('wallet',8,13,'street',"A wallet on the subway stairs. $140 inside, and an address.",
+ {t:"Return it",r:"A woman in a gray suit counts it, then shakes your hand. “I don't forget things,” she says.",joy:4,rep:4,set:'walletgood',later:['wallet1',4,7],s:"Returned a wallet with $140 in it"},
+ {t:"Keep the cash",r:"You mail back the empty wallet. That's something. Is that something?",cash:140,joy:-3,heat:4,set:'walletbad',later:['wallet2',4,7],k:'sneak'},
+ {hustle:{t:"Return it for a reward",r:"She gives you forty dollars and a very careful look. “I'll be watching you,” she says. She smiles.",cash:40,rep:4,set:'walletgood',later:['wallet1',4,7]},
+  eyes:{t:"Look at the photo inside",r:"It's her with the mayor. You return it by hand, to her office. She remembers your name.",rep:9,iq:4,set:'walletgood',later:['wallet1',3,6]}});
+ev('layoff',7,13,'home',"{P} comes home at noon carrying a box of desk things.",
+ {t:"Make dinner",r:"It's cereal, with candles. {P} laughs for the first time that day.",fam:12,joy:-1,set:'tight',later:['heatoff',1,2],s:"Made candlelit cereal the day {P} lost the job"},
+ {t:"Offer your savings",r:"{P} won't take it. {P} keeps the jar on the dresser and looks at it every day.",fam:14,joy:-2,set:'tight',later:['heatoff',1,2],s:"Offered {P} your whole piggy bank"},
+ {heart:{t:"Just sit there",r:"You sit on the stairs together until the streetlights come on. It's enough.",fam:16,joy:2,set:'tight',later:['heatoff',1,2]},
+  hustle:{t:"Write {P} a résumé",r:"You put “good at spiders” under skills. {P} leaves it in.",fam:12,iq:4,set:'tight',later:['newjob',1,1]}},{if:'!tight',w:.7});
+ev('stray',7,12,'pets',"A dog has followed you for nine blocks. It's sitting on your foot.",
+ {t:"Walk it to the shelter",r:"It gets adopted that same day by a fire station. You visit.",joy:4,rep:4},
+ {t:"Beg to keep it",odds:.6,by:'fam',win:{r:"“Fine,” says {P}. “But I'm not walking it.” {P} walks it every day. You name it {D}.",joy:13,fam:3,hp:3,set:'dog',later:['dogold',7,9],s:"Brought home a dog named {D}"},lose:{r:"The lease says no dogs. You read it twice. The upstairs neighbor takes it, and you get visits.",joy:-4,fam:-2}},
+ {heart:{t:"Tell {P} its whole life story",r:"You invent all of it. {P} is crying by chapter two. The dog stays. Its name is {D}.",joy:14,fam:5,set:'dog',later:['dogold',7,9],s:"Brought home a dog named {D}"},
+  ice:{t:"“This is my dog”",r:"You say it like it's always been true. {P} checks old photos, confused. The dog stays. It's {D}.",joy:13,set:'dog',later:['dogold',7,9],s:"Convinced {P} that you'd always had a dog"}},{if:'!pet'});
+ev('dentist',7,11,'doc',"“This won't hurt a bit,” says Dr. Bell, the dentist.",
+ {t:"Trust him",r:"It hurts a bit. You get a very small yo-yo.",hp:5,joy:-1},
+ {t:"Bite him",r:"He still has the mark. He still respects you.",hp:-2,joy:6,heat:5,set:'biter',later:['dentist2',6,9],s:"Bit the dentist"},
+ {ice:{t:"“I know, Dr. Bell”",r:"You say it so calmly that he double-checks everything. Best cleaning in the city.",hp:8,rep:3},
+  clown:{t:"Talk with his hands in there",r:"He laughs, drops the tool and gives you the big yo-yo.",hp:4,joy:7}});
+ev('bee',8,12,'stage',"Spelling bee, final round. Your word is “bureaucracy.”",
+ {t:"Ask for it in a sentence",r:"“Your bureaucracy is slow.” Doesn't help. Third place.",iq:4,rep:3},
+ {t:"Go for it",odds:.45,by:'iq',k:'show',win:{r:"You get it. So does the hall. {R} throws a chair, or at least looks at one.",iq:6,rep:10,riv:-4,joy:7,s:"Spelled “bureaucracy” in front of 300 people"},lose:{r:"B-Y-O-O. You stop. Everybody stops. Someone coughs.",iq:2,joy:-5,rep:-2}},
+ {photo:{t:"Picture the page",r:"Page 88, left side, third word down. You spell it backwards for fun.",iq:9,rep:12,joy:7,s:"Spelled “bureaucracy” backwards, for fun"},
+  tongue:{t:"Accuse the word of being French",r:"The judges argue for an hour. You're declared co-champion.",rep:9,iq:3}});
+ev('chess',9,14,'park',"The old man who plays chess in the park says the loser buys lunch.",
+ {t:"Watch and learn",r:"He explains every move to you as if you'd asked. By summer, you're asking.",iq:8,joy:2},
+ {t:"Sit down",odds:.35,by:'iq',win:{r:"You win by accident. He buys lunch and demands a rematch every week until you're grown.",iq:8,rep:8,joy:7,set:'chess',s:"Beat the old man at chess in the park"},lose:{r:"Four moves. Lunch is six dollars. Honestly, it's worth it.",iq:6,cash:-6}},
+ {eyes:{t:"“You always move left”",r:"He stares at the board. He stares at you. “Thirty years,” he whispers. “Thirty years.”",iq:7,rep:9,set:'chess',s:"Found the flaw in a thirty-year chess streak"},
+  hustle:{t:"Bet on the next guy",r:"You take a cut from the crowd. The old man notices, and nods.",cash:22,iq:4,heat:3},
+  ice:{t:"Take nine minutes per move",r:"He sweats through his hat. It's a draw. He hasn't had a draw since 1987.",iq:6,rep:7,set:'chess'}});
+ev('sleepover',8,12,'night',"Sleepover at {F}'s. It's 2 a.m., and {F} says the attic is haunted.",
+ {t:"Go to sleep",r:"Neither of you sleeps. Neither of you admits it.",hp:2,fr:4},
+ {t:"Go up there",r:"It's a raccoon. It's holding a wedding photo. You all scream, including the raccoon.",joy:9,fr:9,s:"Met a raccoon in {F}'s attic at 2 a.m."},
+ {brave:{t:"Go up there alone",r:"You come down twenty minutes later and only say, “He's fine.” {F} never asks again.",rep:7,fr:8,joy:5},
+  clown:{t:"Be the ghost",r:"{F}'s dad hits the light switch, the lamp and the floor. You're invited back, somehow.",joy:9,fr:7,heat:2}});
+ev('grandpa',8,14,'home',"Holiday dinner. Grandpa's chair is empty for the first time.",
+ {t:"Sit in it",r:"Nobody says anything. {P} passes you the good potatoes, like he used to get.",fam:9,joy:-2,s:"Sat in Grandpa's chair"},
+ {t:"Tell his worst joke",r:"It's the one about the horse. Everybody groans, and then nobody can stop laughing.",fam:11,joy:2,s:"Told Grandpa's worst joke at his empty chair"},
+ {heart:{t:"Set his place anyway",r:"With the crooked fork he liked. You do it every year after that.",fam:14,joy:1,s:"Kept a place set for Grandpa"},
+  photo:{t:"Do his whole toast",r:"Word for word, pauses and all. {P} has to leave the room, and comes back smiling.",fam:14,rep:3}});
+ev('museum',8,13,'hall',"Museum trip. The sign says DO NOT TOUCH.",
+ {t:"Don't touch",r:"You read the whole plaque. A guard almost smiles.",iq:6,rep:1},
+ {t:"Touch",r:"An alarm. A gate. Four guards. A small crowd that will never forget you.",joy:6,heat:7,rep:5,s:"Set off every alarm in the museum"},
+ {eyes:{t:"“That one's a fake”",r:"The guide laughs. The curator doesn't. By Monday it's off the wall.",iq:8,rep:11,s:"Spotted a fake painting on a school trip"},
+  ice:{t:"Give the tour yourself",r:"You make up everything. You get a tip.",cash:7,rep:7,joy:5},
+  hands:{t:"Catch the vase",r:"Somebody else touched it. You caught it. It's 2,100 years old, and it's still 2,100 years old.",rep:13,joy:7,s:"Caught a 2,100-year-old vase one-handed"}});
+
+/* ---------- 11 TO 13 ---------- */
+ev('candy',10,13,'school',"The school banned candy. Demand has never been higher.",
+ {t:"Pack an apple",r:"Nobody has ever offered you a dollar for an apple.",hp:4,iq:1},
+ {t:"Import candy",odds:.6,by:'iq',k:'sneak',win:{r:"You clear sixty dollars and get a nickname. The nickname is “The Pharmacy.”",cash:60,heat:8,rep:8,set:'candy',later:['candy2',1,2],s:"Ran the candy trade in middle school"},lose:{r:"Your backpack rips in assembly. Four hundred gummy bears. Nobody breathes.",heat:14,cash:-15,rep:5,s:"Dropped 400 gummy bears in front of the principal"}},
+ {hustle:{t:"Sell the map, not the candy",r:"You sell directions to a shop two blocks away. Perfectly legal. You checked.",cash:45,iq:6,rep:4,s:"Found a legal way to sell banned candy"},
+  tongue:{t:"Get the ban lifted",r:"You bring a pie chart. It's a real pie. The ban lasts nine days.",rep:12,joy:5,s:"Overturned the candy ban with a pie chart"},
+  hands:{t:"Hide it up your sleeves",r:"You shake the principal's hand with nine caramels in each sleeve. Perfect year.",cash:55,heat:5,rep:7,s:"Ran the candy trade out of your sleeves"}});
+ev('vest',10,13,'school',"They gave you the hall monitor vest. You feel something change inside you.",
+ {t:"Be fair",r:"You wave the little kids through. They salute you now.",rep:7,iq:1},
+ {t:"Accept tips",r:"Three quarters and half a granola bar. It's not about the granola bar.",cash:14,heat:8,rep:-1,joy:3,k:'sneak'},
+ {ice:{t:"Say nothing. Just stand there",r:"Nobody runs in that hallway again. Teachers walk slower too.",rep:9,joy:3},
+  tongue:{t:"Write a hall constitution",r:"Eleven articles. The left-side walkers call it a landmark.",rep:9,iq:5,s:"Wrote a constitution for a hallway"}});
+ev('viral',11,16,'street',"You fell down the subway stairs with a cake. Somebody filmed it.",
+ {t:"Hide for a week",r:"It passes. Everything passes. The cake didn't.",joy:-5,rep:-3},
+ {t:"Post the remix",r:"Two million views. A bakery sends you a new cake and a helmet.",rep:12,joy:6,set:'viral',later:['viral2',1,3],k:'show',s:"Went viral falling down the stairs with a cake"},
+ {clown:{t:"Do it again, on purpose",r:"Better angle, bigger cake. The city paper calls it “fearless.”",rep:15,joy:8,hp:-3,set:'viral',later:['viral2',1,3],s:"Fell down the stairs with a cake. Twice."},
+  fuse:{t:"Find who filmed it",r:"It's a tourist. He's so sorry. He buys you a phone.",cash:40,heat:4,joy:3}});
+ev('blame',10,14,'school',"{T} thinks you flooded the gym. It was {F}.",
+ {t:"Take the blame",r:"Two weeks of detention. {F} waits outside every single day.",fr:16,heat:9,rep:-3,set:'tookblame',later:['blame2',2,4],s:"Took the blame for {F}"},
+ {t:"Tell the truth",r:"{F} gets a week. Lunch is quiet for a month.",fr:-15,rep:3,iq:2,set:'told',later:['told2',2,4]},
+ {tongue:{t:"Blame the pipes",r:"You talk about water pressure for ten minutes. {T} files a report about the pipes.",fr:12,rep:5,iq:3},
+  ice:{t:"Say “Prove it”",r:"{T} can't. {T} knows. You know. {F} knows. Everybody knows.",fr:11,rep:6,heat:6},
+  heart:{t:"Get {F} to say it",r:"{F} walks up on their own, shaking. Three days for {F}, and {T} trusts you both forever.",fr:9,rep:8}});
+ev('stairwell',10,14,'people',"You find {R} eating lunch alone in the stairwell.",
+ {t:"Keep walking",r:"{R} saw you see. Nobody mentions it.",riv:-4,joy:-2},
+ {t:"Sit down",r:"You don't talk. {R} gives you a chip. It's a pretty big chip.",riv:22,joy:4,set:'rivalpal',later:['rival2',2,5],s:"Shared a stairwell lunch with {R}"},
+ {heart:{t:"“Rough day?”",r:"{R}'s parents are splitting up. You miss the bell. You don't care.",riv:30,joy:4,set:'rivalpal',later:['rival2',2,5],s:"Was there for {R} when nobody else was"},
+  clown:{t:"Slide down the banister",r:"You hit the wall. {R} laughs before remembering not to.",riv:18,joy:6,hp:-2,set:'rivalpal',later:['rival2',2,5]},
+  brave:{t:"“Eat with us”",r:"You walk {R} to your table in front of everyone. Nobody says one word. {F} passes the chips.",riv:26,rep:5,set:'rivalpal',later:['rival2',2,5],s:"Walked {R} to your lunch table"}});
+ev('band',10,14,'stage',"Band class. Two instruments are left.",
+ {t:"Triangle",r:"One note, in the second hour. You nail it. You NAIL it.",joy:4,rep:3},
+ {t:"Drums",r:"You're loud and bad, and then loud and fine. The building holds a meeting about you.",joy:9,rep:5,fam:-3,set:'drums',later:['gig',2,4],s:"Took up the drums. The building noticed."},
+ {hands:{t:"Both, at once",r:"People film it. The triangle solo gets its own applause.",joy:9,rep:9,set:'drums',later:['gig',2,4]},
+  photo:{t:"Read all the sheet music",r:"You can hear it all in your head. You fix the trumpet part. The trumpets are furious.",iq:7,rep:4}});
+ev('dance',11,14,'night',"The school dance. Everyone is standing against a wall.",
+ {t:"Guard the snacks",r:"You and {F} rank every chip. It becomes a published list.",joy:5,fr:6},
+ {t:"Dance first",r:"Nine terrible seconds alone. Then {F}. Then everybody.",joy:10,rep:9,fr:3,k:'show',s:"Was the first one on the dance floor"},
+ {brave:{t:"Take over the music",r:"One tuba song. Nobody ever finds out why. Best night of the year.",rep:10,joy:8},
+  clown:{t:"The worm",r:"It's more of a caterpillar. It doesn't matter. They lift you up.",rep:12,joy:9,hp:-1}});
+ev('stocks',11,15,'school',"Your math teacher gives everyone a pretend $100 for the stock market game.",
+ {t:"Spread it out",r:"You make $6, the most in class. It's a hard year.",iq:7,joy:1},
+ {t:"All in on pickles",odds:.35,by:'iq',win:{r:"PICKLES. UP 900 PERCENT. {T} quietly asks you for advice.",iq:6,rep:10,joy:9,s:"Made 900 percent on pickles"},lose:{r:"There was a pickle recall. You study the word “recall.”",iq:6,joy:-3}},
+ {eyes:{t:"Read the fine print",r:"The game never says you can't lend money. You own the class by March.",iq:9,cash:12,rep:3},
+  hustle:{t:"Start a fund",r:"Kids give you their pretend money. You give them pretend newsletters. You all win.",iq:6,rep:8}});
+ev('project',11,16,'school',"Group project. It's you, {R}, and two kids who've never spoken.",
+ {t:"Do it all yourself",r:"An A. Four names on it. You remember that.",iq:7,joy:-5},
+ {t:"Split it evenly",r:"{R}'s part is... good? You don't tell {R}. {R} can tell.",iq:4,riv:9,rep:2},
+ {tongue:{t:"Run it like a boss",r:"Deadlines, snacks, a slogan. The two quiet kids speak. They're hilarious.",rep:9,iq:4,riv:5},
+  fuse:{t:"Give one speech",r:"It has the word “UNACCEPTABLE” in it three times. Everything is done by Thursday.",iq:5,rep:4,riv:-5}});
+ev('oldphone',11,14,'home',"You finally get a phone. It's {P}'s old one. It's shaped like a brick.",
+ {t:"Be grateful",r:"It's never died and never will. It outlives four of {F}'s phones.",fam:7,joy:2},
+ {t:"“Everyone else has...”",r:"You hear yourself. You hear it all night.",fam:-6,joy:-2,iq:2},
+ {tinker:{t:"Open it up",r:"New screen, new battery, one mystery button. It's better than new. Don't press the button.",iq:8,joy:7,k:'tech'},
+  hustle:{t:"Call it vintage",r:"By Friday three kids want one. {P} has a whole drawer of them.",cash:48,rep:6}});
+ev('fight',11,15,'street',"{R} is waiting by the gate with half the school watching.",
+ {t:"Take the other exit",r:"You get home early. You hear about how you “ran” until June.",rep:-6,hp:1,joy:-3},
+ {t:"Walk up",r:"You stand there, nose to nose. Neither of you knows what comes next. It starts to rain.",rep:7,riv:-3,joy:1},
+ {fuse:{t:"Swing",r:"You both land one, and you both sit in the same office holding the same bag of ice.",rep:7,hp:-9,heat:12,riv:6,s:"Fought {R} at the school gate"},
+  tongue:{t:"“Who's selling tickets?”",r:"You point out that somebody actually is. You and {R} go and ask for a cut.",rep:11,cash:12,riv:10},
+  ice:{t:"Check your watch",r:"“I've got four minutes.” {R} laughs. It's over. It was over at “four.”",rep:12,riv:6},
+  brave:{t:"Hold out your hand",r:"The whole crowd goes “ohhh.” {R} shakes it. It's the scariest thing either of you has done.",rep:10,riv:14,s:"Offered {R} a handshake at the school gate"}});
+ev('heritage',11,16,'home',"{S} wants to tell you a secret, but you have to promise not to tell {P}.",
+ {t:"Promise",r:"{S} failed math and has been hiding it in the freezer. You help move it somewhere drier.",fam:4,heat:2,joy:3},
+ {t:"“Don't tell me”",r:"{S} tells the dog across the street instead. You feel bad about it.",fam:-4,iq:1},
+ {heart:{t:"“Is it bad or just heavy?”",r:"It's just heavy. By dinner, {S} tells {P} alone.",fam:12,joy:3},
+  eyes:{t:"“It's in the freezer”",r:"{S} is horrified. “How long have you KNOWN?”",iq:5,fam:4,joy:4}},{if:'sib'});
+
+/* ---------- 14 TO 15 ---------- */
+ev('job1',14,16,'shop',"The bakery on the corner needs weekend help. Your shift starts at 5 a.m.",
+ {t:"Sleep in",r:"You dream about bread.",hp:4,joy:3},
+ {t:"Take it",r:"You smell amazing and you're tired all the time. The first paycheck goes on the wall.",cash:220,hp:-4,rep:4,set:'bakery',later:['boss',1,2],s:"First job: the bakery, 5 a.m."},
+ {hustle:{t:"Sell yesterday's bread",r:"“Rustic,” you call it. The owner gives you a raise and a worried look.",cash:320,rep:5,set:'bakery',later:['boss',1,2],s:"Got a raise for the word “rustic”"},
+  hands:{t:"Learn the dough",r:"The owner watches you braid a loaf. “Who taught you that?” Nobody did.",cash:240,joy:6,rep:4,set:'bakery',later:['boss',1,2]},
+  eyes:{t:"Notice the register",r:"It's been short twelve dollars every Tuesday for a year. You find out why. It's a raccoon.",cash:290,rep:7,iq:3,set:'bakery',later:['boss',1,2],s:"Caught a raccoon robbing the bakery"}});
+ev('answers',14,17,'school',"Somebody's selling the chemistry final for forty dollars.",
+ {t:"Walk away",r:"You study. You get a B, and it's your B.",iq:7,joy:1},
+ {t:"Buy it",odds:.5,by:'iq',k:'sneak',win:{r:"A-plus. You sleep badly for a week, but you sleep on an A-plus.",cash:-40,rep:3,heat:8,iq:-3,joy:-2},lose:{r:"It's last year's final. You answer every question perfectly and wrong.",cash:-40,heat:14,rep:-7,s:"Bought the wrong final exam"}},
+ {eyes:{t:"“That's last year's”",r:"The seller goes pale. You've just saved nine people forty dollars each.",rep:11,iq:4},
+  hustle:{t:"Sell study groups instead",r:"Same forty dollars, and everyone passes. {T} buys you a coffee.",cash:80,iq:5,rep:7}},{needcash:40});
+ev('library',13,16,'hall',"The city wants to close your library and put up a parking garage.",
+ {t:"Sign the petition",r:"Your name is number 212. It's a good number.",rep:3,iq:2},
+ {t:"Chain yourself to the book return",r:"You make the evening news. {P} brings you a sandwich and a blanket. The library stays open.",rep:14,heat:7,joy:6,fam:3,set:'library',later:['library2',1,3],s:"Chained yourself to a library to save it"},
+ {tongue:{t:"Speak at the meeting",r:"Two minutes, no notes. The room stands up. A councilman puts down his phone.",rep:16,iq:4,set:'library',later:['library2',1,3],s:"Saved the library with a two-minute speech"},
+  photo:{t:"Read them the budget",r:"Page 41. The garage loses money. Nobody else had read page 41.",rep:12,iq:7,set:'library',later:['library2',1,3],s:"Saved the library because you read page 41"},
+  brave:{t:"Climb the crane",r:"You sit up there with a book until they turn the engine off. It takes nine hours. It's a good book.",rep:16,heat:9,joy:7,set:'library',later:['library2',1,3],s:"Read a whole book on top of a crane to save a library"}});
+ev('party',14,17,'night',"{P} is away until Sunday. {F} says the word “party.”",
+ {t:"Five friends, one pizza",r:"It's perfect. You even vacuum.",joy:7,fr:6},
+ {t:"“Tell everyone”",odds:.4,by:'rep',win:{r:"Two hundred people and not one broken lamp. They'll talk about it for years.",rep:14,joy:10,heat:4,s:"Threw a party for 200 and broke nothing"},lose:{r:"Two hundred people. One lamp. One ceiling. One {P}, home early.",rep:8,heat:10,fam:-14,cash:-60,s:"Threw a party that lost a ceiling"}},
+ {ice:{t:"Charge at the door",r:"“Five dollars, shoes off.” It's the cleanest party in history.",cash:110,rep:9,joy:5},
+  heart:{t:"Invite the neighbors",r:"Mrs. Okafor wins at cards. Nobody calls the police, because everybody's here.",rep:9,joy:9,fam:3},
+  brave:{t:"Move it to the roof",r:"No lamps. No ceilings. Just the sky and two hundred people who'll never forget it.",rep:14,joy:11,heat:3,s:"Threw a rooftop party for 200"},
+  eyes:{t:"Hide the good lamp first",r:"You also hide the vase, the photos and {P}'s chair. {P} never finds out. {P} is a bit suspicious of how clean it is.",rep:9,joy:9}});
+ev('drift',14,16,'people',"{F} has new friends, new shoes and a new laugh.",
+ {t:"Give it space",r:"Some weeks {F} calls. Some weeks {F} doesn't. You both feel it.",fr:-10,joy:-3},
+ {t:"Show up anyway",r:"You bring a ketchup sandwich. {F} looks at it, and the old laugh comes back.",fr:15,joy:6,s:"Won {F} back with a ketchup sandwich"},
+ {heart:{t:"Say you miss them",r:"“...I miss you too, idiot.” That's all it took.",fr:19,joy:7},
+  clown:{t:"Copy the new laugh",r:"You do it perfectly. There's a silence. Then the real one, for ten minutes.",fr:16,joy:9},
+  brave:{t:"Sit down with the new friends",r:"You bring your own chair. By dessert they're your friends too. {F} looks so relieved.",fr:15,rep:7}});
+ev('email',13,17,'home',"An email says you've won a boat.",
+ {t:"Delete it",r:"Somewhere, a boat goes unclaimed.",iq:4},
+ {t:"“I'd like my boat”",odds:.15,by:'rep',win:{r:"It's real. It's eleven feet long. It's in a parking spot in front of your building.",rep:12,joy:14,cash:150,set:'boat',s:"Actually won a boat from an email"},lose:{r:"They'd like your bank details. You'd like your thirty dollars back.",cash:-30,iq:5,joy:-3}},
+ {hustle:{t:"Make them a counter-offer",r:"After six emails, the scammer sends YOU twenty dollars to stop.",cash:20,joy:9,rep:3,s:"Made money off an email scammer"},
+  tinker:{t:"Trace it",r:"It goes to a man named Doug. You send Doug a boat catalog every week.",iq:8,joy:7,k:'tech'},
+  eyes:{t:"Spot the typo",r:"“Dear Winer.” You send it back with corrections in red. They apologize for the grammar.",iq:6,joy:6}});
+ev('mirror',13,16,'home',"You catch yourself in the mirror. Everything is a different size than last week.",
+ {t:"Wear a hoodie",r:"You live in it. It becomes your skin. {P} washes it at night, like a burglar.",joy:1,set:'hoodie'},
+ {t:"Own it",r:"New walk. New voice, about half the time. People notice.",rep:6,joy:5},
+ {clown:{t:"Name your voice crack",r:"It's called Terrence. Terrence has fans.",rep:8,joy:7},
+  heart:{t:"Ask {P} if it was like this",r:"{P} gets out The Photo. You laugh until your stomach hurts. You feel completely fine.",fam:9,joy:7}});
+ev('lunchlady',13,16,'school',"The school is firing Ms. Pearl, who has run the cafeteria for thirty years.",
+ {t:"Write her a card",r:"She keeps it in her apron. You get extra fries until the end.",joy:3,rep:2,hp:-1},
+ {t:"Organize a walkout",odds:.55,by:'rep',win:{r:"Eight hundred kids on the front lawn, chanting “PEARL.” She's back by Monday.",rep:15,heat:5,joy:8,s:"Led a walkout that saved Ms. Pearl's job"},lose:{r:"Four kids walk out. It rains. One of them just had to go to the dentist.",rep:-3,heat:6,joy:-3}},
+ {tongue:{t:"Invite the newspaper to lunch",r:"The headline is “30 YEARS OF FRIES.” The school changes its mind by Tuesday.",rep:14,joy:6,s:"Saved Ms. Pearl with a newspaper and a plate of fries"},
+  photo:{t:"Find the rule",r:"Handbook, page 9. They needed ninety days' notice. She's back, with back pay.",rep:11,iq:6},
+  fuse:{t:"Yell at the school board",r:"You weren't on the agenda. You are now. So is Ms. Pearl. She's back on Monday.",rep:12,heat:6,s:"Yelled a lunch lady back into her job"}});
+
+/* ---------- 16 TO 17 ---------- */
+ev('drive',16,17,'street',"Driving test. The examiner is already holding the door handle.",
+ {t:"Take it slow",odds:.7,by:'iq',win:{r:"You park on the first try. He lets go of the handle. He's smiling. You both are.",joy:9,rep:4,set:'license',s:"Passed your driving test"},lose:{r:"You're passed by a bicycle, a jogger and a parade. Try again next month.",joy:-4,rep:-2}},
+ {t:"Show him what you've got",odds:.35,by:'hp',k:'show',win:{r:"He gets out, breathes in and signs the paper. “Never do that again. That was incredible.”",joy:12,rep:9,set:'license',s:"Passed your driving test with style"},lose:{r:"The hydrant came out of nowhere. It's been there since 1931.",hp:-6,cash:-80,heat:6,s:"Hit a hydrant during your driving test"}},
+ {ice:{t:"Turn on some jazz",r:"You drive like it's a Sunday. He forgets he's testing you. You drop him at home.",joy:10,rep:6,set:'license',s:"Passed your driving test so smoothly the examiner fell asleep"},
+  hands:{t:"One smooth parallel park",r:"One hand, one try, four inches from the curb. He gets out and measures it.",joy:11,rep:7,set:'license',s:"Passed your driving test with a perfect parallel park"}});
+ev('car',16,17,'street',"Uncle Ray will sell you a car that “mostly goes.” Three hundred dollars.",
+ {t:"Take the bus",r:"You know every driver by name. You read forty books this year.",iq:5,joy:1},
+ {t:"Buy it",r:"It's brown. It has one door that works. It's freedom.",cash:-300,joy:13,rep:6,set:'car',s:"Bought Uncle Ray's car. It mostly went."},
+ {tinker:{t:"Buy it and fix it",r:"New belt, new pump, and the horn plays a song now. Ray wants it back.",cash:-300,iq:7,joy:13,rep:9,set:'car',s:"Rebuilt Uncle Ray's car from the wheels up"},
+  hustle:{t:"“I'll give you sixty”",r:"He's family. He's also desperate. Eighty.",cash:-80,joy:11,set:'car',s:"Talked Uncle Ray down to eighty dollars"}},{needcash:300});
+ev('bigtest',16,17,'school',"The Big Test is tomorrow. Everyone says it decides your entire future.",
+ {t:"Get some sleep",odds:.55,by:'iq',win:{r:"Rested, calm, lethal. You finish early and draw a horse.",iq:9,rep:4,joy:5,set:'tested',s:"Crushed the Big Test on eight hours of sleep"},lose:{r:"You're rested enough to understand exactly how badly it's going.",iq:2,joy:-6}},
+ {t:"All-nighter",odds:.4,by:'iq',win:{r:"You remember everything until noon, and then nothing, ever again. Good enough.",iq:11,hp:-5,set:'tested',s:"Crushed the Big Test on eleven coffees"},lose:{r:"You fall asleep on question six. Your cheek fills in a whole row. Two are right.",iq:2,hp:-6,joy:-6}},
+ {photo:{t:"You've already read it all",r:"You close your eyes and turn pages. The proctor thinks you're praying.",iq:12,rep:7,joy:5,set:'tested',s:"Got a near-perfect score on the Big Test"},
+  ice:{t:"It's just paper",r:"The whole room is sweating. You ask to borrow a sharpener.",iq:9,joy:6,set:'tested',s:"Took the Big Test like it was a menu"},
+  fuse:{t:"Fight question nine",r:"You write “THIS QUESTION IS WRONG” and prove it. It is. Everybody gets the points. You're a legend.",iq:8,rep:12,set:'tested',s:"Proved the Big Test wrong"}});
+ev('counselor',16,17,'school',"The guidance counselor asks what you want to be. He's holding a pamphlet about dentistry.",
+ {t:"“...A dentist”",r:"He's so happy. You leave with nine pamphlets.",rep:3,joy:-3,k:'lie',truth:{r:"“Not that.” He puts the pamphlet down. “Finally,” he says. “Somebody honest.”",rep:5,joy:5,iq:3}},
+ {t:"Tell him the real dream",r:"“{A}.” He takes off his glasses. “Then we'd better get started.”",iq:4,joy:7,boost:.2,s:"Told a stranger the real dream out loud"},
+ {tongue:{t:"Ask what HE wanted to be",r:"A drummer. He quits in the spring. You get a postcard from the tour.",rep:7,joy:8},
+  fuse:{t:"Eat the pamphlet",r:"You hold eye contact the whole time.",rep:6,hp:-2,joy:6},
+  eyes:{t:"Look at his desk",r:"There's a photo of a band. You ask about it. You talk for two hours, and he makes three calls for you.",rep:6,iq:4,boost:.2}});
+ev('hospital',14,17,'doc',"The phone rings in third period. {P} is in the hospital.",
+ {t:"Stay by the bed",r:"Four nights in a plastic chair. {P} wakes up and says, “You look terrible.” You've never been so happy.",fam:17,iq:-3,hp:-3,joy:2,s:"Slept in a hospital chair until {P} woke up"},
+ {t:"Run the house",r:"Bills, laundry, soup. {P} comes home to a clean kitchen and has to sit down.",fam:14,iq:3,joy:-1,cash:-30,s:"Ran the whole house while {P} got better"},
+ {heart:{t:"Learn every nurse's name",r:"By day three they're bringing you dinner. {P} gets the room with the view.",fam:17,rep:7,s:"Knew every nurse's name by day three"},
+  clown:{t:"Do the voices",r:"{P} laughs so hard that a machine beeps. A nurse asks you to do the other rooms.",fam:15,joy:8,rep:6}},{w:.8});
+ev('prank',16,17,'school',"Senior prank. The committee, meaning {F}, wants your vote.",
+ {t:"Balloons",r:"Four thousand of them. The principal sits in his office, quietly happy.",joy:6,rep:4,fr:3},
+ {t:"Principal's car, on the roof",odds:.45,by:'iq',k:'sneak',win:{r:"In pieces, up the stairs, rebuilt by sunrise. The engine's warm. Nobody saw a thing.",rep:16,joy:12,heat:6,fr:6,s:"Put the principal's car on the roof"},lose:{r:"You get as far as the second floor. It's still there. They've made it a reading nook.",rep:9,heat:15,cash:-90,s:"Got the principal's car stuck on the second floor"}},
+ {tinker:{t:"Rewire the bell",r:"It plays a saxophone solo at 2:14 every day. They never find out how. It still does it.",rep:13,iq:6,joy:9,s:"Taught the school bell the saxophone"},
+  tongue:{t:"Get the principal to help",r:"Whose car is on the roof? The vice principal's.",rep:15,joy:10,s:"Talked the principal into the senior prank"},
+  hands:{t:"Four hundred garden gnomes",r:"One night, one ladder, no sound. They're all facing the principal's window.",rep:14,joy:11,heat:3,s:"Surrounded the principal with 400 garden gnomes"}});
+ev('scholar',17,17,'school',"There's one scholarship. It's down to you and {R}.",
+ {t:"Give it everything",odds:.45,by:'iq',win:{r:"They call your name. {R} claps first. It costs {R} something to do that.",iq:4,rep:11,joy:9,set:'scholar',s:"Beat {R} to the scholarship"},lose:{r:"They call {R}'s name. You clap first. It costs you something.",joy:-6,riv:8,iq:2}},
+ {t:"Step aside",r:"{R} needs it more, and you both know it. {R} finds out in June, and calls.",riv:32,joy:4,rep:6,set:'stepaside',s:"Stepped aside so {R} could have the scholarship"},
+ {tongue:{t:"Ask why there's only one",r:"The board looks at each other. By May, there are two.",rep:14,riv:20,iq:4,set:'scholar',s:"Turned one scholarship into two"},
+  photo:{t:"Learn all ten years of essays",r:"You write the eleventh. It isn't close.",iq:7,rep:9,set:'scholar',s:"Won the scholarship by a mile"}},{need:{iq:55}});
+ev('nightbus',15,17,'night',"Midnight on the bus. A man across from you is crying into a trumpet case.",
+ {t:"Look at your shoes",r:"He gets off at Ninth. You think about him for years.",joy:-2,iq:1},
+ {t:"“You okay?”",r:"He lost the gig. He plays you one song anyway. The driver takes the long way.",joy:10,rep:3,s:"Heard a trumpet played on the midnight bus"},
+ {heart:{t:"Tell him to play",r:"The whole bus gets quiet. Somebody dances in the aisle. He gets off standing taller.",joy:12,rep:5,s:"Turned the midnight bus into a concert"},
+  hustle:{t:"“Who's your agent?”",r:"Nobody. Until Tuesday. You get him four weddings and take ten percent.",cash:120,rep:6,iq:3},
+  fuse:{t:"Go and yell at the club",r:"You bang on the door until the owner comes out. He listens. The man plays the late set.",joy:8,rep:8,heat:3,s:"Got a stranger his gig back at midnight"}});
+ev('roof',17,17,'night',"Last week of summer. You and {F} are on the roof with two sodas and the whole city.",
+ {t:"Promise to stay close",r:"You shake on it, spit and all, like you're five.",fr:12,joy:7,set:'promise',s:"Promised {F} you'd stay close"},
+ {t:"Carve your names",r:"Bottom left of the water tower. If anybody asks, it was always there.",fr:10,joy:8,heat:2,s:"Carved your names into the water tower with {F}"},
+ {heart:{t:"Say the thing",r:"“You're my favorite person.” {F} says “shut up” and doesn't look at you for a while. Best night of your life.",fr:18,joy:11,s:"Told {F} the truth on the roof"},
+  clown:{t:"Do all eleven walks",r:"Even the last one. {F} laughs until someone yells from a window. Then they laugh too.",fr:14,joy:12}},{first:true});
+
+/* ---------- WHAT COMES BACK: only dealt because of something you did ---------- */
+ev('mural',9,14,'hall',"The city wants an artist for the wall by the station. Someone sent in a photo of your living room.",
+ {t:"Turn it down",r:"You were one. But you frame the photo.",joy:3},
+ {t:"Paint it",r:"Forty feet of color. Trains slow down to look. {P} waves at it every morning.",rep:14,joy:11,cash:60,s:"Painted the mural by the station"},
+ {brave:{t:"Paint it at night, bigger",r:"By morning it covers the building next door too. Nobody complains. It's better.",rep:16,joy:12,heat:4,s:"Painted a mural one building too big"}},{only:true});
+ev('elevator2',11,16,'night',"The elevator stops between floors. The light goes out. You hear a familiar “ding.”",
+ {t:"“...Mr. Elevator?”",r:"The lights come on. The doors open on your floor. You never press a button in this building again.",joy:11,rep:2,s:"Mr. Elevator came back for you"},
+ {t:"Press the alarm",r:"A repairman comes. “Weird,” he says. “It says it was waiting for someone.”",iq:4,joy:3},
+ {heart:{t:"“I missed you”",r:"It plays your baby song through the little speaker. You cry in an elevator, happily.",joy:14,s:"Told an elevator you missed it"}},{only:true});
+ev('pigeon2',8,15,'pets',"A pigeon lands on your sill with a gold ring in its beak. You know this pigeon.",
+ {t:"Find the owner",r:"She'd lost it in the park. She cries, and hugs you, and then the pigeon.",rep:8,joy:6,cash:20,s:"A pigeon you fed at breakfast brought back a gold ring"},
+ {t:"Finders keepers",r:"Ninety dollars at the pawn shop. The pigeon gets half a bagel. It seems fair to the pigeon.",cash:90,heat:4,s:"Went into business with a pigeon"},
+ {hustle:{t:"Train more pigeons",r:"Six pigeons and one rule: only things people have already lost. You run a very odd lost-and-found.",cash:70,rep:7,joy:6}},{only:true});
+ev('pigeon3',8,15,'pets',"There are forty pigeons on your fire escape. The one in front remembers you.",
+ {t:"Apologize",r:"You say it out loud, with bread. They discuss it. They leave in order of height.",joy:6,rep:2,s:"Apologized to forty pigeons"},
+ {t:"Close the curtains",r:"They're still there in the morning. They're on {P}'s car. They're on everything.",joy:-5,cash:-12},
+ {fuse:{t:"Yell back",r:"You yell. They yell. A neighbor joins in. By noon there's a treaty.",rep:6,joy:5},
+  ice:{t:"Stare",r:"Four hours. The front one bows. You own the block now.",rep:8,joy:6}},{only:true});
+ev('biscuit2',11,17,'home',"There's scratching inside the wall. You open the vent. It's Captain Biscuit. He's enormous.",
+ {t:"Return him to school",r:"{T} drops the chalk. “He'd be... nineteen.” Captain Biscuit gets a parade.",rep:11,joy:8,s:"Returned the class hamster, years late and huge"},
+ {t:"Let him keep the walls",r:"You leave out a cracker every night. He was happy all along.",joy:8,hp:1,s:"Learned that Captain Biscuit had been in the walls for years"},
+ {heart:{t:"“I looked for you”",r:"He climbs into your hand like no time has passed at all.",joy:13,s:"Got Captain Biscuit back"}},{only:true});
+ev('sal1',10,17,'street',"It's pouring and you're miles from home. A truck with a jingle pulls up. “Get in, kid,” says Sal.",
+ {t:"Get in",r:"He drives you home, with sprinkles. “Told you I'd remember,” he says.",joy:9,hp:3,s:"Sal the ice cream man never forgot your honesty"},
+ {t:"Ask for a job instead",r:"“Thought you'd never ask.” You spend the summer handing out joy for nine dollars an hour.",cash:180,rep:7,joy:5,s:"Spent a summer on Sal's ice cream truck"},null,{only:true});
+ev('sal2',10,17,'street',"There's one ice cream truck for twenty blocks, and it's 104 degrees. Sal looks at you. “Five dollars,” he says. “Plus interest.”",
+ {t:"Pay him",r:"He gives you a cone and a receipt. The receipt says “GOOD.”",cash:-12,joy:5,un:'salbad',s:"Paid back the ice cream man, with interest"},
+ {t:"Walk home hot",r:"The jingle follows you for eleven blocks.",hp:-5,joy:-4},
+ {tongue:{t:"Ask how his mother is",r:"He stops. He tells you. It takes an hour. You both forget about the five dollars, until he winks.",joy:6,rep:4}},{only:true});
+ev('okafor1',11,17,'people',"Mrs. Okafor is moving to live with her son. She's holding out a key.",
+ {t:"Take the piano",r:"Six men and one very long afternoon. You play it badly, every night, for her.",joy:9,fam:-2,set:'piano',s:"Mrs. Okafor left you her piano"},
+ {t:"Just help her pack",r:"In the last box there's a baseball. It has your name on it. She kept it.",joy:7,rep:5,cash:25,s:"Mrs. Okafor kept your baseball all those years"},
+ {heart:{t:"Promise to write",r:"She writes back every month, always starting with “Dear window-breaker.”",joy:11,rep:3,s:"Still gets letters that start “Dear window-breaker”"}},{only:true});
+ev('okafor2',10,16,'people',"Mrs. Okafor stops you on the stairs. She's holding a baseball with your name on it.",
+ {t:"“Never seen it before”",r:"“{N},” she says, “it has your NAME on it.” She tells everybody. Everybody.",rep:-9,heat:4,k:'lie',truth:{r:"“...That's mine. I'm sorry.” She waits a while. “Three years,” she says. “Come in. There's soup.”",rep:4,joy:4,cash:-20}},
+ {t:"Finally apologize",r:"“Three years,” she says. “I wanted to see how long.” You pay for the window. There's soup.",cash:-25,joy:4,rep:3,s:"Apologized for a window, three years late"},
+ {heart:{t:"Hug her",r:"She's surprised. So are you. The soup's already on. It was always already on.",joy:8,rep:4}},{only:true});
+ev('loan2',12,17,'people',"{F} knocks, out of breath, holding an envelope. “Told you I'd pay you back.”",
+ {t:"Take it",r:"It's all there, in ones, plus a drawing of the two of you on the bus.",cash:22,fr:8,joy:6},
+ {t:"“Spend it on both of us”",r:"Two tickets to the end of the line. You talk the whole way there and back.",fr:14,joy:9,s:"{F} paid you back, and you spent it together"},null,{only:true});
+ev('wallet1',12,17,'hall',"A black car pulls up. It's the woman in the gray suit. She's running for mayor now.",
+ {t:"Ask for advice",r:"“Return what isn't yours,” she says. “It's cheaper in the long run.” She gives you her card.",iq:5,rep:7,set:'contact',s:"The woman whose wallet you returned ran for mayor"},
+ {t:"Ask for a job",r:"You hand out buttons, then you run the button table, then you're in the room.",rep:12,cash:90,set:'contact',s:"Worked on a mayor's campaign because of a wallet"},null,{only:true});
+ev('wallet2',12,17,'hall',"There's a woman in a gray suit on every bus in town. She's running for mayor. You know that face.",
+ {t:"Keep your head down",r:"She wins. Her first speech is about a wallet. You turn off the TV.",joy:-6,rep:-2,s:"Stole from the woman who became mayor"},
+ {t:"Mail her the $140",r:"No name on it. A week later a note comes to your exact address. “Thank you, {N}.”",cash:-140,joy:6,iq:3,s:"Mailed $140 back to the mayor"},
+ {ice:{t:"Shake her hand at a rally",r:"She holds it one second too long. “Have we met?” “No,” you say. She smiles. “Hm.”",rep:6,heat:5}},{only:true});
+ev('heatoff',8,15,'home',"The heat's off this week. {P} calls it “camping.”",
+ {t:"Play along",r:"Four blankets, one flashlight, hot dogs on the stove. It really is camping.",fam:12,hp:-3,joy:3,later:['newjob',1,1],s:"Went camping in the living room when the heat was off"},
+ {t:"Take on odd jobs",r:"You leave thirty dollars in the coffee tin. {P} finds it and doesn't say anything for a while.",fam:13,joy:-1,hp:-2,later:['newjob',1,1],s:"Hid money in the coffee tin for {P}"},
+ {tinker:{t:"Fix the old heater",r:"It coughs. It clanks. It's warm. The neighbors ask if you do house calls.",fam:12,iq:6,cash:20,later:['newjob',1,1]}},{only:true});
+ev('newjob',9,16,'home',"{P} got the job! {P} is dancing in the kitchen. It's bad dancing.",
+ {t:"Dance too",r:"It runs in the family. The downstairs neighbor hits the ceiling with a broom, in rhythm.",fam:9,joy:11,un:'tight',s:"Danced in the kitchen when {P} got the new job"},
+ {t:"Order the big pizza",r:"The one with everything. You all eat it standing up.",fam:8,joy:10,hp:-1,un:'tight',s:"Ate the big pizza standing up when {P} got the new job"},null,{only:true});
+ev('dogold',14,17,'pets',"{D} can't do the stairs anymore.",
+ {t:"Carry {D}",r:"Every day, up and down four floors. {D} licks your ear on the third.",joy:4,hp:3,fam:3,s:"Carried {D} up the stairs every day"},
+ {t:"Move your bed downstairs",r:"You sleep on the living room floor for a year. You'd do it for ten.",joy:6,hp:-2,s:"Moved downstairs so that {D} wouldn't be alone"},
+ {tinker:{t:"Build an elevator",r:"A laundry basket and four pulleys. {D} rides it like royalty.",joy:9,iq:6,s:"Built {D} a private elevator"}},{only:true});
+ev('dentist2',14,17,'doc',"Your new driving instructor walks in. He has a small scar on his thumb. It's Dr. Bell.",
+ {t:"“...Hi, Dr. Bell”",r:"“I got out of teeth,” he says. “Because of a patient.” He doesn't look away.",joy:6,rep:2,s:"The dentist you bit became your driving instructor"},
+ {t:"Pretend to be someone else",r:"“Open wide,” he says softly, and you do, automatically. He nods. “Thought so.”",joy:7,k:'lie',truth:{r:"“I'm the one who bit you.” He pulls over. You both laugh until the light changes twice.",joy:9,rep:3}},
+ {clown:{t:"Bite the air",r:"He flinches into the horn. Then he can't stop laughing. You pass every lesson.",joy:10,rep:3}},{only:true});
+ev('candy2',11,15,'school',"The principal has a photo, a gummy bear and an offer: name your supplier and walk free.",
+ {t:"Name Gary",r:"Gary wasn't even involved. Gary will remember this.",heat:-6,rep:-9,joy:-3,k:'lie',truth:{r:"“It was all me.” The principal leans back. “...All of it? You're a CHILD.” He's impressed. Two days.",heat:3,rep:9}},
+ {t:"“I work alone”",r:"Three days' suspension. The hallway parts for you when you come back.",heat:10,rep:12,s:"Took a suspension and named no names"},
+ {hustle:{t:"“Who's your supplier?”",r:"There's a chocolate bar in his desk. You both look at it. You leave with a contract.",cash:55,rep:8,heat:-4,s:"Became the principal's candy supplier"},
+  ice:{t:"Eat the evidence",r:"You chew very slowly. He closes the folder.",rep:11,heat:-3,s:"Ate the evidence in front of the principal"}},{only:true});
+ev('viral2',12,17,'stage',"A cereal company wants the Cake Kid for a commercial.",
+ {t:"“I'm more than cake”",r:"You say no. You feel nine feet tall. {P} looks at the offer again and sits down.",joy:6,rep:4},
+ {t:"Fall for money",r:"Forty takes, forty cakes. You're on a bus stop.",cash:400,rep:12,joy:-1,hp:-3,s:"Fell for a cereal commercial, forty times"},
+ {hustle:{t:"Ask for a cent per box",r:"They laugh. Then they sell nine hundred thousand boxes, and stop laughing.",cash:900,iq:5,rep:9,s:"Asked for a penny per cereal box, and got it"}},{only:true});
+ev('blame2',12,17,'people',"You're in real trouble this time. {F} walks into the office. “It was me,” says {F}. It wasn't.",
+ {t:"Let {F} do it",r:"“Now we're even,” says {F} outside. You weren't keeping score. {F} was.",heat:-10,fr:4,s:"{F} took the blame for you, years later"},
+ {t:"“No, it was me”",r:"You both insist. The principal gives up and sends you both to lunch.",heat:-4,fr:14,joy:7,rep:4,s:"Argued with {F} over who got to take the blame"},null,{only:true});
+ev('told2',12,17,'people',"You need {F} to cover for you, just this once. {F} looks at you for a long moment. “Like you did for me?”",
+ {t:"Apologize",r:"It's late, and you mean it. {F} thinks about it, then nods. “Okay. Go. I've got you.”",fr:16,joy:4,s:"Finally apologized to {F} about the gym"},
+ {t:"“That was different”",r:"It wasn't. {F} tells the truth, exactly like you did.",fr:-10,heat:8,joy:-4,s:"{F} told on you, just like you once told on {F}"},null,{only:true});
+ev('rival2',13,17,'people',"Someone's spreading a nasty rumor about you. {R} stands up in the cafeteria.",
+ {t:"Brace yourself",r:"“It's not true,” says {R}, “and I've hated {N} longer than any of you.” The rumor is dead by lunch.",rep:9,riv:12,joy:6,s:"{R}, of all people, stood up for you"},
+ {t:"Stand up too",r:"You're on two different tables, saying the same thing. People don't know what to do with their trays.",rep:12,riv:15,joy:7,s:"You and {R} stood up together"},null,{only:true});
+ev('gig',12,17,'stage',"A wedding needs a drummer in twenty minutes. Theirs is stuck in a revolving door.",
+ {t:"“I know one song”",r:"You play it eleven times, at different speeds. Nobody notices. The bride tips you.",cash:70,rep:7,joy:8,s:"Played a wedding with one song"},
+ {t:"Free the drummer",r:"It takes butter. He gives you his sticks and says you're the future.",joy:7,rep:4,s:"Freed a drummer from a revolving door"},null,{only:true});
+ev('boss',14,17,'shop',"Your paycheck is forty dollars short. Again. The owner says it's “a rounding thing.”",
+ {t:"Let it go",r:"You need the job. You count the hours twice after that. You count everything twice.",iq:3,joy:-4},
+ {t:"Bring the spreadsheet",r:"Every shift, every minute. The owner reads it, turns red and opens the register.",cash:160,iq:4,rep:5,s:"Got your stolen wages back with a spreadsheet"},
+ {fuse:{t:"Say it in front of the line",r:"Eleven customers put down their croissants. You're paid in full, with interest and a croissant.",cash:200,rep:8,heat:3,s:"Got your wages back in front of eleven customers"},
+  tongue:{t:"“What would your mother say?”",r:"She's standing right behind him. She owns the building. You run the register now.",cash:220,rep:7,s:"Got promoted by your boss's mother"},
+  ice:{t:"Just hold out your hand",r:"You don't say a word. He counts out forty. You don't move. He counts out sixty more.",cash:100,rep:6}},{only:true});
+ev('library2',14,17,'hall',"The library has named a chair after you. The plaque spells your name wrong.",
+ {t:"Leave it",r:"“{NX}” becomes a local legend. You're the only one who knows.",joy:7,rep:7,s:"Has a library chair named after a misspelled version of you"},
+ {t:"Fix it at night",r:"You bring your own screwdriver. The librarian holds the flashlight.",joy:8,rep:5,heat:1,s:"Has a library chair named after you, corrected by hand"},null,{only:true});
+
+/* ---------- QUIRK CARDS: only you get these ---------- */
+ev('q_liar1',5,11,'home',"Grandma knitted you a sweater. “Do you like it?”",
+ {t:"“...It's itchy”",r:"She laughs so hard she drops a needle. “Finally! Nobody ever TELLS me.” The next one's perfect.",fam:9,joy:4,hp:1},
+ {t:"Run out of the room",r:"You write “IT'S ITCHY” and slide it under the door. She frames it.",fam:6,joy:5},null,{q:'liar'});
+ev('q_liar2',11,17,'hall',"A detective is asking the whole class who saw the break-in. He gets to you.",
+ {t:"Tell him everything",r:"Everything. For two hours. Including what you had for lunch. The case is solved by dinner.",rep:12,heat:-6,joy:3,s:"Solved a robbery by being unable to shut up"},
+ {t:"Cover your mouth",r:"You hum. You sweat. You point. He says you're the best witness he's ever had.",rep:8,joy:4},null,{q:'liar'});
+ev('q_sleep1',5,12,'night',"You wake up at the bus stop in your pajamas, holding a ladle.",
+ {t:"Take the bus home",r:"The driver doesn't ask. He's seen the ladle before.",hp:-2,rep:3,joy:4,s:"Woke up at a bus stop holding a ladle"},
+ {t:"Finish whatever this was",r:"You ladle. You don't know what. It feels important. You're home by six.",joy:8,hp:-2,s:"Never found out what the ladle was for"},null,{q:'sleep'});
+ev('q_sleep2',12,17,'night',"You wake up in front of a finished history essay. It's very good. You don't remember writing it.",
+ {t:"Hand it in",r:"An A. {T} underlined a sentence and wrote “How did you know this?” You don't.",iq:5,rep:5,joy:3},
+ {t:"Read it",r:"It ends with “Tell {P} the stove is on.” The stove IS on.",fam:12,joy:3,rep:3,s:"Sleep-wrote a warning that saved the kitchen"},null,{q:'sleep'});
+ev('q_animals1',5,12,'pets',"There are eleven cats on your stoop. They've elected you.",
+ {t:"Accept",r:"You give a short speech. One of them stays for good. Its name is {D}.",joy:12,set:'cat',s:"Was elected by eleven cats"},
+ {t:"Go out the back",r:"There are fourteen more in the back.",joy:7,hp:-1},null,{q:'animals'});
+ev('q_animals2',10,17,'street',"A police horse has stopped in the middle of the parade. It'll only follow you.",
+ {t:"Lead the parade",r:"Forty thousand people. One horse. You wave like you were born for it.",rep:14,joy:11,s:"Led the city parade because a horse insisted"},
+ {t:"Whisper to it",r:"It nods and goes back to work. The officer asks what you said. You say it's private.",rep:8,joy:7},null,{q:'animals'});
+ev('q_loud1',5,11,'school',"You whisper {F}'s secret. The whole cafeteria heard.",
+ {t:"Apologize, quietly",r:"Everybody hears that too. {F} starts laughing. So does everyone.",fr:4,joy:5,rep:2},
+ {t:"Shout a bigger secret",r:"“I'M AFRAID OF THE MOON.” Nobody remembers {F}'s anymore.",fr:12,rep:5,joy:4,s:"Told the whole school you're afraid of the moon"},null,{q:'loud'});
+ev('q_loud2',10,17,'sport',"The stadium's sound system is dead, and there are nine thousand people. The announcer looks at you.",
+ {t:"“HELLO”",r:"No microphone needed. They ask you back for the whole season.",rep:14,cash:60,joy:9,s:"Announced a stadium game with no microphone"},
+ {t:"Clear your throat",r:"That alone gets a standing ovation.",rep:9,joy:8},null,{q:'loud'});
+ev('q_clumsy1',6,12,'school',"You trip over nothing and into the trophy case. It's glass. It was glass.",
+ {t:"Stay down",r:"Behind the case is a wall, and in the wall there's a time capsule from 1922. You're a hero, technically.",rep:9,hp:-3,joy:5,s:"Fell through a trophy case and found a time capsule"},
+ {t:"Take a bow",r:"With a silver cup on your foot. The drama teacher writes down your name.",rep:8,joy:7,hp:-3},null,{q:'clumsy'});
+ev('q_clumsy2',11,17,'sport',"You're running laps. You trip, roll twice and cross the finish line first.",
+ {t:"Act like you meant it",r:"By spring, four other kids run like that.",rep:10,hp:2,joy:7,s:"Won a race by falling over the line"},
+ {t:"Tell the coach the truth",r:"“I know,” says the coach. “Can you do it again?” You can only ever do it.",hp:5,joy:6,rep:4},null,{q:'clumsy'});
+ev('q_old1',6,12,'people',"The bridge club on the fourth floor needs a fourth player.",
+ {t:"Bring your cardigan",r:"You're the youngest by sixty-eight years. You clean them out.",iq:7,cash:14,joy:7,s:"Joined a bridge club sixty-eight years too young"},
+ {t:"Just for the biscuits",r:"You learn more about the city in one afternoon than in a year of school.",iq:9,joy:5},null,{q:'old'});
+ev('q_old2',11,17,'school',"A classmate asks why you own a handkerchief.",
+ {t:"“For emergencies”",r:"That afternoon there are four emergencies. You're ready for every one.",rep:9,joy:5},
+ {t:"“Why DON'T you?”",r:"By December the whole grade has one. {P} is so proud.",rep:10,fam:3,joy:4,s:"Brought back the handkerchief"},null,{q:'old'});
+ev('q_face1',5,12,'street',"A stranger hugs you. “KEVIN! Look at you!”",
+ {t:"“I'm not Kevin”",r:"“Classic Kevin,” she says, and gives you twenty dollars.",cash:20,joy:5},
+ {t:"Be Kevin",r:"You have lunch with Kevin's aunt. Kevin has had a very hard year. You tell her he's doing better.",joy:9,cash:20,hp:2,s:"Spent a day as somebody named Kevin"},null,{q:'face'});
+ev('q_face2',12,17,'street',"There's a WANTED poster by the station. It looks quite a lot like you.",
+ {t:"Grow a mustache",r:"You can't. You draw one on. Now you look exactly like him.",joy:7,heat:4,rep:2},
+ {t:"Go and explain",r:"The officer holds up the poster, then you, then the poster. “Huh. Kevin's in trouble.”",heat:-5,rep:5,joy:6,s:"Was nearly arrested for being Kevin"},null,{q:'face'});
+ev('q_collect1',6,12,'home',"Your bottle cap collection has taken over the closet. {P} wants the closet back.",
+ {t:"Trade the caps up",r:"Caps for marbles, marbles for a watch, the watch for a bigger closet. You did it in six trades.",iq:6,cash:25,joy:6,s:"Traded bottle caps up to a watch"},
+ {t:"Refuse",r:"{P}'s coats live in the hall now. The caps have a night light.",joy:7,fam:-4},null,{q:'collect'});
+ev('q_collect2',11,17,'shop',"A man at the flea market goes pale when he sees your box of old keys.",
+ {t:"Sell him the brass one",r:"Three hundred dollars. He runs. You'll always wonder what it opens.",cash:300,joy:4,s:"Sold a mystery key for $300"},
+ {t:"Follow him",r:"It opens a door under the old theater. Inside are nine hundred hats. You take one.",joy:12,iq:4,s:"Found a secret room full of hats"},null,{q:'collect'});
+ev('q_jinx1',6,12,'school',"You touch the school computer. It turns off. They all turn off. So does the clock.",
+ {t:"Step away slowly",r:"Everything comes back on. {T} writes a note: “Seat {N} by the window. Far window.”",joy:5,iq:-1,rep:4},
+ {t:"Touch the fire alarm",r:"No more fire drills. Ever. You're carried out on shoulders.",rep:11,joy:8,heat:4,s:"Broke the fire alarm just by touching it"},null,{q:'jinx'});
+ev('q_jinx2',12,17,'street',"You lean on a traffic light. Every light in the city turns green.",
+ {t:"Lean harder",r:"Eleven glorious minutes. Nobody's late for anything. There's a holiday about it now.",rep:12,joy:11,heat:5,s:"Turned every light in the city green"},
+ {t:"Let go",r:"They all go purple. That isn't even a color they have.",joy:9,rep:5},null,{q:'jinx'});
+ev('q_late1',6,12,'street',"You miss the school bus again. Eight blocks later, it breaks down on the bridge.",
+ {t:"Stroll past and wave",r:"Forty kids, one window each. You tip your hat.",joy:9,rep:4},
+ {t:"Bring them donuts",r:"You're late, but with donuts. You're never marked late again.",rep:10,cash:-6,joy:6},null,{q:'late'});
+ev('q_late2',12,17,'hall',"You run into the wrong room forty minutes late. Everyone stands and claps.",
+ {t:"Accept the award",r:"You don't know what it's for. Your speech is short and moving.",rep:12,joy:9,s:"Accepted an award meant for someone punctual"},
+ {t:"“Wrong room, sorry”",r:"“And so MODEST,” says the host. They give you two.",rep:9,joy:8},null,{q:'late'});
+
+/* ---------- THE SAFETY NET: when a meter runs out ---------- */
+ev('sos_hp',1,17,'doc',"You wake up in a hospital bed. {P} is asleep in the chair, still wearing a coat.",
+ {t:"Rest properly",r:"Two weeks of soup and cartoons. You come out taller, somehow.",hp:32,joy:3,iq:-2,s:"Spent two weeks in the hospital"},
+ {t:"Learn how it all works",r:"You ask so many questions that a nurse gives you a badge. It says DOCTOR (SMALL).",hp:26,iq:6,rep:3,s:"Got a tiny doctor's badge in the hospital"},null,{only:true});
+ev('sos_joy',1,17,'home',"It's been a gray kind of year. {P} notices, turns off the TV and says, “Get your shoes.”",
+ {t:"Get your shoes",r:"You walk the whole river. Neither of you says much. By the last bridge, something has lifted.",joy:32,fam:8,s:"Walked the whole river with {P} when it was hard"},
+ {t:"Talk first",r:"It takes a while to come out. {P} stays for all of it. Then you go and get pancakes.",joy:32,fam:10,s:"Told {P} about the gray year, over pancakes"},null,{only:true});
+
+/* ---------- EIGHTEEN ---------- */
+ev('eighteen',18,18,'home',"Eighteen candles. Everyone's in the kitchen. “Make a wish,” says {P}.",
+ {t:"“One more year of this”",r:"Nobody knows what you wished for. {P} knows.",fam:10,joy:8,s:"Wished for one more year at home"},
+ {t:"“{A}”",r:"You blow. They all go out at once. The whole city is right there, outside the window.",joy:6,rep:4,s:"Wished for the big one: {A}"},null,{only:true});
+
+/* ==================================================================================
+   YOUR MOVE: once a year you pick 1 of 3. h is the short hint on the card.
+   ================================================================================== */
+const CL_MV=[],mv=(id,a,b,at,t,h,o,x)=>CL_MV.push({id,a,b,at,t,h,...o,x:x||{}});
+mv('m_read',5,9,'school',"Read everything","Smarts",{r:["You read cereal boxes, bus ads and one entire dictionary. You have opinions about the letter Q.","You read under the covers until the flashlight dies. You buy a bigger flashlight."],iq:8,joy:1});
+mv('m_out',5,10,'park',"Play outside until dark","Health · Happy",{r:["Grass stains, a scraped knee, one very good stick. A perfect year.","You come home when the streetlights do. You're faster than all of them."],hp:7,joy:5});
+mv('m_pal',5,12,'people',"Every day at {F}'s","Friendship",{r:["Their fridge is your fridge now. You have a chair.","You invent a language. It has nine words. Six of them mean “snack.”"],fr:12,joy:5});
+mv('m_help',5,12,'home',"Help around the house","Family",{r:["You do the dishes without being asked. {P} checks you for a fever.","You fold the towels in a way that nobody has seen before. {P} keeps it."],fam:11,rep:1});
+mv('m_show',5,10,'stage',"Put on a living room show","Your name",{r:["Tickets are a nickel. It sells out. The couch seats four.","You sing. You juggle one ball. There's an encore, because you announce one."],rep:6,joy:4,cash:2,k:'show'});
+mv('m_save',5,10,'home',"Save every coin","Money",{r:["Under the couch alone there's six dollars.","You put your coins in a sock. The sock needs a second sock."],cash:14,iq:2});
+mv('m_con',6,11,'street',"Run a very small scam","Money · Trouble",{odds:.6,by:'iq',k:'sneak',win:{r:"You sell “invisible fish.” Nobody can prove they aren't there.",cash:16,heat:6,rep:3},lose:{r:"Gary wants his money back, and he's brought his cousin. Also Gary.",heat:8,rep:-3,cash:-3}});
+mv('m_study',10,17,'school',"Study like it pays","Smarts",{r:["You color-code everything. By June you dream in highlighter.","You get a system. The system is “actually do it.” It works."],iq:9,joy:-2});
+mv('m_team',10,17,'sport',"Train every morning","Health",{r:["Six a.m., the river path, the same three joggers. They nod at you now.","You throw up on day one. On day two hundred, the coach asks who you are."],hp:10,rep:2,k:'body'});
+mv('m_sleep',10,17,'home',"Sleep. Just sleep.","Health · Happy",{r:["You sleep like it's a sport. You're very good at it.","You miss a few things. You don't miss them."],hp:6,joy:7,iq:-1});
+mv('m_biz',10,14,'street',"Walk dogs for money","Money",{r:["Nine dogs, two hands. You see things from ground level for a while.","The dogs respect you. The owners tip you. A poodle named Frank runs payroll."],cash:75,hp:3});
+mv('m_volun',10,17,'people',"Help out at the shelter","Your name · Happy",{r:["You serve soup on Sundays. People start saving you a seat.","You learn forty names. Forty people learn yours."],rep:7,joy:4});
+mv('m_truce',9,17,'people',"Make peace with {R}","Rival",{odds:.55,by:'rep',win:{r:"You bring two sodas. {R} takes one. Nobody says the word “sorry,” but it's there.",riv:22,joy:4,s:"Made peace with {R}"},lose:{r:"You bring two sodas. {R} takes both.",riv:3,joy:-3}},{riv:-1});
+mv('m_movie',11,16,'night',"Sneak into the movies","Happy · Trouble",{odds:.65,by:'iq',k:'sneak',win:{r:"You see four in one day and live on popcorn from other people's buckets.",joy:11,heat:5},lose:{r:"The usher's flashlight finds you in the front row. You're both embarrassed. You more.",heat:8,joy:-2}});
+mv('m_film',12,17,'stage',"Post a video every day","Your name",{r:["Day 3: four views. Day 300: someone on the bus says, “Hey, it's you.”","You review benches. People care about the benches. You were right about the benches."],rep:9,joy:2,iq:-1,k:'show'});
+mv('m_work',14,17,'shop',"Work weekends","Money",{r:["You learn how to say “I'll check in the back.” There is no back.","You get a name tag. It says “TRAINEE” until August. You earn that name tag."],cash:260,joy:-3,hp:-2});
+mv('m_flip',12,17,'shop',"Buy low, sell high","Money",{odds:.55,by:'iq',win:{r:"You buy nine broken lamps and sell nine “lamp projects.”",cash:190,iq:3},lose:{r:"You own forty left shoes. Only left.",cash:-45,iq:3}},{cash:45});
+mv('m_sunday',11,17,'home',"Sunday dinners at home","Family",{r:["Phones in a bowl. It's awkward for a month, and then it's the best part of the week.","You learn to cook one thing. You cook it every Sunday. Nobody complains out loud."],fam:12,joy:4});
+mv('m_club',11,17,'school',"Start a club","Your name · Smarts",{r:["The Bridge Appreciation Society has four members and one bridge.","Debate club. The motion is “This house has snacks.” It does. Forty people join."],rep:7,iq:3,joy:2});
+mv('m_crowd',13,17,'night',"Run with the wrong crowd","Money · Trouble",{odds:.6,by:'rep',k:'sneak',win:{r:"You're the lookout, mostly. You look out. It turns out you're good at it.",cash:150,heat:14,rep:5,s:"Started running with the wrong crowd"},lose:{r:"Everybody runs. You run last. You spend a night explaining yourself to {P}.",heat:20,fam:-10,joy:-4,s:"Was the slowest one running"}});
+mv('m_low',8,17,'home',"Lay low and clean up","Less trouble",{r:["You carry groceries for the whole building. People start using your first name again.","You're boring for a full year. It's harder than it looks."],heat:-18,joy:-1,fam:3},{heat:14});
+
+/* ==================================================================================
+   THE OPENING DEAL
+   ================================================================================== */
+const CL_TR={
+ tongue:["Silver Tongue","Talk your way into things, and out of them."],
+ fuse:["Short Fuse","You win every shouting match, including the wrong ones."],
+ photo:["Photographic Memory","If you've seen the page, you still have the page."],
+ clown:["Class Clown","Make them laugh and they'll forgive nearly anything."],
+ brave:["No Fear","The part of your brain that says “don't” is on a break."],
+ hands:["Fast Hands","Catch it, fix it, braid it, grab it."],
+ heart:["Big Heart","You can tell what people need before they can."],
+ ice:["Ice Water","Your pulse doesn't change. Ever. It worries doctors."],
+ tinker:["Tinkerer","You take things apart, and they come back better."],
+ eyes:["Sharp Eyes","You see what everybody else walks past."],
+ hustle:["Born Hustler","Everything has a price, and you know what it is."],
+ lucky:["Lucky Penny","Play it on a gamble and you can't lose."]};
+/* yr: what the quirk does every year. The rules for bending cards are in r_city.js */
+const CL_QK={
+ liar:["Can't Lie","Every lie you try turns into the truth. Your family trusts you completely.",{fam:2}],
+ sleep:["Sleepwalker","You go places at night. It's hard on your health, and wonderful for your stories.",{hp:-1}],
+ animals:["Animals Follow You","Cats, dogs, horses, one goose. You're never lonely.",{joy:2}],
+ loud:["No Indoor Voice","People always hear you. Sneaking around is much harder.",{rep:1}],
+ clumsy:["Two Left Feet","You fall over a lot. Sports are harder, but people love you for it.",{joy:1,rep:1}],
+ old:["Old Soul","Grown-ups adore you. Other kids aren't always sure.",{iq:2,joy:-1}],
+ face:["One of Those Faces","Strangers think you're Kevin. It's hard to get famous, or caught."],
+ collect:["Collects Everything","It's not junk. Every birthday you sell a little of it.",{cash:6}],
+ jinx:["Electronics Hate You","Screens go dark when you walk in. You read a lot instead.",{iq:1}],
+ late:["Always Late","You miss the bus, and also the disaster.",{joy:1}]};
+/* steps: [age it opens, stat that helps, name, hint, if it works, if it doesn't, the line for your story] */
+const CL_AS={
+ mayor:["Run This City","Win votes. Change rules. Get a statue.",'rep',[
+  [8,'rep',"Run for class president","“More recess” is a real platform. You win by nine votes and one bribe of raisins.","You lose to Gary. GARY.","Won class president"],
+  [12,'rep',"Get a crosswalk built","Four hundred signatures. The paint's still wet when you walk across it first.","City Hall says your form is the wrong size. You'll be back.","Got the city to build a crosswalk"],
+  [15,'iq',"Speak at City Hall","Three minutes. By the end, the mayor is taking notes on YOU.","Your voice cracks on the word “citizens.” You sit down and rewrite it.","Gave a speech at City Hall"]]],
+ star:["Household Name","You want strangers to know your name, and your sandwich order.",'rep',[
+  [8,'joy',"Win the talent show","You do the thing with the hoops. The gym stands up.","A second-grader with a ferret beats you. It was a very good ferret.","Won the talent show"],
+  [12,'rep',"Get on local TV","Ninety seconds on the morning show. The host asks YOU for a photo.","You're bumped for a very large pumpkin.","Was on the morning news"],
+  [15,'rep',"Play the block party","Six hundred people. They sing it back to you, and you've never been so awake.","The speakers die in the first song. You'll get another night.","Headlined the block party"]]],
+ ghost:["Untouchable","Get away with everything. Leave no fingerprints.",'iq',[
+  [8,'iq',"Run the snack market","You control the pudding. Who controls the pudding controls the cafeteria.","Someone talks. It's always the raisins kid.","Controlled the pudding"],
+  [12,'iq',"Get the master key","You don't use it. You just want them to wonder.","The janitor has six keys and the hearing of an owl.","Got the school's master key"],
+  [15,'iq',"The prank nobody can prove","The fountain runs pink for a week. You had an alibi, a receipt and a tan.","You leave one footprint. You buy new shoes and start over.","Turned the city fountain pink, allegedly"]]],
+ boss:["Top of the Ladder","Corner office. Big window. A chair that spins.",'iq',[
+  [8,'iq',"Get straight A's","{T} has to look up what comes after “excellent.”","One B. In art. ART.","Got straight A's"],
+  [12,'rep',"Shadow a big shot","You follow an architect around for a day and find a mistake in the blueprint.","You shadow the wrong person. He's a mime. It's a long day.","Found a mistake in a real blueprint"],
+  [15,'iq',"Land the internship","Four hundred applied. They take one, and give you a badge that opens doors.","“Strong candidate,” they say. You put it on the mirror and apply again.","Landed the summer internship"]]],
+ money:["Self-Made","Start with nothing. End with a building.",'iq',[
+  [8,'iq',"Earn your first fifty","Shoveling, selling, singing. The last dollar is a wet one. You frame it.","You make forty-six dollars and buy a skateboard. Start again.","Earned your first fifty dollars"],
+  [12,'rep',"Hire {F}","You make business cards. {F}'s say “Vice President of Carrying.”","{F} wants dental. Talks break down.","Hired {F} as Vice President of Carrying"],
+  [15,'iq',"Open a stand on Market Street","A folding table, a real permit, and a line around the corner by noon.","The permit office closes at 4:55. You get there at 4:56.","Opened a stand on Market Street"]]],
+ table:["Never Eat Alone","Fame fades. A full table doesn't.",'joy',[
+  [8,'joy',"Throw a party where everyone comes","Even the kid who never goes to things. Especially that kid.","You write the wrong date on all thirty invitations. {F} comes. It's lovely.","Threw a party where everyone came"],
+  [12,'rep',"End the feud on your street","Two families, eleven years, one stolen ladder. You find the ladder.","They agree on one thing: you should mind your own business.","Ended an eleven-year feud by finding a ladder"],
+  [15,'joy',"Get the whole building to dinner","Sixty people, one long table made of doors. Nobody wants to go home.","It rains on the roof and the pasta floats. Next year, umbrellas.","Got sixty neighbors around one table"]]],
+ record:["World Record Holder","Any record. You're not picky.",'hp',[
+  [8,'hp',"Stand on one foot for three hours","Three hours and one minute. The minute was for {R}.","Two hours fifty-eight. A bee had other plans.","Stood on one foot for three hours"],
+  [12,'iq',"The longest paper clip chain","It goes out the door, down the stairs and into history.","At four blocks long, a bus drives through it.","Made a paper clip chain six blocks long"],
+  [15,'rep',"The largest human pigeon","Eleven hundred people in gray. From the air, it's magnificent. From the ground, it's chaos.","Only nine people show up. It's a small pigeon.","Organized the largest human pigeon ever"]]],
+ hero:["Save Somebody","When it goes wrong, you want to be the one who's there.",'hp',[
+  [8,'iq',"Learn first aid","You bandage everybody in the house. Nobody was hurt. Nobody can move.","You practice on Uncle Ray. He's fine. He's mostly fine.","Learned first aid on the whole family"],
+  [12,'hp',"Saturdays at the firehouse","They let you ride along. They let you use the horn.","You're too short for the ladder. They mark the wall and tell you to come back.","Spent Saturdays at the firehouse"],
+  [15,'hp',"Be there when it counts","A man goes down on the platform. Everyone freezes. You don't. He sends you a card every year.","It's a false alarm. The man's napping. You sit with him anyway.","Saved a man's life on a subway platform"]]]};
+const CL_NAMES={you:"Alex Sam Jordan Riley Max Charlie Remy Quinn Frankie Jules Rowan Micah Toni Robin Kai Ellis Marlo Nico Bea Otis Ruby Theo Iris Leo Nina Omar Zadie Felix".split(' '),
+ kid:"Benny Priya Marcus Lena Desmond Yuki Tomas Aisha Gus Marisol Hank Noor Dex Paloma Winston Greta Mateo Ingrid Cyrus Odette Darnell Sofia".split(' '),
+ riv:"Preston Victoria Chad Beatrix Sterling Cordelia Blaine Portia Maxwell Regina Thaddeus Blair".split(' '),
+ teach:"Mr. Pruitt|Ms. Delgado|Mr. Achebe|Mrs. Lindqvist|Mr. Tanaka|Ms. Fontaine|Mr. Boyle|Mrs. Haddad".split('|'),
+ pet:"Waffles Sergeant Meatball Duchess Pickle Taxi Biscotti Moose Pretzel Hubert".split(' ')};
+const CL_GRADE=["Just born","One whole year","The terrible one","Preschool","Preschool, again","Kindergarten","First grade","Second grade","Third grade","Fourth grade","Fifth grade","Sixth grade","Seventh grade","Eighth grade","Ninth grade","Sophomore year","Junior year","Senior year","Eighteen"];
+
+/* ---------- CITY LIFE: THE RULES (no drawing in here, so whole lives can be played by a test) ---------- */
+const CL_PL={home:['Home','#f4b63f'],school:['School','#4cc0b2'],street:['The street','#ff9166'],park:['The park','#8ccf74'],shop:['Money','#f59ab8'],doc:['The doctor','#93cdf0'],night:['After dark','#8f8ad6'],stage:['The stage','#ef77b3'],sport:['Sports','#7fcfa0'],hall:['The city','#d9b87c'],people:['People','#ffa98f'],pets:['Animals','#d6a375']};
+const CL_ME={hp:['Health','#ff6f59'],joy:['Happy','#f4b63f'],iq:['Smarts','#2bb3a3'],rep:['Name','#a58be8']};
+const CL_LIKE={mayor:['hall','people'],star:['stage','night'],ghost:['school','night'],boss:['school','shop'],money:['shop','street'],table:['people','home'],record:['sport','stage'],hero:['doc','people']};
+/* how hard each meter is to move: up, down, where it drifts back to if you do nothing, and how fast */
+const CL_G={hp:[1.5,2.1,55,.07],joy:[.52,2.4,40,.15],iq:[.8,1.4,30,.04],rep:[.34,1.9,14,.085]};
+const clC=(v,a,b)=>Math.max(a,Math.min(b,v)),clP=a=>a[rand(a.length)],clPet=S=>S.f.dog||S.f.cat;
+const CLR={
+ born(o){const pick=(l,not=[])=>clP(l.filter(x=>!not.includes(x))),f=Math.random(),fam=f<.5?['Mom','Dad']:f<.7?['Mom']:f<.83?['Dad']:['Grandma'],n=o.name,friend=pick(CL_NAMES.kid,[n]);
+  return{v:1,id:Date.now(),name:n,look:o.look,cls:(c=>c<.42?0:c<.87?1:2)(Math.random()),fam,sib:Math.random()<.5?pick(CL_NAMES.kid,[n,friend]):'',friend,rival:pick(CL_NAMES.riv),teach:pick(CL_NAMES.teach),pet:pick(CL_NAMES.pet),
+   traits:o.traits.map(id=>({id,rest:0})),asp:o.asp,quirk:o.quirk,steps:0,tries:0,boost:0,st:{hp:62,joy:62,iq:34,rep:18},b:{fam:50,fr:0,riv:0},cash:0,heat:0,f:{},seen:[],later:[],used:{},log:[],age:0,left:1,moved:true,ph:'card',cur:null,res:null}},
+ has(S,k){const no=k[0]==='!',f=no?k.slice(1):k,v=f==='sib'?!!S.sib:f==='pet'?!!clPet(S):!!S.f[f];return no?!v:v},
+ ok(S,e){if(S.age<e.a||S.age>e.b||S.seen.includes(e.id)||e.only||(e.q&&e.q!==S.quirk))return false;if(e.if&&![].concat(e.if).every(k=>CLR.has(S,k)))return false;
+  if(e.need)for(const k in e.need)if(S.st[k]<e.need[k])return false;if(e.max)for(const k in e.max)if(S.st[k]>e.max[k])return false;return!(e.needcash&&S.cash<e.needcash)},
+ ev:id=>CL_EV.find(e=>e.id===id),
+ /* what gets dealt next. Things you set in motion come first, then your quirk and your own hand pull their cards toward you. Old lives push repeats away */
+ pick(S,past=[]){const due=S.later.filter(l=>l.at<=S.age&&CLR.ev(l.id)&&S.age>=CLR.ev(l.id).a).sort((a,b)=>a.at-b.at)[0];if(due){S.later.splice(S.later.indexOf(due),1);return{id:due.id,from:due.from,why:due.why}}
+  const pool=CL_EV.filter(e=>CLR.ok(S,e)),first=pool.find(e=>e.first);if(first)return{id:first.id};if(!pool.length)return null;
+  const last=S.lastAt,W=pool.map(e=>{let w=e.w||1;if(e.q)w*=2.4;if(S.traits.some(t=>!t.rest&&(e.p[t.id]||t.id==='lucky'&&(e.l.odds||e.r.odds))))w*=2.8;if(CL_LIKE[S.asp].includes(e.at))w*=1.6;if(e.at===last)w*=.45;if(e.b===S.age)w*=1.5;if(past.includes(e.id))w*=.3;return w});
+  let x=Math.random()*W.reduce((a,b)=>a+b,0);for(let i=0;i<pool.length;i++)if((x-=W[i])<0)return{id:pool[i].id};return{id:pool[0].id}},
+ deal(S,q){const e=CLR.ev(q.id);S.seen.push(q.id);S.lastAt=e.at;S.cur={...q,P:clP(S.fam),roll:Math.random()};S.ph='card'},
+ /* move the life on to whatever comes next: a card, your yearly move, a birthday, or eighteen */
+ next(S,past){S.cur=S.res=null;for(let g=0;g<40;g++){
+   if(S.st.hp<=0&&S.age<18){CLR.deal(S,{id:'sos_hp'});return'card'}if(S.st.joy<=0&&S.age<18){CLR.deal(S,{id:'sos_joy'});return'card'}
+   if(S.left>0){S.left--;const q=S.age===18?{id:'eighteen'}:CLR.pick(S,past);if(q){CLR.deal(S,q);return'card'}continue}
+   if(!S.moved){S.moved=true;S.mv=CLR.moves(S);S.ph='move';return'move'}
+   if(S.age>=18){S.ph='end';return'end'}CLR.birthday(S);return'year'}},
+ birthday(S){S.age++;const a=S.age,s=S.st;S.left=a===18?1:a<3?1:a<5?2:3;S.moved=a<5||a===18;S.traits.forEach(t=>{if(t.rest)t.rest--});S.yr=[];
+  for(const k in s)s[k]+=(CL_G[k][2]-s[k])*CL_G[k][3];S.b.fam-=2;if(S.f.met)S.b.fr-=2;S.heat=Math.max(0,S.heat-3);if(a>5)S.cash+=[3,6,14][S.cls]*(S.f.tight?0:1);const y=CL_QK[S.quirk][2];if(y&&a>1)CLR.add(S,y);if(S.steps&&a>8)CLR.add(S,{[CLR.aspBy(S)]:S.steps});for(const k in s)s[k]=clC(s[k],0,100)},
+ aspBy:S=>CL_AS[S.asp][3][Math.min(2,S.steps)][1],
+ /* numbers land here. The higher a meter is, the harder it is to push further */
+ add(S,o){const s=S.st,d={},v0=x=>x>0?0:1;for(const k of['hp','joy','iq','rep'])if(o[k]){let v=o[k]*CL_G[k][v0(o[k])];if(v>0&&s[k]>50)v*=1-(s[k]-50)/65;const n=clC(s[k]+v,0,100);d[k]=Math.round(n)-Math.round(s[k]);s[k]=n}
+  if(o.cash){const n=Math.max(0,S.cash+o.cash);d.cash=n-S.cash;S.cash=n}if(o.heat){const n=clC(S.heat+o.heat,0,100);d.heat=Math.round(n-S.heat);S.heat=n}
+  for(const k of['fam','fr','riv'])if(o[k]&&(k!=='fr'||S.f.met)&&(k!=='riv'||S.f.riv)){S.b[k]=clC(S.b[k]+(o[k]>0?o[k]*(1-Math.max(0,S.b[k])/130):o[k]),-100,100);d[k]=o[k]}return d},
+ chance(S,o){let c=o.odds+((o.by==='fam'?50+S.b.fam/3:S.st[o.by])-50)/190,q='';const Q=S.quirk,m=(v)=>{c+=v;q=Q};if(Q==='loud'&&o.k==='sneak')m(-.18);if(Q==='loud'&&o.k==='show')m(.15);if(Q==='liar'&&o.k==='sneak')m(-.12);if(Q==='clumsy'&&o.k==='body')m(-.14);if(Q==='face'&&o.k==='sneak')m(.12);return{c:clC(c+(o.plus||0),.08,.93),q}},
+ /* one answer, after your quirk has had its say */
+ bend(S,o,at){o={...o};const Q=S.quirk,tag=()=>o.q=Q;
+  if(Q==='liar'&&o.k==='lie'){const t=o.truth||{r:"You open your mouth to lie, and the truth falls out. It isn't as bad as you thought.",rep:2,joy:2};o={t:t.t||o.t,k:'truth',s:o.s,...t,q:Q,cut:true}}
+  if(Q==='jinx'&&o.k==='tech')o={t:o.t,r:"You touch it once. It makes a sad noise and never works again. You read a book instead.",iq:4,joy:-2,q:Q};
+  if(o.odds){const x=CLR.chance(S,o);o.c=x.c;if(x.q)tag()}
+  const each=f=>{if(o.win){o.win={...o.win};o.lose={...o.lose};f(o.win);f(o.lose)}else f(o)};
+  if(Q==='face')each(x=>{if(x.heat>0){x.heat=Math.ceil(x.heat/2);tag()}if(x.rep>3){x.rep=Math.round(x.rep*.7);tag()}});
+  if(Q==='loud'&&o.k==='show'&&!o.odds){o.rep=(o.rep||0)+3;tag()}if(Q==='loud'&&o.k==='sneak'&&!o.odds){o.heat=(o.heat||0)+4;tag()}
+  if(Q==='old'&&(at==='hall'||at==='people'))each(x=>{x.rep=(x.rep||0)+3;tag()});if(Q==='animals'&&at==='pets')each(x=>{x.joy=(x.joy||0)+4;tag()});
+  if(Q==='late')each(x=>{if(x.hp<-2){x.hp=Math.round(x.hp/2);tag()}});if(Q==='clumsy'&&o.lose){o.lose.joy=(o.lose.joy||0)+5;o.lose.rep=(o.lose.rep||0)+3}
+  if(Q==='sleep'&&at==='night')each(x=>{x.joy=(x.joy||0)+3;tag()});if(Q==='collect'&&at==='shop')each(x=>{if(x.cash>0){x.cash=Math.round(x.cash*1.2);tag()}});return o},
+ sides(S){const e=CLR.ev(S.cur.id);return{l:CLR.bend(S,e.l,e.at),r:CLR.bend(S,e.r,e.at)}},
+ /* can this trait card be played right now? */
+ fits(S,id){if(S.ph!=='card'||!S.cur)return false;const t=S.traits.find(x=>x.id===id),e=CLR.ev(S.cur.id);if(!t||t.rest)return false;return id==='lucky'?!!(e.l.odds||e.r.odds):!!e.p[id]},
+ fill(S,t){const c=S.cur||{},A=CL_AS[S.asp][0];return t.replace(/\{(\w+)\}/g,(m,k)=>({P:c.P||S.P||S.fam[0],F:S.friend,R:S.rival,S:S.sib,T:S.teach,N:S.name,D:S.pet,A,NX:S.name.slice(0,1)+S.name.slice(1).split('').reverse().join('')})[k]??m)},
+ /* apply an answer for good. There is no way back from here, and the roll was already made when the card was dealt */
+ apply(S,o,extra={}){let q=o,won=null;if(o.odds&&!o.sure){won=S.cur.roll<o.c;q={...(won?o.win:o.lose)}}else if(o.sure){won=true;q={...o.win}}
+  if(S.cur&&S.cur.id==='friend')S.f.met=1;if(S.cur&&S.cur.id==='rival')S.f.riv=1;const was=clPet(S),d=CLR.add(S,q);[].concat(q.set||[]).forEach(f=>S.f[f]=1);[].concat(q.un||[]).forEach(f=>delete S.f[f]);if(q.boost)S.boost+=q.boost;
+  if(q.later)S.later.push({id:q.later[0],at:S.age+q.later[1]+rand(q.later[2]-q.later[1]+1),from:S.age,why:CLR.fill(S,o.t)});
+  if(q.s)S.log.push({a:S.age,t:CLR.fill(S,q.s),k:extra.k||''});S.res={r:CLR.fill(S,Array.isArray(q.r)?q.r[extra.n%q.r.length]:q.r),d,won,mem:!!(q.later||q.set||q.un),q:o.q||'',title:CLR.fill(S,o.t),pet:!was&&!!clPet(S),...extra};S.ph='res';return S.res},
+ choose(S,side){return CLR.apply(S,CLR.sides(S)[side])},
+ play(S,id){const t=S.traits.find(x=>x.id===id),e=CLR.ev(S.cur.id);t.rest=1;let o;if(id==='lucky'){const s=CLR.sides(S),w=['r','l'].filter(k=>s[k].odds);o={...s[w[0]],sure:true}}else o=CLR.bend(S,e.p[id],e.at);return CLR.apply(S,o,{trait:id})},
+ /* three moves: the next step toward your dream if it has opened, then things that suit how you're doing */
+ moves(S){const out=[],a=CL_AS[S.asp],step=a[3][S.steps];if(step&&S.age>=step[0])out.push('asp');const lo=Object.entries(S.st).sort((x,y)=>x[1]-y[1])[0][0];
+  let pool=CL_MV.filter(m=>S.age>=m.a&&S.age<=m.b&&!(m.x.heat&&S.heat<m.x.heat)&&!(m.x.cash&&S.cash<m.x.cash)&&!(m.x.riv&&(S.b.riv>=0||!S.f.riv))&&!(S.lastMv||[]).includes(m.id));
+  while(out.length<3&&pool.length){const W=pool.map(m=>{let w=1/(1+(S.used[m.id]||0)*.8);const o=m.win||m;if(o[lo]>2)w*=2.2;if(m.id==='m_low')w*=2.5;return w});let x=Math.random()*W.reduce((p,q)=>p+q,0),i=0;while(i<pool.length-1&&(x-=W[i])>=0)i++;out.push(pool[i].id);pool.splice(i,1)}
+  S.lastMv=out.filter(x=>x!=='asp');S.cur={id:'move',P:clP(S.fam),roll:Math.random()};return out},
+ move(S,id){if(id==='asp'){const s=CL_AS[S.asp][3][S.steps],K={ghost:'sneak',star:'show',record:'body'}[S.asp],g=S.asp==='ghost';return{id,asp:true,at:CL_LIKE[S.asp][0],t:s[2],h:'Your dream',...CLR.bend(S,{t:s[2],k:K,odds:[.42,.2,.02][S.steps],by:s[1],plus:S.tries*.075+S.boost,win:{r:s[3],s:s[5],joy:11,rep:g?3:9,iq:g?6:0,heat:g?5:0,cash:S.asp==='money'?[50,120,600][S.steps]:0,fr:S.asp==='money'&&S.steps===1?8:0},lose:{r:s[4],joy:-4}},'')}}
+  const m=CL_MV.find(x=>x.id===id);return{id,at:m.at,h:m.h,...CLR.bend(S,m,m.at)}},
+ doMove(S,id){const o=CLR.move(S,id),n=S.used[id]||0;S.used[id]=n+1;const r=CLR.apply(S,o,{k:id==='asp'?'asp':'',n,mv:id});if(id==='asp'){if(r.won){S.steps++;S.tries=0;S.boost=0;r.step=S.steps}else S.tries++}return r},
+ /* the yearbook: who you turned out to be, and which doors that opens */
+ book(S){const s=S.st,f=S.f,L=[[S.steps===3,{mayor:"Most likely to run this city",star:"Most likely to be on a billboard",ghost:"Most likely to be innocent, technically",boss:"Most likely to sign your paycheck",money:"Most likely to own the building",table:"Most likely to know your grandma",record:"Most likely to be in a book of records",hero:"Most likely to save your life"}[S.asp]],[S.heat>=45,"Most likely to need a good lawyer"],[f.boat,"Most likely to actually own a boat"],[f.library&&S.steps<2,"Most likely to be chained to something"],[s.rep>=78,"Most likely to be recognized at the airport"],[s.iq>=82,"Most likely to correct this yearbook"],[S.cash>=900,"Most likely to buy this yearbook"],[f.viral,"Most likely to fall down the stairs"],[S.b.riv>=35,"Most likely to befriend an enemy"],[S.b.fam>=95&&S.b.fr>=70,"Most likely to show up when it matters"],[S.quirk==='late',"Most likely to miss this photo"],[S.quirk==='face',"Most likely to be Kevin"],[s.joy>=75,"Most likely to laugh at the wrong moment"],[s.hp>=80,"Most likely to outlive everybody"],[s.rep<30,"Most likely to be “wait, who?”"],[1,"Most likely to be fine, honestly"]];
+  const D=[[f.scholar,"A full scholarship"],[s.iq>=55||f.tested,"College"],[1,"Straight to work"],[f.bakery,"The bakery wants you back"],[S.asp==='star'&&S.steps>1||s.rep>=72,"The stage"],[f.contact||S.asp==='mayor'&&S.steps>1,"A seat on a campaign"],[S.cash>=600,"Your own business"],[S.heat>=30||S.asp==='ghost'&&S.steps>1,"The wrong crowd"],[S.asp==='hero'&&S.steps>1,"The firehouse"]];
+  return{id:S.id,name:S.name,look:S.look,sup:L.find(x=>x[0])[1],doors:D.filter(x=>x[0]).map(x=>x[1]).slice(0,5),asp:S.asp,steps:S.steps,traits:S.traits.map(t=>t.id),quirk:S.quirk,st:Object.fromEntries(Object.entries(s).map(([k,v])=>[k,Math.round(v)])),cash:S.cash,heat:Math.round(S.heat),ties:{fam:S.b.fam,fr:S.b.fr,riv:S.b.riv,friend:S.friend,rival:S.rival,who:S.fam},f:{badhair:0,team:f.team},log:S.log,life:S}}};
+
+/* ---------- CITY LIFE: PICTURES ---------- */
+const clS=s=>`<svg viewBox="0 0 48 48" class="cli0" aria-hidden="true">${s}</svg>`;
+const CLI={home:'<path class="clA" d="M7 23L24 8l17 15v18H7z"/><path class="clB" d="M19 41V29h10v12"/>',school:'<path class="clA" d="M5 41V21h38v20z"/><path class="clR" d="M14 21L24 9l10 12z"/><path class="clB" d="M20 41V30h8v11"/><circle class="clB" cx="24" cy="17.500" r="2.200"/>',
+street:'<path class="clA" d="M5 34v-8q0-3 4-3l5-1 5-7h13l6 8q6 0 6 5v6z"/><path class="clB" d="M18 22l3-4h4v4zM28.500 18h2.500l3.500 4h-6z"/><circle class="clK" cx="14" cy="34" r="4.500"/><circle class="clK" cx="35" cy="34" r="4.500"/>',
+park:'<path class="clT" d="M24 5c9 0 14 7 12 13 5 3 3 13-6 13H18C9 31 7 21 12 18 10 12 15 5 24 5z"/><path d="M24 43V22M24 31l6-5M24 35l-5-4"/>',
+shop:'<path class="clB" d="M8 20h32v21H8z"/><path class="clT" d="M13 29h9v12h-9z"/><path class="clA" d="M26 28h10v7H26z"/><path class="clR" d="M6 8h36l2 12q-4 5-8 0-4 5-8 0-4 5-8 0-4 5-8 0-4 5-8 0z"/>',
+doc:'<rect class="clB" x="5" y="9" width="38" height="31" rx="6"/><path class="clR" d="M21 15h6v6.500h6.500v6H27V34h-6v-6.500h-6.500v-6H21z"/>',
+night:'<path class="clA" d="M29 6a18 18 0 1 0 12 24A15 15 0 0 1 29 6z"/><path class="clB" d="M38 8l1.600 4 4 1.600-4 1.600L38 19l-1.600-3.800-4-1.600 4-1.600z"/>',
+stage:'<path class="clR" d="M5 7h38v34h-7q-5-14 0-24-12 6-24 0 5 10 0 24H5z"/><circle class="clA" cx="24" cy="31" r="4.500"/><path d="M24 36v6"/>',
+sport:'<circle class="clB" cx="24" cy="24" r="17.500"/><path class="clK" d="M24 16l7.600 5.500-2.900 9h-9.400l-2.900-9z"/><path d="M24 16V7M31.600 21.500l8.600-2.600M28.700 30.500l5.300 7.400M19.300 30.500L14 37.900M16.400 21.500l-8.600-2.600"/>',
+hall:'<path class="clB" d="M9 17h30v18H9z"/><path d="M16 17v18M24 17v18M32 17v18"/><path class="clA" d="M4 18L24 6l20 12zM5 35h38v7H5z"/>',
+people:'<path class="clT" d="M27 41q1-9-2-12 3-3 8-3 10 0 10 15z"/><circle class="clT" cx="33" cy="18" r="6"/><path class="clA" d="M5 41q0-14 12-14t12 14z"/><circle class="clA" cx="17" cy="17" r="7"/>',
+pets:'<path class="clR" d="M13 13q-9-4-9 7 1 8 8 6M35 13q9-4 9 7-1 8-8 6"/><path class="clA" d="M10 24q0-14 14-14t14 14q0 17-14 17T10 24z"/><circle class="clK" cx="18" cy="23" r="2.400"/><circle class="clK" cx="30" cy="23" r="2.400"/><path class="clK" d="M20 29h8l-4 5z"/><path d="M24 34v3"/>',
+tongue:'<path class="clA" d="M6 8h36v24H23l-9 9v-9H6z"/><path class="clB" d="M24 12l2.400 5 5.500.600-4.100 3.700 1.200 5.400-5-2.800-5 2.800 1.200-5.400-4.100-3.700 5.500-.600z"/>',
+fuse:'<circle class="clK" cx="20" cy="29" r="14"/><path d="M29 17l3-4q3-4 7-2"/><path class="clR" d="M40 3l1.700 4.200 4.300 1-3.400 2.900.6 4.500-3.800-2.500-4 2 1.300-4.400-3-3.200 4.500-.3z"/><path stroke="#fff4e0" d="M12 27q1-6 7-7"/>',
+photo:'<path class="clA" d="M16 13l3-6h10l3 6h7q4 0 4 4v18q0 4-4 4H9q-4 0-4-4V17q0-4 4-4z"/><circle class="clB" cx="24" cy="26" r="9"/><circle class="clT" cx="24" cy="26" r="4.500"/>',
+clown:'<path class="clT" d="M11 15q-8-3-2-9 7-2 8 5zM37 15q8-3 2-9-7-2-8 5z"/><circle class="clA" cx="24" cy="26" r="16"/><circle class="clR" cx="24" cy="26" r="4"/><circle class="clK" cx="17" cy="20" r="2"/><circle class="clK" cx="31" cy="20" r="2"/><path d="M15 32q9 8 18 0"/>',
+brave:'<path class="clR" d="M24 5l16 5v13q0 13-16 20Q8 36 8 23V10z"/><path class="clA" d="M27 11L16 26h7l-3 10 12-15h-7z"/>',
+hands:'<path class="clA" d="M15 42L7 29q-2-4 2-5l6 5V12q0-4 3.500-4t3.500 4V8q0-4 3.500-4T29 8v4q0-4 3.500-4T36 12v5q0-4 3.500-4t3.500 4v12q0 8-6 13z"/><path d="M22 12v11M29 12v11M36 17v7"/>',
+heart:'<path class="clR" d="M24 41C4 27 6 9 16 9q6 0 8 6 2-6 8-6c10 0 12 18-8 32z"/><path stroke="#fff4e0" d="M12.500 19q0-5 4-5"/>',
+ice:'<path fill="#bfe6f2" d="M24 5l17 9v20l-17 9-17-9V14z"/><path fill="#e8f7fc" d="M24 5l17 9-17 9-17-9z"/><path d="M24 23v20M13 24v7"/>',
+tinker:'<path class="clA" d="M41 14a10 10 0 0 1-14 11L14 38q-3 3-6 0t0-6l13-13A10 10 0 0 1 32 6l-5 6 2 5 5 1z"/><circle class="clB" cx="11.500" cy="35" r="1.600"/>',
+eyes:'<path class="clB" d="M3 24q21-30 42 0-21 30-42 0z"/><circle class="clT" cx="24" cy="24" r="9.500"/><circle class="clK" cx="24" cy="24" r="4.500"/><path d="M10 9l3 4M24 4v4M38 9l-3 4"/>',
+hustle:'<circle class="clA" cx="24" cy="24" r="18.500"/><path d="M30.500 18q-1.500-4-6.500-4-6.500 0-6.500 4.500 0 4 6.500 5.500t6.500 5.500q0 4.500-6.500 4.500-5.500 0-7-4M24 10v28"/>',
+lucky:'<circle fill="#d98a55" cx="24" cy="24" r="18.500"/><g class="clT"><circle cx="19" cy="18" r="5"/><circle cx="29" cy="18" r="5"/><circle cx="19" cy="27" r="5"/><circle cx="29" cy="27" r="5"/></g><path d="M24 23q1 9 6 12"/>',
+liar:'<path class="clB" d="M6 8h36v24H23l-9 9v-9H6z"/><path stroke="#1f9a8b" stroke-width="5" d="M15 20l7 6 11-12"/>',
+sleep:'<path class="clT" d="M5 28h38v13h-5v-5H10v5H5z"/><path class="clB" d="M8 28q0-7 8-7t8 7z"/><path d="M27 8h7l-7 8h7M38 5h5l-5 6h5"/>',
+animals:'<path class="clA" d="M24 22q8 0 12 10 1 8-7 7-5-2-10 0-8 1-7-7 4-10 12-10z"/><ellipse class="clA" cx="9.500" cy="22" rx="4" ry="5"/><ellipse class="clA" cx="18" cy="12" rx="4" ry="5.500"/><ellipse class="clA" cx="30" cy="12" rx="4" ry="5.500"/><ellipse class="clA" cx="38.500" cy="22" rx="4" ry="5"/>',
+loud:'<path class="clB" d="M14 30l3 11h6l-3-10"/><path class="clR" d="M6 19v11h8l19 9V9l-19 10z"/><path d="M38 17q5 7 0 15"/>',
+clumsy:'<path class="clA" d="M5 38V20l9-2 7 10 17 5q5 2 5 7H5z"/><path d="M20 27l4-3M25 30l4-3"/><path class="clR" d="M33 6l2 5 5 1-4 3 1 5-4-3-5 2 2-5-3-4 5 0z"/>',
+old:'<circle class="clB" cx="13" cy="21" r="9"/><circle class="clB" cx="35" cy="21" r="9"/><path d="M22 21q2-3 4 0"/><path class="clK" d="M24 34q-5-5-10 0-4 3-8 0 3 8 11 6 5-1 7-4 2 3 7 4 8 2 11-6-4 3-8 0-5-5-10 0z"/>',
+face:'<path class="clB" d="M9 8h30v16q0 18-15 18T9 24z"/><path class="clT" d="M9 8h15v34Q9 42 9 24z"/><circle class="clK" cx="17" cy="21" r="2.400"/><circle class="clK" cx="31" cy="21" r="2.400"/><path d="M17 31h14"/>',
+collect:'<path class="clA" d="M20 20l22 20v4h-8v-5h-5v-5h-5L16 24z"/><circle class="clA" cx="15" cy="15" r="10"/><circle class="clB" cx="13" cy="13" r="3.500"/>',
+jinx:'<rect class="clK" x="5" y="8" width="38" height="27" rx="4"/><path class="clA" d="M27 11L17 23h7l-3 9 11-13h-7z"/><path d="M15 42h18M24 35v7"/>',
+late:'<circle class="clB" cx="24" cy="26" r="16"/><path d="M24 16v10l7 5"/><path class="clR" d="M7 12q3-7 9-6zM41 12q-3-7-9-6z"/>',
+mayor:'<path class="clR" d="M15 27l-5 16 8-4 4 5 3-14zM33 27l5 16-8-4-4 5-3-14z"/><circle class="clA" cx="24" cy="18" r="13"/><path class="clB" d="M24 10l2.500 5 5.500.700-4 3.800 1 5.500-5-2.700-5 2.700 1-5.500-4-3.800 5.500-.700z"/>',
+star:'<path class="clA" d="M24 4l6 13 14 1.600-10.500 9.600L36.500 43 24 35.500 11.500 43l3-14.800L4 18.600 18 17z"/>',
+ghost:'<path class="clB" d="M9 43V22Q9 6 24 6t15 16v21l-5-5-5 5-5-5-5 5-5-5z"/><circle class="clK" cx="18.500" cy="21" r="3"/><circle class="clK" cx="29.500" cy="21" r="3"/>',
+boss:'<path d="M17 15v-6h14v6"/><rect class="clA" x="5" y="15" width="38" height="26" rx="4"/><path d="M5 27h38"/><rect class="clB" x="20" y="23.500" width="8" height="7" rx="1.500"/>',
+money:'<path class="clT" d="M7 43V19h14v24z"/><path class="clA" d="M19 43V6h20v37z"/><path class="clB" d="M24 12h4v5h-4zM31 12h4v5h-4zM24 22h4v5h-4zM31 22h4v5h-4zM26.500 33h5v10h-5zM11 25h5v5h-5zM11 34h5v5h-5z"/>',
+table:'<path d="M12 28l-4 15M36 28l4 15M24 30v13"/><ellipse class="clA" cx="24" cy="22" rx="20.500" ry="9.500"/><ellipse class="clB" cx="13.500" cy="21" rx="5" ry="2.600"/><ellipse class="clB" cx="24" cy="25.500" rx="5" ry="2.600"/><ellipse class="clB" cx="34.500" cy="21" rx="5" ry="2.600"/><path class="clR" d="M21 18q-1-7 3-9 4 2 3 9z"/>',
+record:'<path d="M14 11H6q0 10 9 11M34 11h8q0 10-9 11M24 29v8"/><path class="clA" d="M13 6h22v13q0 11-11 11T13 19z"/><path class="clK" d="M14 37h20v6H14z"/><path stroke="#fff4e0" d="M18 11v7"/>',
+hero:'<circle class="clR" cx="24" cy="24" r="19"/><path class="clB" d="M20 5.500h8v12h-8zM20 30.500h8v12h-8zM5.500 20h12v8h-12zM30.500 20h12v8h-12z"/><circle class="clB" cx="24" cy="24" r="8"/>',
+flame:'<path class="clR" d="M25 4q2 9 9 15 5 6 3 13-3 11-13 11T11 32q-2-8 5-14 1 5 4 6 0-11 5-20z"/><path class="clA" d="M24 26q6 5 5 10-1 5-5 5t-5-5q0-4 5-10z"/>',
+mem:'<path class="clA" d="M12 5h24v38L24 33 12 43z"/>'};
+const clIc=k=>clS(CLI[k]||'');
+const CL_SKIN=['#f6d3b3','#eab88f','#cf9264','#a86b43','#7d4b2e','#573420'],CL_HAIR=['#2a211c','#5a3a22','#8f5a2b','#d6a044','#c4562f','#efcd86','#3b4f8f'],CL_SHIRT=['#ff6f59','#2bb3a3','#f4b63f','#7b8fe0','#e0709f','#6fb35f','#ff9166'];
+const CL_H=[0,66,76,85,93,100,107,113,119,125,131,138,145,153,161,168,173,176,178];
+/* hair: a layer behind the head and one in front. r is the size of the head, and 0,0 is its middle */
+const CL_DO=[r=>['',`<path d="M${-r-1} ${r*.05}A${r+1} ${r+1} 0 0 1 ${r+1} ${r*.05}Q${r*.8} ${-r*.5} ${r*.1} ${-r*.42}Q${-r*.7} ${-r*.45} ${-r-1} ${r*.05}z"/>`],
+ r=>['',[195,220,245,270,295,320,345].map(a=>`<circle cx="${(Math.cos(a*Math.PI/180)*r*.92).toFixed(1)}" cy="${(Math.sin(a*Math.PI/180)*r*.92).toFixed(1)}" r="${(r*.36).toFixed(1)}"/>`).join('')],
+ r=>[`<path d="M${-r*1.16} ${r*.75}V${-r*.1}A${r*1.16} ${r*1.16} 0 0 1 ${r*1.16} ${-r*.1}V${r*.75}q${-r*.3} ${r*.2} ${-r*.5} 0H${-r*.66}q${-r*.2} ${r*.2} ${-r*.5} 0z"/>`,`<path d="M${-r-1} ${-r*.05}A${r+1} ${r+1} 0 0 1 ${r+1} ${-r*.05}L${r*.7} ${-r*.3}H${-r*.7}z"/>`],
+ r=>[`<path d="M${r*.5} ${-r*.9}q${r*1.3} ${-r*.2} ${r*1.05} ${r*1.7}q${-r*.6} ${-r*.1} ${-r*.75} ${-r*1.1}z"/>`,`<path d="M${-r-1} 0A${r+1} ${r+1} 0 0 1 ${r+1} 0Q${r*.6} ${-r*.62} ${-r*.1} ${-r*.55}Q${-r*.8} ${-r*.5} ${-r-1} 0z"/>`],
+ r=>[`<circle cx="0" cy="${-r*.42}" r="${r*1.38}"/>`,`<path d="M${-r*.94} ${-r*.3}Q0 ${-r*1.25} ${r*.94} ${-r*.3}Q0 ${-r*.72} ${-r*.94} ${-r*.3}z"/>`],
+ r=>['',`<path d="M${-r-1} ${r*.05}L${-r*1.2} ${-r*.7}L${-r*.72} ${-r*.75}L${-r*.62} ${-r*1.4}L${-r*.12} ${-r*.98}L${r*.25} ${-r*1.5}L${r*.52} ${-r*.92}L${r*1.12} ${-r*1.1}L${r+1} ${r*.05}Q${r*.6} ${-r*.5} 0 ${-r*.45}Q${-r*.6} ${-r*.5} ${-r-1} ${r*.05}z"/>`],
+ r=>[`<circle cx="${-r*.78}" cy="${-r*.95}" r="${r*.46}"/><circle cx="${r*.78}" cy="${-r*.95}" r="${r*.46}"/>`,`<path d="M${-r-1} 0A${r+1} ${r+1} 0 0 1 ${r+1} 0Q${r*.5} ${-r*.35} 0 ${-r*.75}Q${-r*.5} ${-r*.35} ${-r-1} 0z"/>`],
+ r=>[`<path d="M${-r*1.14} 0A${r*1.14} ${r*1.14} 0 0 1 ${r*1.14} 0Q${r*1.35} ${r*1.2} ${r*1.05} ${r*2.1}H${-r*1.05}Q${-r*1.35} ${r*1.2} ${-r*1.14} 0z"/>`,`<path d="M${-r-1} ${r*.1}A${r+1} ${r+1} 0 0 1 ${r+1} ${r*.1}Q${r*.75} ${-r*.5} ${r*.1} ${-r*.8}Q${-r*.75} ${-r*.5} ${-r-1} ${r*.1}z"/>`]];
+/* one person, feet at 0,0. The same face grows up */
+function clBody(age,L,o={}){const mood=o.mood??60,sk=CL_SKIN[L.skin],hc=CL_HAIR[L.hc],r=17+age*.16,H=CL_H[age],hy=-(H-r),sw=9+age*.62,hw=7.500+age*.36,sy=hy+r*.93,leg=(H-2*r)*(age<4?.36:.47),hp=-leg,lw=6.500+age*.3,aw=5.500+age*.27,ink='#1f1d1a',shirt=o.team?'#2bb3a3':o.hoodie?'#5b6173':CL_SHIRT[(L.sh+(age>>1))%CL_SHIRT.length],pant=age<3?'#fff4e0':['#3f5f8a','#54483c','#2f3340'][(L.sh+age)%3];
+  const hd=CL_DO[o.bad?5:L.hair](r),armY=hp-1,hx=sw+3+age*.12,up=o.cheer?-1:1,arm=x=>{const a=`M${x*(sw-aw*.42)} ${sy+aw*.62}`,h=o.cheer?`Q${x*(sw+9)} ${sy-4} ${x*(sw+7)} ${hy-r*.2}`:`Q${x*(hx+3)} ${(sy+armY)/2} ${x*hx} ${armY}`;return`<path d="${a}${h}" fill="none" stroke="${ink}" stroke-width="${aw+4.400}" stroke-linecap="round"/><path d="${a}${h}" fill="none" stroke="${sk}" stroke-width="${aw}" stroke-linecap="round"/><path d="${a}${h}" fill="none" stroke="${shirt}" stroke-width="${aw}" stroke-linecap="round" pathLength="100" stroke-dasharray="${o.hoodie?82:44} 200"/>`};
+  const m=mood>66?`M${-r*.3} ${r*.38}Q0 ${r*.75} ${r*.3} ${r*.38}z`:mood>38?`M${-r*.24} ${r*.46}Q0 ${r*.58} ${r*.24} ${r*.46}`:`M${-r*.26} ${r*.56}Q0 ${r*.34} ${r*.26} ${r*.56}`,br=mood<38?r*.09:0;
+  return`<g class="clbr"><g stroke="${ink}" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round">
+   ${[-1,1].map(x=>{const lx=x*(hw-lw/2);return`<path fill="${pant}" d="M${lx-lw/2} ${hp-3}h${lw}V-5h${-lw}z"/><path fill="${o.shoes||'#fff4e0'}" d="M${lx-lw/2-(x<0?4:1)} 0q-1-7 4-7h${lw-2}q5 0 4 7z"/>`}).join('')}
+   <g fill="${hc}" transform="translate(0 ${hy})">${hd[0]}</g>${arm(-1)}${arm(1)}
+   <path fill="${shirt}" d="M${-sw} ${sy+8}Q${-sw} ${sy} ${-sw+8} ${sy}H${sw-8}Q${sw} ${sy} ${sw} ${sy+8}L${hw+1.500} ${hp+2}H${-hw-1.500}z"/>
+   ${o.team?`<text x="0" y="${(sy+hp)/2+6}" text-anchor="middle" fill="#fff4e0" stroke="none" style="font:700 ${10+age*.5}px var(--disp)">7</text>`:o.apron?`<path fill="#fff4e0" d="M${-hw*.75} ${sy+9}h${hw*1.500}l2 ${leg*.55-sy+hp-9}h${-hw*1.500-4}z"/>`:o.hoodie?`<path fill="none" d="M-3 ${sy+2}v9M3 ${sy+2}v9"/>`:o.gown?`<path fill="#2f3f6b" d="M${-sw-2} ${sy+7}Q${-sw} ${sy} 0 ${sy}T${sw+2} ${sy+7}L${sw+4} ${hp*.36}H${-sw-4}z"/><path fill="none" stroke="#f4b63f" d="M-5 ${sy+2}l1 30M5 ${sy+2}l-1 30"/>`:age%3===1?`<path fill="none" stroke="#fff4e0" stroke-width="3" d="M${-sw+2} ${sy+15+age*.4}H${sw-2}"/>`:''}
+   <g transform="translate(0 ${hy})"><circle fill="${sk}" cx="${-r}" cy="${r*.12}" r="${r*.2}"/><circle fill="${sk}" cx="${r}" cy="${r*.12}" r="${r*.2}"/><circle fill="${sk}" r="${r}"/>${age<9?`<g fill="#ff6f59" stroke="none" opacity=".34"><circle cx="${-r*.55}" cy="${r*.38}" r="${r*.17}"/><circle cx="${r*.55}" cy="${r*.38}" r="${r*.17}"/></g>`:''}
+    <g class="clbk" fill="${ink}" stroke="none">${L.skin>2?`<g fill="#fff4e0"><circle cx="${-r*.36}" cy="${r*.08}" r="${r*.2}"/><circle cx="${r*.36}" cy="${r*.08}" r="${r*.2}"/></g>`:''}<circle cx="${-r*.36}" cy="${r*.08}" r="${r*.115+.4}"/><circle cx="${r*.36}" cy="${r*.08}" r="${r*.115+.4}"/></g><path fill="none" stroke-width="1.900" d="M${-r*.52} ${-r*.17+br*.6}Q${-r*.36} ${-r*.27} ${-r*.2} ${-r*.18-br}M${r*.52} ${-r*.17+br*.6}Q${r*.36} ${-r*.27} ${r*.2} ${-r*.18-br}"/><path fill="${mood>66?'#7a2f27':'none'}" stroke-width="2" d="${m}"/>
+    <g fill="${hc}">${hd[1]}</g>${o.glasses?`<g fill="rgb(255 255 255/.3)" stroke-width="1.900"><circle cx="${-r*.37}" cy="${r*.08}" r="${r*.29}"/><circle cx="${r*.37}" cy="${r*.08}" r="${r*.29}"/><path d="M${-r*.09} ${r*.05}h${r*.18}"/></g>`:''}
+    ${o.gown?`<path fill="#2f3f6b" d="M${-r*.8} ${-r*.62}v${-r*.42}h${r*1.600}v${r*.42}Q0 ${-r*.9} ${-r*.8} ${-r*.62}zM${-r*1.350} ${-r*1.020}L0 ${-r*1.500}L${r*1.350} ${-r*1.020}L0 ${-r*.62}z"/><path fill="none" stroke="#f4b63f" d="M0 ${-r*1.050}L${r*1.050} ${-r*.85}V${-r*.2}"/>`:''}${o.plaster?`<rect fill="#fff4e0" stroke-width="1.400" x="${r*.12}" y="${-r*.52}" width="${r*.5}" height="${r*.2}" rx="2" transform="rotate(-16)"/>`:''}</g></g></g>`}
+const clBaby=L=>`<g class="clbr" stroke="#1f1d1a" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 -52)"><circle fill="${CL_SKIN[L.skin]}" cx="-17" cy="3" r="3.500"/><circle fill="${CL_SKIN[L.skin]}" cx="17" cy="3" r="3.500"/><circle fill="${CL_SKIN[L.skin]}" r="17"/><g class="clbk" fill="#1f1d1a" stroke="none">${L.skin>2?'<g fill="#fff4e0"><circle cx="-6" cy="2" r="3.700"/><circle cx="6" cy="2" r="3.700"/></g>':''}<circle cx="-6" cy="2" r="2.300"/><circle cx="6" cy="2" r="2.300"/></g><path fill="none" d="M-4 9q4 3 8 0"/><path fill="none" stroke="${CL_HAIR[L.hc]}" stroke-width="3.400" d="M0 -17q-5-7 1-10q6 1 2 6"/></g><path fill="#fff4e0" d="M-28 -4q0-32 28-32t28 32z"/></g><g stroke="#1f1d1a" stroke-width="2.200" stroke-linejoin="round"><path fill="#b9783f" d="M-52 -46h7V0h-7zM45 -46h7V0h-7zM-45 -9h90v5h-90zM-45 -35h90v5h-90z"/><path fill="#c98a4e" d="M-36 -30h5v21h-5zM-22 -30h5v21h-5zM-8 -30h5v21h-5zM6 -30h5v21H6zM20 -30h5v21h-5zM33 -30h5v21h-5z"/></g>`;
+const clOpts=S=>{const a=S.age,f=S.f;return{mood:S.st.joy,bad:f.badhair&&a<6,team:f.team&&a>7&&a<14,hoodie:(f.hoodie||S.heat>32)&&a>12&&a<18,apron:f.bakery&&a>13&&a<18,glasses:S.st.iq>=66&&a>6,gown:a>=18,plaster:S.st.hp<34,shoes:S.cash>400&&a>9?'#ff6f59':''}};
+/* the room you grow up in. H is how tall it is; it is always 400 wide, with the floor near the bottom */
+function clRoom(S,H,VW=400){const F=H-26,a=S.age,f=S.f,c=S.cls,P=[],pop=(k,s)=>P.push(`<g class="clpr" data-k="${k}">${s}</g>`),st='stroke="#1f1d1a" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"',up=y=>F-y,top=Math.max(8,up(214)),wh=Math.min(120,up(94)-top);
+  let sd=S.id%9973+7;const rr0=()=>(sd=sd*16807%2147483647)/2147483647;let sky='',x=22;while(x<140){const w=12+rr0()*13,h=wh*(.25+rr0()*.5);sky+=`<rect class="clbd" x="${x.toFixed(1)}" y="${(top+wh-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>`;for(let y=top+wh-h+5;y<top+wh-5;y+=8)for(let q=x+3;q<x+w-4;q+=6)if(rr0()<.42)sky+=`<rect class="clwi" x="${q.toFixed(1)}" y="${y.toFixed(1)}" width="2.600" height="4"/>`;x+=w+1.500}
+  const win=`<clipPath id="clwc"><rect x="22" y="${top}" width="118" height="${wh}"/></clipPath><g clip-path="url(#clwc)"><rect class="clsk" x="20" y="${top}" width="122" height="${wh}"/><circle class="clsn" cx="${40+a*4.400}" cy="${top+wh*(.62-Math.sin(a/18*Math.PI)*.42)}" r="11"/>${sky}</g><path fill="none" stroke="#1f1d1a" stroke-width="3" d="M22 ${top}h118v${wh}H22zM81 ${top}v${wh}M22 ${top+wh*.45}h118"/><path class="cltr" ${st} d="M15 ${top+wh}h132v7H15z"/>${c===2?`<path fill="#ad4e37" ${st} d="M12 ${top-6}h30q0 ${wh*.6} -24 ${wh+4}h-6zM150 ${top-6}h-30q0 ${wh*.6} 24 ${wh+4}h6z"/>`:''}`;
+  // a pencil mark on the door frame for every birthday
+  let marks='';for(let i=1;i<=Math.min(a,18);i++)marks+=`<path class="${i===a?'clnew':''}" d="M326 ${up(CL_H[i])}h${i%5===0||i===a?17:11}"/>${i===a||i%5===0&&a-i>1?`<text x="346" y="${up(CL_H[i])+4}">${i}</text>`:''}`;
+  const door=`<path class="cldr" ${st} d="M344 ${F}V${up(212)}h72V${F}z"/><path class="cltr" ${st} d="M322 ${F}V${up(228)}h94v16h-78V${F}z"/><circle fill="#f4b63f" ${st} cx="358" cy="${up(92)}" r="4.500"/><g class="clmk">${marks}</g>`;
+  const poster=a>4?`<g transform="translate(160 ${up(236)}) rotate(-2.500)"><rect class="clpo" ${st} width="54" height="62" rx="2"/><svg x="7" y="9" width="40" height="40" viewBox="0 0 48 48" class="cli0">${CLI[S.asp]}</svg>${[0,1,2].map(i=>`<circle cx="${17+i*10}" cy="55" r="3" fill="${i<S.steps?'#ff6f59':'none'}" stroke="#1f1d1a" stroke-width="1.500"/>`).join('')}</g>`:'';
+  const bed=a===0?'':a<4?`<path fill="#c98a4e" ${st} d="M8 ${up(42)}h8v42H8zM104 ${up(34)}h8v34h-8zM16 ${up(17)}h88v9H16z"/><path fill="#fff4e0" ${st} d="M17 ${up(30)}h86v13H17z"/><path fill="#ff9166" ${st} d="M46 ${up(32)}h58v16H46z"/>`:`<path fill="#8c5a33" ${st} d="M4 ${up(66)}h9v66H4zM138 ${up(44)}h9v44h-9zM13 ${up(20)}h125v10H13z"/><path fill="#fff4e0" ${st} d="M14 ${up(38)}h123v18H14z"/><rect fill="#fff4e0" ${st} x="17" y="${up(49)}" width="34" height="14" rx="6"/><path fill="${CL_SHIRT[(S.look.sh+2)%7]}" ${st} d="M55 ${up(43)}h83v25H55z"/>`;
+  if(f.wall)pop('wall',`<path fill="none" stroke="#ff6f59" stroke-width="3.400" stroke-linecap="round" d="M232 ${up(66)}q8-22 16 0t16 0 14-6"/><path fill="none" stroke="#7b8fe0" stroke-width="3.400" stroke-linecap="round" d="M238 ${up(46)}a7 7 0 1 0 .1 0M262 ${up(48)}l14 14M276 ${up(48)}l-14 14"/>`);if(f.pea)pop('pea',`<circle fill="#7cc46a" stroke="#1f1d1a" stroke-width="1.600" cx="292" cy="5" r="4"/>`);
+  // the shelf fills up with what you did
+  const sh=[];if(S.steps>0)sh.push(['step','<svg x="0" y="-30" width="30" height="30" viewBox="0 0 48 48" class="cli0">'+CLI.record+'</svg>',30]);if(S.steps>1)sh.push(['step2','<svg x="0" y="-30" width="28" height="30" viewBox="0 0 48 48" class="cli0">'+CLI.star+'</svg>',28]);if(f.chess)sh.push(['chess','<path fill="#fff4e0" d="M2 0h14l-2-5q-3-3-2-9 4-2 2-6-5-6-10 0-2 4 2 6 1 6-2 9z"/>',18]);if(f.boat)sh.push(['boat','<path fill="#ff6f59" d="M0 -8h28l-5 8H6zM13 -8v-18l11 14z"/>',30]);if(f.viral)sh.push(['viral','<path fill="#e0709f" d="M2 0h18v-9H2zM5 -9h12v-7H5zM11 -16v-6"/>',22]);if(S.st.iq>62)sh.push(['books','<path fill="#7b8fe0" d="M0 0v-20h6V0zM12 0l3-18 6 1-3 17z"/><path fill="#6fb35f" d="M6 0v-16h6V0z"/>',22]);if(f.lead)sh.push(['lead','<path fill="#f4b63f" d="M2 -20h18v9q0 9-9 9T2 -11z"/><path fill="none" d="M7 -8q4 4 8 0"/>',22]);
+  let sx=232,shelf='';if(sh.length){let g='';for(const[k,s,w]of sh){if(sx+w>314)break;g+=`<g class="clpr" data-k="${k}"><g transform="translate(${sx} ${up(134)})" ${st}>${s}</g></g>`;sx+=w+3}shelf=`<path class="cltr" ${st} d="M228 ${up(134)}h88v6h-88z"/>${g}`}
+  if(f.piano)pop('piano',`<g ${st}><path fill="#5a3a22" d="M224 ${up(74)}h92v74h-8v-34h-76v34h-8z"/><path fill="#fff4e0" d="M228 ${up(44)}h84v8h-84z"/><path fill="none" stroke-width="2.600" d="M238 ${up(44)}v5M249 ${up(44)}v5M260 ${up(44)}v5M271 ${up(44)}v5M282 ${up(44)}v5M293 ${up(44)}v5M304 ${up(44)}v5"/></g>`);
+  else if(f.drums)pop('drums',`<g ${st}><circle fill="#fff4e0" cx="276" cy="${up(24)}" r="22"/><circle fill="#ff6f59" cx="276" cy="${up(24)}" r="16"/><path fill="#ff6f59" d="M244 ${up(60)}h26v15h-26zM282 ${up(60)}h26v15h-26z"/><path fill="none" d="M236 ${up(78)}l22 4M247 ${up(80)}v80"/></g>`);
+  else if(a>6&&a<18)pop('desk',`<g ${st}><path fill="#c98a4e" d="M232 ${up(50)}h84v8h-84zM238 ${up(42)}h7v42h-7zM303 ${up(42)}h7v42h-7z"/>${a>10?`<path fill="#2f3340" d="M254 ${up(80)}h36v24h-36zM268 ${up(56)}h8v6h-8z"/><path fill="${S.quirk==='jinx'?'#ff6f59':'#93cdf0'}" stroke="none" d="M258 ${up(76)}h28v16h-28z"/>`:`<path fill="#ff6f59" d="M256 ${up(56)}h26v6h-26z"/><path fill="#fff4e0" d="M260 ${up(61)}h20v5h-20z"/>`}</g>`);
+  if(f.pigeon)pop('pigeon',`<g ${st} stroke-width="1.700" transform="translate(112 ${top+wh}) scale(.86)"><path fill="#8a8f98" d="M-13 -5q2-10 12-10l3-6q5-3 8 2l4 2-4 1q0 13-12 14z"/><circle fill="#ff9166" cx="7" cy="-18" r="1.300"/></g>`);
+  if(clPet(S)){const cat=!f.dog;pop('pet',`<g ${st} transform="translate(${a>4?168:290} ${F+7})">${cat?'<path fill="#3b362f" d="M-14 0q-2-18 12-20 14 2 12 20zM10 -4q12 0 9-14"/><path fill="#3b362f" d="M-13 -20l0-13 7 5h6l7-5 0 13q-3 8-10 8t-10-8z"/><g fill="#f4b63f" stroke="none"><circle cx="-7" cy="-21" r="2"/><circle cx="2" cy="-21" r="2"/></g>':'<path class="cltail" fill="none" stroke="#1f1d1a" stroke-width="7" d="M15 -8q8-4 6-13"/><path fill="#d6a375" d="M-13 0q-3-20 12-22 18 2 16 22z"/><path fill="#d6a375" d="M-14 -28q0-10 11-10t11 10q0 12-11 12t-11-12z"/><path fill="#8c5a33" d="M-14 -34q-8 2-6 13 6 1 8-7zM8 -34q8 2 6 13-6 1-8-7z"/><g fill="#1f1d1a" stroke="none"><circle cx="-7" cy="-28" r="1.800"/><circle cx="1" cy="-28" r="1.800"/><path d="M-6 -23h6l-3 4z"/></g>'}</g>`)}
+  if(f.car&&a>15)pop('car',`<g ${st} transform="translate(300 ${up(116)})"><path fill="none" d="M0 -14v8"/><circle fill="#c9c2b2" cy="0" r="6"/><path fill="#f4b63f" d="M-3 6h6v14h-6z"/></g>`);
+  const body=a===0?clBaby(S.look):clBody(a,S.look,clOpts(S));
+  return`<svg viewBox="${200-VW/2} 0 ${VW} ${H}" class="clrm k${c}" aria-hidden="true"><rect class="clwl" x="-300" width="1000" height="${F}"/>${c===1?Array.from({length:22},(_,i)=>`<path class="clst1" d="M${i*42-240} 0V${F}"/>`).join(''):c===0?`<g class="clbrk">${[[250,40],[268,49],[254,58],[8,30],[24,39],[176,18]].map(([x,y])=>`<path d="M${x} ${y}h15v7h-15z"/>`).join('')}</g>`:`<path class="clst1" d="M-300 ${up(70)}h1000" stroke-width="3"/>`}<path class="cltr" d="M-300 ${F-9}h1000v9h-1000z"/><rect class="clfl" x="-300" y="${F}" width="1000" height="30"/><path class="clfl2" d="M-300 ${F+12}h1000M60 ${F}v12M170 ${F+12}v18M290 ${F}v12M340 ${F+12}v18"/>${win}${door}${poster}${shelf}${bed}${P.join('')}<ellipse class="clrg" cx="205" cy="${F+9}" rx="78" ry="10"/><g transform="translate(205 ${F+7})"><ellipse class="clsd" rx="${26+a}" ry="5"/><g class="clp">${body}</g></g></svg>`}
+
+/* ---------- CITY LIFE: MOTION ---------- */
+/* a handful of springs driving one drawing */
+function clSpring(st,K,draw){const tg={...st},v={};for(const n in st)v[n]=0;let raf=0,last=0,dead=false,wait=[];
+  const f=t=>{if(dead){raf=0;return}const dt=Math.min(.03,(t-last)/1000||.016);last=t;let on=false;for(let q=0;q<2;q++)for(const n in tg){const[a,b]=K[n],d=dt/2;v[n]+=((tg[n]-st[n])*a-v[n]*b)*d;st[n]+=v[n]*d}for(const n in tg){const e=n==='s'?.003:.3;if(Math.abs(tg[n]-st[n])>e||Math.abs(v[n])>e*12)on=true}if(!on)Object.assign(st,tg);draw(st);if(on)raf=requestAnimationFrame(f);else{raf=0;const w=wait;wait=[];w.forEach(r=>r())}};
+  const o={st,tg,v,go(){if(RM){Object.assign(st,tg);draw(st);return}if(!raf&&!dead){last=performance.now();raf=requestAnimationFrame(f)}},to(p,now){Object.assign(tg,p);if(now){for(const n in p){st[n]=p[n];v[n]=0}if(!raf)draw(st)}else o.go();return o},rest:()=>RM||!raf?Promise.resolve():new Promise(r=>wait.push(r)),stop(){dead=true;cancelAnimationFrame(raf)}};draw(st);return o}
+/* the big card. Swipe it one way or the other and it turns over; swipe again and it flies away. Your finger can start anywhere on the screen */
+function clCard(stage,front,{pick,done,lean,back,from}){const el=document.createElement('div');el.className='clc';el.innerHTML=`<i class="clsh"></i><div class="cli"><div class="clf">${front}</div><div class="clb">${back||''}</div></div>`;stage.appendChild(el);
+  const inn=el.querySelector('.cli'),bk=el.querySelector('.clb'),sh=el.querySelector('.clsh'),W=stage.clientWidth,ss=[...el.querySelectorAll('.clsp')],ob=[...el.querySelectorAll('[data-o]')];let ph=back?'back':'front',busy=true,dir=1,side='',tick=false,dead=false;
+  const draw=s=>{inn.style.transform=`translate3d(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px,0) rotateZ(${s.r.toFixed(2)}deg) rotateY(${s.f.toFixed(2)}deg) scale(${s.s.toFixed(3)})`;const c=Math.max(.16,Math.abs(Math.cos(s.f*.01745)));sh.style.transform=`translate3d(${s.x.toFixed(1)}px,${(s.y*.5+12).toFixed(1)}px,0) rotateZ(${s.r.toFixed(2)}deg) scale(${(s.s*c*.97).toFixed(3)},${(s.s*.97).toFixed(3)})`};
+  const fit=f=>{const t=f.querySelector('.cltx');if(!t)return;let z=parseFloat(getComputedStyle(t).fontSize);while(z>14&&(f.scrollHeight>f.clientHeight+1||t.scrollHeight>t.clientHeight+1))t.style.fontSize=(z-=1)+'px'};[...inn.children].forEach(fit);
+  const sp=clSpring(from||{x:0,y:stage.clientHeight*.9,r:-5,f:back?180:0,s:.8},{x:[230,23],y:[230,23],r:[200,17],f:[125,15.500],s:[260,21]},draw);sp.to({x:0,y:0,r:0,s:1,f:back?180:0});setTimeout(()=>busy=false,RM?0:190);
+  const show=dx=>{const n=dx>22?'r':dx<-22?'l':'',a=Math.min(1,Math.max(0,(Math.abs(dx)-18)/62));ss.forEach(s=>{const on=s.dataset.s===n;s.style.opacity=on?a:0;s.style.transform=`rotate(${s.dataset.s==='l'?-5:5}deg) scale(${on?.7+a*.3:.7})`});ob.forEach(b=>{b.classList.toggle('on',b.dataset.o===n);b.classList.toggle('off',!!n&&b.dataset.o!==n)});if(n!==side){side=n;lean&&lean(n)}};
+  const turn=(html,d,vx=0)=>{ph='back';busy=true;dir=d;bk.innerHTML=html;fit(bk);el.classList.add('clturned');show(0);sp.v.x+=vx*.25;sp.v.y-=RM?0:620;sp.v.s+=1.300;sp.to({x:0,y:0,r:0,s:1,f:d*180});buzz('ok');setTimeout(()=>{busy=false;el.classList.add('clready')},RM?0:430)};
+  const fly=(d,vx=0)=>{if(ph!=='back'||dead)return;dead=true;busy=true;buzz('tap');sp.v.x+=vx*.6+d*500;sp.tg.f=sp.tg.f;sp.to({x:d*(W*1.25),y:40,r:d*24});const bye=()=>{sp.stop();el.remove()};RM?bye():setTimeout(bye,330);done()};
+  const choose=(n,vx=0)=>{if(ph!=='front'||busy)return;const h=pick(n);if(h)turn(h,n==='r'?1:-1,vx)};
+  return{el,sp,get ph(){return ph},get busy(){return busy},choose,turn,fly,
+   down(e){if(busy||dead)return;const x0=e.clientX,y0=e.clientY,t0=performance.now(),b=e.target.closest&&e.target.closest('[data-o]');let lx=x0,lt=t0,vx=0,moved=false;tick=false;const base=sp.st.x;
+    follow(e,{move:(x,y)=>{if(busy||dead)return;const t=performance.now(),dt=Math.max(6,t-lt)/1000;vx=vx*.55+(x-lx)/dt*.45;lx=x;lt=t;const dx=x-x0,dy=y-y0;if(Math.hypot(dx,dy)>8)moved=true;if(!moved)return;const X=base*0+dx,f0=ph==='back'?dir*180:0;sp.to({x:X,y:Math.max(-26,Math.min(26,dy*.22)),r:dx/19,f:f0+Math.max(-16,Math.min(16,dx*.065))},true);if(ph==='front')show(dx);const over=Math.abs(dx)>84;if(over!==tick){tick=over;if(over)buzz('tap')}},
+     end:(x,y,off)=>{if(busy||dead)return;const dx=x-x0,t=performance.now(),v=t-lt>90?0:vx,go=!off&&moved&&(Math.abs(dx)>84||Math.abs(v)>520&&Math.abs(dx)>24&&Math.sign(v)===Math.sign(dx)),tap=!off&&!moved&&t-t0<600;
+      if(ph==='front'){if(go)return choose(dx>0?'r':'l',v);if(tap&&b)return choose(b.dataset.o,b.dataset.o==='r'?1500:-1500);show(0);sp.to({x:0,y:0,r:0,f:0})}
+      else if(go||tap)fly(go?Math.sign(dx):dir,v);else sp.to({x:0,y:0,r:0,f:dir*180})}})},
+   kill(){dead=true;sp.stop();el.remove()}}}
+
+/* ---------- CITY LIFE: THE GAME ---------- */
+function CityLife(){const R=document.documentElement;R.classList.add('clon');let S=LS.get('g_city',null),card=null,gone=false,held=false,rz=null;
+  const past=LS.get('cl_past',[]),shelf=()=>LS.get('cl_shelf',[]),save=()=>LS.set('g_city',S),wait=ms=>nap(RM?0:ms),size=()=>R.style.setProperty('--clt',Math.round(topb.getBoundingClientRect().height)+'px');
+  cleanup=()=>{gone=true;letGo();clearCards();card&&card.kill();R.classList.remove('clon');R.style.removeProperty('--clt');removeEventListener('resize',rz)};
+
+  /* ----- the first screen ----- */
+  function title(){R.classList.remove('clon');setTop('City Life',null);const L=shelf(),look={skin:rand(6),hair:rand(8),hc:rand(6),sh:rand(7)};let name=clP(CL_NAMES.you),own=false;
+    app.innerHTML=`<div class="clti"><h2>City Life</h2><p>You're dealt a hand. How you play it is up to you.</p><div class="clfam" id="clfam"></div>
+     <div class="clnm"><input id="clname" maxlength="14" aria-label="Your name" autocomplete="off" autocapitalize="words" spellcheck="false" value="${name}"><button class="btn alt" id="clsh">Someone else</button></div><button class="btn" id="clgo">Be born</button>
+     <p class="clearly">Early version: from birth to 18. Careers, crime and the rest come next.</p>${L.length?`<h3>Your yearbooks</h3><div class="clshelf">${L.map((b,i)=>`<button data-y="${i}">${clHead(b,64)}<b>${esc(b.name)}</b><small>${esc(b.sup)}</small></button>`).join('')}</div>`:''}</div>`;
+    const draw=()=>{$('#clfam').innerHTML=`<svg viewBox="0 0 400 200" aria-hidden="true"><ellipse class="clsd" cx="200" cy="190" rx="180" ry="7"/><g transform="translate(66 188)">${clBaby(look)}</g><g transform="translate(166 188)">${clBody(6,look,{mood:80})}</g><g transform="translate(250 188)">${clBody(12,look,{mood:50})}</g><g transform="translate(338 188)">${clBody(18,look,{mood:80,gown:true})}</g></svg>`};draw();
+    $('#clname').oninput=e=>{own=true;name=e.target.value};$('#clsh').onclick=()=>{look.skin=rand(6);look.hair=rand(8);look.hc=rand(6);look.sh=rand(7);if(!own){name=clP(CL_NAMES.you.filter(n=>n!==name));$('#clname').value=name}draw();document.querySelectorAll('#clfam g>.clbr').forEach((g,i)=>anim(g,{transform:['scale(.86,.7)','none']},{duration:SPR.pop.d,easing:SPR.pop.e,delay:i*40,fill:'backwards'}))};
+    $('#clgo').onclick=()=>{name=name.trim()||clP(CL_NAMES.you);document.activeElement&&document.activeElement.blur();opening({name,look})};
+    app.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>yearbook(L[+b.dataset.y],true));window.scrollTo(0,0)}
+
+  /* ----- the opening deal: pull up on the deck and your cards come out of it ----- */
+  async function opening(o){R.classList.add('clon');setTop('City Life',null);size();const BK={t:['#4cc0b2','#e9fffb'],a:['#f4b63f','#fff7e2'],q:['#ff8a70','#fff0ea']};
+    app.innerHTML=`<div class="clw clop"><div class="clhd"><h2 id="clh1"></h2><p id="clh2"></p></div><div class="clgr" id="clgr"></div><div class="clkp" id="clkp"></div><div class="cldkw" id="cldkw"></div></div>`;const gr=$('#clgr'),dw=$('#cldkw'),kp=$('#clkp');
+    const step=async(kind,head,sub,all,keep,n,face,ic)=>{swap($('#clh1'),head);swap($('#clh2'),sub);const[b,f]=BK[kind],back=cardB(b,f,clIc(ic)),ids=shuffle(Object.keys(all)).slice(0,n);gr.innerHTML='';gr.className='clgr n'+n;dw.innerHTML=deckHTML(back,5)+'<b>Pull up to deal</b>';const dk=dw.querySelector('.dk');dk.classList.add('live');anim(dw,[{transform:'translateY(130px)'},{transform:'none'}],{duration:SPR.pop.d,easing:SPR.pop.e});
+      await new Promise(res=>{let out=0,over=false;const deal=()=>{if(out>=n)return;const i=out++,id=ids[i],c=document.createElement('button');c.className='cldc';c.dataset.id=id;c.dataset.quiet=1;c.setAttribute('aria-label',all[id][0]+'. '+all[id][1]);c.innerHTML=`<div class="cldi"><div class="cldb">${back}</div><div class="cldf">${face(id)}</div></div>`;gr.appendChild(c);const a=dk.getBoundingClientRect(),z=c.getBoundingClientRect(),dx=a.left+a.width/2-z.left-z.width/2,dy=a.top+a.height/2-z.top-z.height/2;buzz('tap');
+          anim(c.firstChild,[{transform:`translate(${dx}px,${dy}px) rotateZ(${rand(20)-10}deg) rotateY(-180deg) scale(${(a.width/z.width).toFixed(2)})`},{transform:'translate(0,0) rotateZ(0deg) rotateY(0deg) scale(1)'}],{duration:SPR.glide.d+260,easing:SPR.glide.e,fill:'backwards'});if(out>=n&&!over){over=true;anim(dw,{opacity:[1,0],transform:['none','translateY(90px)']},{duration:240,easing:'ease-in',fill:'forwards'});setTimeout(res,RM?0:520)}};
+        const rest=()=>{const go=()=>{if(gone)return;deal();if(out<n)setTimeout(go,RM?0:95)};go()};dk.onclick=e=>{if(e.detail===0&&!out)rest()};
+        dk.onpointerdown=e=>{if(out||e.button>0)return;e.preventDefault();dk.classList.remove('live');buzz('tap');const y0=e.clientY,top=dk.lastElementChild;follow(e,{move:(x,y)=>{const d=Math.max(0,y0-y);if(!RM)dk.style.transform=`translateY(${-Math.min(22,d*.2)}px)`;while(out<n&&d>24+out*34)deal()},end:()=>{dk.style.transform='';if(out<n)rest()}})}});if(gone)return[];
+      dw.innerHTML=`<button class="btn" id="clkb">Keep ${keep>1?'these '+keep:'this one'}</button>`;dw.getAnimations().forEach(a=>a.cancel());const btn=$('#clkb'),cs=[...gr.children];let sel=[];const mark=()=>{cs.forEach(c=>{const on=sel.includes(c.dataset.id);c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});btn.classList.toggle('wt',sel.length<keep)};mark();anim(btn,[{transform:'translateY(40px)',opacity:0},{transform:'none',opacity:1}],{duration:SPR.snap.d,easing:SPR.snap.e});
+      cs.forEach(c=>{flexOn(c.querySelector('.cldf'));c.onclick=()=>{const id=c.dataset.id;buzz('tap');if(sel.includes(id))sel=sel.filter(x=>x!==id);else{sel.push(id);if(sel.length>keep)sel.shift()}mark()}});
+      await new Promise(res=>btn.onclick=()=>{if(sel.length<keep){shakeEl(gr);buzz('bad');return toast(keep>1?`Pick ${keep-sel.length} more`:'Pick one')}res()});if(gone)return[];buzz('ok');btn.style.visibility='hidden';
+      // the ones you leave behind drop away; the ones you keep fly into your hand
+      for(const c of cs){if(sel.includes(c.dataset.id))continue;anim(c,[{transform:'none',opacity:1},{transform:`translateY(${innerHeight*.6}px) rotate(${rand(40)-20}deg)`,opacity:0}],{duration:360,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'});c.style.pointerEvents='none'}
+      for(const id of sel){const c=cs.find(x=>x.dataset.id===id),m=document.createElement('div');m.className='clmini';m.innerHTML=mini(kind,id);kp.appendChild(m);const a=c.getBoundingClientRect(),z=m.getBoundingClientRect();c.style.visibility='hidden';anim(m,[{transform:`translate(${a.left+a.width/2-z.left-z.width/2}px,${a.top+a.height/2-z.top-z.height/2}px) scale(${(a.width/z.width).toFixed(2)})`},{transform:'none'}],{duration:SPR.glide.d+80,easing:SPR.glide.e,fill:'backwards'});await wait(90)}await wait(430);return sel};
+    const T=await step('t','Your traits','Keep 2. You play these when it counts.',CL_TR,2,5,id=>cardT('#4cc0b2','Trait',CL_TR[id][0],clIc(id),CL_TR[id][1]),'hands');if(gone)return;
+    const A=await step('a','Your dream','Keep 1. It decides what life puts in your way.',CL_AS,1,3,id=>cardT('#f4b63f','Aspiration',CL_AS[id][0],clIc(id),CL_AS[id][1]),'star');if(gone)return;
+    const Q=await step('q','Your quirk','Keep 1. It helps, it hurts, and it never turns off.',CL_QK,1,3,id=>cardT('#ff8a70','Quirk',CL_QK[id][0],clIc(id),CL_QK[id][1]),'clown');if(gone)return;
+    S=CLR.born({...o,traits:T,asp:A[0],quirk:Q[0]});CLR.next(S,past);save();game(true)}
+
+  const KC={t:'#4cc0b2',a:'#f4b63f',q:'#ff8a70'},KN=(k,id)=>k==='t'?CL_TR[id]:k==='a'?CL_AS[id]:CL_QK[id];
+  function mini(k,id){return`<div class="clmc" style="--c:${KC[k]}">${clIc(id)}<b>${KN(k,id)[0]}</b></div>`}
+
+  /* ----- the game screen ----- */
+  function game(fresh){R.classList.add('clon');setTop('City Life',story,'Story');size();
+    app.innerHTML=`<div class="clw" data-noswipe><div class="clms">${Object.entries(CL_ME).map(([k,[n,c]])=>`<div class="clm" data-m="${k}" style="--c:${c}"><span>${n}</span><i><b></b></i><u></u></div>`).join('')}</div>
+     <div class="clsc"><div class="clrw" id="clrw"></div><div class="clag"><b id="clag"></b><span id="clgr2"></span></div><div class="clct"><span id="clcash"></span><span id="clheat" hidden></span></div></div>
+     <div class="clst" id="clst"><div class="clek" id="clek"></div></div><div class="clh" id="clh"></div></div>`;
+    rz=()=>{size();scene();handDraw()};addEventListener('resize',rz);scene();meters(true);handDraw();$('#clag').textContent=S.age;$('#clgr2').textContent=CL_GRADE[S.age];
+    const w=app.querySelector('.clw');w.addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('.clhc,.clmv,.clend'))return;if(card){if(e.pointerType!=='mouse')e.preventDefault();card.down(e)}});
+    app.querySelector('.clst').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b&&e.detail===0&&card)card.choose(b.dataset.o)});
+    onKey=e=>{const k=e.key;if(S.ph==='move'){const b=document.querySelectorAll('.clmv')[+k-1];if(b)b.click();return}if(!card)return;if(card.ph==='front'){if(k==='ArrowLeft')card.choose('l');if(k==='ArrowRight')card.choose('r')}else if(!card.busy&&/^(ArrowLeft|ArrowRight|Enter| )$/.test(k)){e.preventDefault();card.fly(k==='ArrowLeft'?-1:1)}};
+    if(fresh)anim($('#clrw'),{opacity:[0,1]},{duration:300});setTimeout(()=>!gone&&show(),RM?0:fresh?520:260)}
+  let props=null;
+  function scene(){const w=$('#clrw');if(!w)return;const q=w.clientHeight/Math.max(1,w.clientWidth),H=clC(Math.round(400*q),236,460);w.innerHTML=clRoom(S,H,Math.max(400,Math.round(H/Math.max(.2,q))));const ks=[...w.querySelectorAll('.clpr')];if(props)ks.forEach(g=>{if(!props.has(g.dataset.k))anim(g,[{transform:'scale(0)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:SPR.pop.d+120,easing:SPR.pop.e})});props=new Set(ks.map(g=>g.dataset.k))}
+  /* how you take it: a jump, a flinch or a slump */
+  function react(d){const p=app.querySelector('.clp');if(!p||RM)return;const j=(d.joy||0)+(d.rep||0)*.5,h=d.hp||0;if(h<-4)p.animate({transform:[0,-9,8,-6,5,-2,0].map(x=>`translateX(${x}px) rotate(${x*.6}deg)`)},{duration:460,easing:'linear'});else if(j>4)p.animate([{transform:'none'},{transform:'scale(1.07,.9)',offset:.14},{transform:'translateY(-30px) scale(.95,1.06)',offset:.42},{transform:'translateY(0) scale(1.06,.92)',offset:.72},{transform:'none'}],{duration:560,easing:'ease-in-out'});else if(j<-2)p.animate([{transform:'none'},{transform:'scale(1.04,.93) rotate(-2deg)',offset:.4},{transform:'none'}],{duration:760,easing:'ease-in-out'})}
+  function meters(now,d={}){app.querySelectorAll('.clm').forEach(m=>{const k=m.dataset.m,v=S.st[k];m.querySelector('b').style.transform=`scaleX(${(v/100).toFixed(3)})`;m.classList.toggle('cllow',v<18);m.setAttribute('aria-label',`${CL_ME[k][0]} ${Math.round(v)} of 100`);if(!now&&d[k]){const u=document.createElement('em');u.className=d[k]>0?'':'clneg';u.textContent=(d[k]>0?'+':'−')+Math.abs(d[k]);m.appendChild(u);const a=anim(u,[{transform:'translate(-50%,8px) scale(.6)',opacity:0},{transform:'translate(-50%,0) scale(1.1)',opacity:1,offset:.2},{transform:'translate(-50%,-2px) scale(1)',opacity:1,offset:.75},{transform:'translate(-50%,-10px)',opacity:0}],{duration:1500,easing:'ease-out'});a?a.onfinish=()=>u.remove():setTimeout(()=>u.remove(),900);anim(m.querySelector('i'),{transform:['none','scaleY(1.7)','none']},{duration:300})}});
+    const c=$('#clcash'),h=$('#clheat');swap(c,'$'+S.cash.toLocaleString());if(!now&&d.cash)anim(c,{transform:['none','scale(1.22)','none']},{duration:340});const t=Math.round(S.heat);h.hidden=t<1;h.innerHTML=clIc('flame')+'Trouble '+t;if(!now&&d.heat>0)anim(h,{transform:['none','scale(1.2) rotate(-3deg)','none']},{duration:360})}
+  /* while you lean one way, dots show which meters that answer touches. Not which way they go */
+  function lean(n){const big={};if(n&&S.ph==='card'){const o=CLR.sides(S)[n];for(const q of o.win?[o.win,o.lose]:[o])for(const k in CL_ME)big[k]=Math.max(big[k]||0,Math.abs(q[k]||0))}app.querySelectorAll('.clm').forEach(m=>{const v=big[m.dataset.m]||0,u=m.querySelector('u');u.style.transform=`translateX(-50%) scale(${v?(.5+Math.min(1,v/11)*.6).toFixed(2):0})`})}
+
+  /* ----- your hand ----- */
+  function hand(){return[...S.traits.map(t=>({k:'t',id:t.id,rest:t.rest})),{k:'a',id:S.asp},{k:'q',id:S.quirk}]}
+  function handDraw(){const h=$('#clh');if(!h)return;const H=hand(),W=Math.min(h.clientWidth,520),cw=Math.min(100,(W-30)/4);h.style.setProperty('--cw',cw+'px');
+    h.innerHTML=H.map((c,i)=>{const fit=c.k==='t'&&CLR.fits(S,c.id),r=(i-1.500)*3.400;return`<button class="clhc ${fit?'fit':''} ${c.rest?'rest':''}" data-id="${c.id}" data-k="${c.k}" data-r="${r}" data-quiet="1" style="left:${W/2+(h.clientWidth-W)/2+(i-1.500)*(cw+5)-cw/2}px;--r:${r}deg;--y:${Math.abs(i-1.500)*3-2}px" aria-label="${KN(c.k,c.id)[0]}${fit?'. You can play this now':c.rest?'. Resting until next year':''}">${mini(c.k,c.id)}${c.k==='a'?`<i class="clpp">${[0,1,2].map(x=>`<u class="${x<S.steps?'on':''}"></u>`).join('')}</i>`:''}${c.rest?'<em>Next year</em>':fit?'<em class="go">Play</em>':''}</button>`}).join('');
+    h.querySelectorAll('.clhc').forEach(hold)}
+  const bigF=(k,id)=>{const n=KN(k,id),t=S.traits.find(x=>x.id===id&&k==='t'),e=S.cur&&CL_EV.find(x=>x.id===S.cur.id),fit=k==='t'&&CLR.fits(S,id),p=k==='t'?fit?(id==='lucky'?'You win this one.':'“'+CLR.fill(S,e.p[id].t).replace(/[“”]/g,'')+'”'):t&&t.rest?'Resting until next year.':n[1]:k==='a'?`Step ${Math.min(3,S.steps+1)} of 3: ${S.steps<3?CLR.fill(S,n[3][S.steps][2])+(S.age<n[3][S.steps][0]?`, from age ${n[3][S.steps][0]}`:''):'done. All of it.'}`:n[1];return cardT(KC[k],{t:fit?'Pull up to play':'Trait',a:'Aspiration',q:'Quirk'}[k],n[0],clIc(id),p)};
+  /* press a card and it comes up big, bowing with your thumb. Pull a trait up onto the event and let go to play it */
+  function hold(el){const id=el.dataset.id,k=el.dataset.k;el.onclick=e=>{if(e.detail===0){if(k==='t'&&CLR.fits(S,id)&&card&&!card.busy)playTrait(id,el);else toast(KN(k,id)[1],2600)}};
+    el.onpointerdown=e=>{if(held||e.button>0)return;e.preventDefault();e.stopPropagation();held=true;const r=el.getBoundingClientRect(),[cx,cy]=mid(r),w=182,h=254,html=bigF(k,id),c=liveCard(w,h,html,html,{x:cx,y:cy,s:r.width/w,r:+el.dataset.r,f:180}),y0=e.clientY,x0=e.clientX,t0=performance.now(),ty=Math.max(h/2+8,r.top-h/2-8);el.style.opacity='0';buzz('tap');c.stiff({x:[420,32],y:[420,32]});c.to({x:clC(cx,w/2+8,innerWidth-w/2-8),y:ty,s:1,r:0});let on=false,far=false;const st=$('#clst'),can=()=>k==='t'&&CLR.fits(S,id)&&card&&card.ph==='front'&&!card.busy;
+      const home=async()=>{const q=el.isConnected?el:document.querySelector(`.clhc[data-id="${id}"]`);if(q){q.style.opacity='0';const z=q.getBoundingClientRect(),[x,y]=mid(z);c.stiff({x:[260,24],y:[260,24]});c.to({x,y,s:z.width/w,r:+(q.dataset.r||0),k:0});await Promise.race([c.rest(),nap(400)]);q.style.opacity='';c.kill()}else c.fade(140);held=false};
+      follow(e,{move:(x,y)=>{const dx=x-x0,dy=y-y0;if(Math.hypot(dx,dy)>8)far=true;c.to({x:clC(cx+dx,w/2+6,innerWidth-w/2-6),y:Math.max(h*.4,ty+dy*.9),r:clC(dx/12,-14,14),k:clC(dy/90,-1.500,1.500)});const o=dy<-46&&can();if(o!==on){on=o;st&&st.classList.toggle('drop',on);if(on)buzz('ok')}},
+       end:async(x,y,off)=>{st&&st.classList.remove('drop');if(on&&!off&&can()){held=false;playTrait(id,el,c);return}if(!far&&performance.now()-t0<380&&!off)await nap(1500);home()}})}}
+  async function playTrait(id,el,c){const cd=card,r=CLR.play(S,id);save();lean('');const st=$('#clst').getBoundingClientRect(),[x,y]=mid(st);if(!c){const z=el.getBoundingClientRect(),h=bigF('t',id);c=liveCard(182,254,h,h,{x:mid(z)[0],y:mid(z)[1],s:.5,f:180});el.style.opacity='0'}
+    c.stiff({s:[420,26]});c.to({x,y,s:.92,r:-4,k:0});await wait(210);if(gone)return;buzz('ok');c.to({s:.74});anim(cd.el,{transform:['none','scale(.96)','none']},{duration:200});await wait(140);if(gone)return;c.fade(170);cd.turn(backHTML(r),1);after(r)}
+
+  /* ----- one card after another ----- */
+  const oddsT=o=>`<small>${Math.round(o.c*100)}% chance<br>${o.by==='fam'?'Family':CL_ME[o.by][0]} helps</small>`;
+  function frontHTML(){const e=CLR.ev(S.cur.id),o=CLR.sides(S),[n,c]=CL_PL[e.at],t=CLR.fill(S,e.t),L=S.left+(S.moved?0:1),lab=k=>{const x=o[k];return`${x.cut?`<s>${esc(CLR.fill(S,x.t))}</s>`:esc(CLR.fill(S,x.t))}`};
+    return`<div class="clbn" style="--c:${c}"><small>${n}</small>${clIc(e.at)}</div>${S.cur.why?`<p class="clwhy">${clIc('mem')}<span>At ${S.cur.from} you chose “${esc(S.cur.why.replace(/[“”]/g,''))}”</span></p>`:''}<p class="cltx${t.length>104?' lg':t.length<44?' sm':''}">${esc(t)}</p><div class="clos">${['l','r'].map(k=>`<button data-o="${k}" data-quiet="1" class="${k}"><b>${lab(k)}</b>${o[k].odds?oddsT(o[k]):''}${o[k].q?`<em>${esc(CL_QK[o[k].q][0])}</em>`:''}</button>`).join('')}</div>${['l','r'].map(k=>`<div class="clsp ${k}" data-s="${k}">${o[k].cut?'The truth':esc(CLR.fill(S,o[k].t))}</div>`).join('')}`}
+  function backHTML(r){const C=[],d=r.d,nm={fam:S.fam.length>1?'Family':S.fam[0],fr:S.friend,riv:S.rival};for(const k in CL_ME)if(d[k])C.push(`<b style="--c:${CL_ME[k][1]}" class="${d[k]>0?'':'clneg'}">${d[k]>0?'+':'−'}${Math.abs(d[k])} ${CL_ME[k][0]}</b>`);if(d.cash)C.push(`<b style="--c:#8ccf74" class="${d.cash>0?'':'clneg'}">${d.cash>0?'+':'−'}$${Math.abs(d.cash)}</b>`);if(d.heat)C.push(`<b style="--c:#ff9166" class="${d.heat>0?'clneg':''}">${d.heat>0?'+':'−'}${Math.abs(d.heat)} Trouble</b>`);for(const k in nm)if(d[k])C.push(`<b style="--c:#ffd0c0" class="${d[k]>0?'':'clneg'}">${esc(nm[k])} ${d[k]>0?'▲':'▼'}</b>`);
+    const pl=S.cur.id==='move'?(CL_MV.find(m=>m.id===r.mv)||{at:CL_LIKE[S.asp][0]}).at:CLR.ev(S.cur.id).at,col=r.trait?KC.t:r.step?KC.a:CL_PL[pl][1],hint=LS.get('cl_hint',0)<4;return`<div class="clbn2 ${r.trait||r.step?'hl':''}" style="--c:${col}">${r.step?`${clIc(S.asp)}<b>Step ${r.step} of 3</b>`:r.trait?`${clIc(r.trait)}<b>${CL_TR[r.trait][0]}</b>`:`<b>${r.won===true?'It worked':r.won===false?"It didn't work":esc(r.title)}</b>`}</div><p class="cltx ${r.r.length>104?'lg':''}">${esc(r.r)}</p><div class="clcs">${C.join('')}</div>${r.mem?`<p class="clmem">${clIc('mem')}The city will remember this</p>`:hint?'<p class="clmem ht">Swipe or tap to go on</p>':''}`}
+  function after(r){meters(false,r.d);react(r.d);handDraw();scene();if(r.step){confetti&&setTimeout(()=>{try{confetti()}catch(e){}},180);buzz('win')}LS.set('cl_hint',Math.min(9,LS.get('cl_hint',0)+1))}
+  function edges(){const n=Math.min(3,S.left+(S.moved?0:1));$('#clek').innerHTML=Array.from({length:n},(_,i)=>`<i style="--i:${n-i}"></i>`).join('')}
+  function show(){if(gone)return;edges();handDraw();if(S.ph==='move')return moves();if(S.ph==='end')return finish();const st=$('#clst'),res=S.ph==='res';
+    card=clCard(st,res&&S.cur.id==='move'?'':frontHTML(),{back:res?backHTML(S.res):'',lean,pick:n=>{const r=CLR.choose(S,n);save();after(r);return backHTML(r)},done:go})}
+  function go(){if(gone)return;card=null;lean('');const w=CLR.next(S,past);save();if(w==='year')return year();setTimeout(show,RM?0:70)}
+  /* a birthday: the number rolls, you grow, and someone marks the door frame */
+  async function year(){CLR.next(S,past);save();const a=$('#clag'),g=$('#clgr2');edges();buzz('ok');if(!RM)a.animate([{transform:'none',opacity:1},{transform:'translateY(-70%)',opacity:0}],{duration:130,easing:'ease-in',fill:'forwards'}).onfinish=e=>{e.target.cancel();a.textContent=S.age;anim(a,[{transform:'translateY(80%) scale(.7)',opacity:0},{transform:'none',opacity:1}],{duration:SPR.pop.d,easing:SPR.pop.e})};else a.textContent=S.age;swap(g,CL_GRADE[S.age]);meters();
+    const h0=S.age>1?CL_H[S.age-1]/CL_H[S.age]:.7;scene();anim(app.querySelector('.clp'),[{transform:`scale(${h0.toFixed(3)})`},{transform:`scale(${(h0*1.03).toFixed(3)},${(h0*.93).toFixed(3)})`,offset:.22},{transform:'scale(.98,1.05)',offset:.6},{transform:'none'}],{duration:620,easing:'ease-in-out'});anim(app.querySelector('.clnew'),{strokeDashoffset:[20,0]},{duration:280,delay:420,fill:'backwards',easing:'ease-out'});handDraw();await wait(760);show()}
+  function moves(){card=null;const st=$('#clst');st.querySelectorAll('.clmvs').forEach(e=>e.remove());const w=document.createElement('div');w.className='clmvs';w.innerHTML=`<h3>Your move this year</h3><div>${S.mv.map(id=>{const m=CLR.move(S,id),[,c]=CL_PL[m.at];return`<button class="clmv ${m.asp?'asp':''}" data-id="${id}" data-quiet="1" style="--c:${m.asp?KC.a:c}"><i>${clIc(m.asp?S.asp:m.at)}</i><b>${esc(CLR.fill(S,m.t))}</b><small>${m.h}</small>${m.odds?`<u>${Math.round(m.c*100)}%</u>`:''}</button>`}).join('')}</div>`;st.appendChild(w);buzz('tap');
+    const B=[...w.querySelectorAll('.clmv')];B.forEach((b,i)=>{anim(b,[{transform:`translate(${(1-i)*70}px,240px) rotate(${(i-1)*-14}deg) scale(.7)`,opacity:0},{transform:`rotate(${(i-1)*1.500}deg)`,opacity:1}],{duration:SPR.glide.d+60,easing:SPR.glide.e,delay:i*70,fill:'backwards'});
+      b.onclick=async()=>{if(w.dataset.x)return;w.dataset.x=1;const id=b.dataset.id,r=CLR.doMove(S,id);save();buzz('ok');B.forEach(o=>{if(o!==b)anim(o,{transform:['none','translateY(260px) rotate(12deg)'],opacity:[1,0]},{duration:260,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'})});anim(w.firstElementChild,{opacity:[1,0]},{duration:140,fill:'forwards'});
+        const a=b.getBoundingClientRect(),z=st.getBoundingClientRect(),from={x:a.left+a.width/2-z.left-z.width/2,y:a.top+a.height/2-z.top-z.height/2,r:0,f:0,s:clC(a.width/z.width,.3,1)};await wait(120);if(gone)return;w.remove();card=clCard(st,`<div class="clmf" style="--c:${id==='asp'?KC.a:CL_PL[CL_MV.find(m=>m.id===id).at][1]}">${clIc(id==='asp'?S.asp:CL_MV.find(m=>m.id===id).at)}<b>${esc(r.title)}</b></div>`,{pick:()=>'',done:go,from});card.turn(backHTML(r),1);after(r)}})}
+  /* ----- eighteen ----- */
+  function finish(){const b=CLR.book(S),L=shelf().filter(x=>x.id!==b.id);L.unshift(b);LS.set('cl_shelf',L.slice(0,12));LS.set('cl_past',[...new Set([...S.seen,...past])].slice(0,90));LS.set('g_city',null);S=null;buzz('win');yearbook(b)}
+  function yearbook(b,old){gone=false;R.classList.remove('clon');removeEventListener('resize',rz);card=null;setTop('City Life',null);const W=(v,l)=>v>=l[0]?l[1]:v>=l[2]?l[3]:v>=l[4]?l[5]:l[6],T=b.ties,ties=[[T.who.join(' and '),W(T.fam,[95,'Would do anything for you',70,'Close',40,'Loving, and a bit tired','Not speaking much'])],[T.friend,W(T.fr,[55,'Best friends for life',22,'Best friends',2,'Drifting','A stranger now'])],[T.rival,W(T.riv,[45,'A real friend, somehow',12,'A truce',-18,'Your rival','Your sworn enemy'])]];
+    app.innerHTML=`<div class="clyb"><div class="clph">${clHead(b,150)}<div><h2>${esc(b.name)}</h2><p>${esc(b.sup)}</p></div></div><div class="clyh">${[...b.traits.map(id=>mini('t',id)),mini('a',b.asp),mini('q',b.quirk)].join('')}</div>
+     <h3>${CL_AS[b.asp][0]}</h3><ol class="clys">${CL_AS[b.asp][3].map((s,i)=>`<li class="${i<b.steps?'on':''}">${esc(s[2].replace('{F}',T.friend).replace('{R}',T.rival))}</li>`).join('')}</ol>
+     <h3>At 18</h3><div class="clyt">${Object.entries(CL_ME).map(([k,[n,c]])=>`<div style="--c:${c}"><span>${n}</span><i><b style="transform:scaleX(${b.st[k]/100})"></b></i></div>`).join('')}</div><p class="clyc">$${b.cash.toLocaleString()} saved${b.heat>0?` · Trouble ${b.heat}`:' · Clean record'}</p>
+     <h3>Your people</h3><dl class="clyp">${ties.map(([n,w])=>`<div><dt>${esc(n)}</dt><dd>${w}</dd></div>`).join('')}</dl>
+     <h3>The choices that made you</h3><ol class="clyl">${b.log.map(l=>`<li class="${l.k}"><b>${l.a}</b><span>${esc(l.t)}</span></li>`).join('')}</ol>
+     <h3>Doors that opened</h3><p class="clyd">${b.doors.map(d=>`<span>${esc(d)}</span>`).join('')}</p><p class="clearly">Life after 18 isn't built yet. This life is saved here for when it is.</p>
+     <button class="btn" id="clnew">Live another life</button><button class="btn alt" id="clhome">${old?'Back':'All games'}</button></div>`;window.scrollTo(0,0);
+    if(!old&&!RM){[...app.querySelectorAll('.clyb>*')].forEach((e,i)=>anim(e,[{transform:'translateY(26px)',opacity:0},{transform:'none',opacity:1}],{duration:SPR.soft.d,easing:SPR.soft.e,delay:Math.min(i,7)*70,fill:'backwards'}));try{confetti()}catch(e){}}
+    $('#clnew').onclick=title;$('#clhome').onclick=()=>old?title():location.hash=''}
+  /* ----- your story so far ----- */
+  function story(){if(!S)return;const f=S.f,W=(v,a)=>a.find(x=>v>=x[0])[1],P=[[S.fam.join(' and '),W(S.b.fam,[[90,'Would do anything for you'],[65,'Close'],[40,'Loving, and a bit tired'],[-200,'Worried about you']])]];if(S.sib)P.push([S.sib,'Your sibling']);if(f.met)P.push([S.friend,W(S.b.fr,[[55,'Inseparable'],[22,'Best friend'],[2,'Best friend, lately busy'],[-200,'Drifting away']])]);if(f.riv)P.push([S.rival,W(S.b.riv,[[40,'A friend, somehow'],[12,'A truce'],[-16,'Your rival'],[-200,'Your sworn enemy']])]);if(clPet(S))P.push([S.pet,f.dog?'Your dog':'Your cat']);
+    showModal(`<h2>${esc(S.name)}, ${S.age}</h2><dl class="clyp">${P.map(([n,w])=>`<div><dt>${esc(n)}</dt><dd>${w}</dd></div>`).join('')}</dl><h3 class="clh3">${CL_AS[S.asp][0]}</h3><ol class="clys">${CL_AS[S.asp][3].map((s,i)=>`<li class="${i<S.steps?'on':''}">${esc(CLR.fill(S,s[2]))}${S.age<s[0]?` <small>from age ${s[0]}</small>`:''}</li>`).join('')}</ol>${S.log.length?`<h3 class="clh3">So far</h3><ol class="clyl">${S.log.slice().reverse().map(l=>`<li class="${l.k}"><b>${l.a}</b><span>${esc(l.t)}</span></li>`).join('')}</ol>`:''}<button class="btn" data-m="c">Back to your life</button>${holdBtn('q','Hold to give up this life',true)}`,{c:closeModal,q:()=>{closeModal();card&&card.kill();card=null;S=null;LS.set('g_city',null);removeEventListener('resize',rz);title()}})}
+  function clHead(b,w){return`<svg class="clhdp" width="${w}" height="${w}" viewBox="-42 -200 84 84" aria-hidden="true"><rect class="clsk" x="-42" y="-200" width="84" height="84"/><g>${clBody(18,b.look,{mood:b.st.joy,gown:true,glasses:b.st.iq>=66})}</g></svg>`}
+  if(S&&S.v===1&&S.ph)game();else title();
+}
+
 /* ---------- ROUTER (view transitions + skeleton dissolve) ---------- */
 const ROUTES={sudoku:Sudoku,words:WordSearch,wordle:Wordle,ttt:TTT,four:Four,dots:Dots,flight:Flight,pack:Pack,
-  blocks:BlockDrop,raccoon:RaccoonRun,frog:FrogCrossing,pigeon:PigeonFlap,paddle:PaddleBall,drop:NeonDrop,deep:DeepCuts,snake:SubwaySnake,bricks:BrickBreaker,g2048:G2048,memory:Memory,solitaire:Solitaire,wild:WildCards,blackjack:Blackjack,heist:Heist,boom:Boomtown,life:Lifelines,hex:Hexton};
+  blocks:BlockDrop,raccoon:RaccoonRun,frog:FrogCrossing,pigeon:PigeonFlap,paddle:PaddleBall,drop:NeonDrop,deep:DeepCuts,snake:SubwaySnake,bricks:BrickBreaker,g2048:G2048,memory:Memory,solitaire:Solitaire,wild:WildCards,blackjack:Blackjack,heist:Heist,boom:Boomtown,life:Lifelines,hex:Hexton,city:CityLife};
 const SKEL=new Set(['sudoku','words','memory']);
 function route(){const h=location.hash.slice(1),fn=ROUTES[h]||Home,prev=curRoute;
   const run=()=>{if(cleanup){cleanup();cleanup=null}TM.forEach(clearTimeout);TM=[];onKey=null;closeModal();closeMenu();lastStatus='';

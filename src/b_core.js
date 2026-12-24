@@ -107,7 +107,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(menuEl)return closeMenu()
 /* ---------- SWIPE BACK ANYWHERE (edge-only over game boards) ---------- */
 {const sbk=$('#sbk');let sx=0,sy=0,on=false,track=false,edge=false,pid=null;
   const ok=t=>!t.closest('canvas,.stage,.wb,.b2,.sb,.db,.c4,input,select,textarea,.modal,.menu,.pill,.kb,.pad,.dpad,.bpad,[data-noswipe]');
-  addEventListener('pointerdown',e=>{if(!location.hash.slice(1)||!modal.hidden||menuEl||e.button>0||document.documentElement.classList.contains('snkon'))return;edge=e.clientX<=26;if(!edge&&(!ok(e.target)||document.documentElement.classList.contains('lock')))return;sx=e.clientX;sy=e.clientY;track=true;on=false;pid=e.pointerId},true);
+  addEventListener('pointerdown',e=>{if(!location.hash.slice(1)||!modal.hidden||menuEl||e.button>0||document.documentElement.classList.contains('snkon'))return;edge=e.clientX<=26;if(document.documentElement.classList.contains('clon')||!edge&&(!ok(e.target)||document.documentElement.classList.contains('lock')))return;sx=e.clientX;sy=e.clientY;track=true;on=false;pid=e.pointerId},true);
   addEventListener('pointermove',e=>{if(!track||e.pointerId!==pid)return;const dx=e.clientX-sx,dy=e.clientY-sy;
     if(!on){if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(dx)){track=false;return}if(dx>16&&dx>Math.abs(dy)*1.4){on=true}else return}
     const p=Math.min(1,Math.max(0,dx/innerWidth));app.style.transform=`translateX(${dx*.9}px)`;app.style.opacity=1-p*.5;topb.style.transform=`translateX(${dx*.45}px)`;sbk.style.opacity=Math.min(1,p*3);sbk.style.transform=`translateX(${Math.min(40,dx*.2)}px) scale(${.7+Math.min(.3,p)})`},true);
@@ -151,6 +151,7 @@ Object.assign(IC,{
 heist:'<path class="ik" d="M5 21L24 6l19 15z"/><path class="br" d="M15 19h18l4 7-13 16L11 26z" style="stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round"/><path class="st" style="stroke-width:1.9" d="M11 26h26M19 19l5 23 5-23"/><path class="kr" d="M15.5 21.5h5l-1.6 3h-5.4z"/>',
 boom:'<rect class="ik" x="5" y="22" width="12" height="21" rx="1.5"/><rect class="br" x="18" y="8" width="13" height="35" rx="1.5" style="stroke:var(--ink);stroke-width:2"/><rect class="tx" x="32" y="17" width="12" height="26" rx="1.5" style="stroke:var(--ink);stroke-width:2"/>'+[[9,27],[9,34],[22.5,13],[22.5,20],[22.5,27],[22.5,34],[36,22],[36,29],[36,36]].map(([x,y])=>`<rect class="kr" x="${x}" y="${y}" width="4" height="4"/>`).join(''),
 life:'<path class="st" style="stroke:var(--sign);stroke-width:5" d="M10 7v10q0 7 7 7h14q7 0 7 7v10"/><path class="st" style="stroke:var(--brick);stroke-width:5" d="M24 24v17"/>'+[[10,8],[24,24],[38,40],[24,40]].map(([x,y])=>`<circle class="pp" cx="${x}" cy="${y}" r="5" style="stroke:var(--ink);stroke-width:2.6"/>`).join(''),
+city:'<rect class="tx" x="6" y="9" width="25" height="33" rx="4" style="stroke:var(--ink);stroke-width:2.200" transform="rotate(-9 18 26)"/><rect class="pp" x="17" y="6" width="26" height="35" rx="4" style="stroke:var(--ink);stroke-width:2.400" transform="rotate(7 30 24)"/><g transform="rotate(7 30 24)"><circle class="ik" cx="30" cy="17" r="5.200"/><path class="br" d="M20.500 34q0-10 9.500-10t9.500 10z" style="stroke:var(--ink);stroke-width:2"/></g>',
 hex:[[24,13,'br'],[14.5,29.5,'tx'],[33.5,29.5,'sg']].map(([x,y,c])=>`<path class="${c}" style="stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round" d="M${x} ${y-10.5}l9.2 5.25v10.5L${x} ${y+10.5}l-9.2-5.25v-10.5z"/>`).join('')+'<path class="ik" d="M19.5 17v-6l4.5-3.6 4.5 3.6v6z"/>'});
 const svgI=(k,cls='')=>`<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#ink)">${IC[k]||''}</g></svg>`;
 
@@ -159,6 +160,7 @@ const GAMES=[
  {id:'heist',n:'Midnight Heist',s:'WHO TOOK IT?',c:'board duo'},
  {id:'boom',n:'Boomtown',s:'BUY · BUILD · RENT',c:'board duo'},
  {id:'life',n:'Lifelines',s:'RIDE YOUR LIFE',c:'board duo'},
+ {id:'city',n:'City Life',s:'EARLY · BIRTH TO 18',c:'cards'},
  {id:'hex',n:'Hexton',s:'TRADE & BUILD',c:'board duo'},
  {id:'blocks',n:'Block Drop',s:'STACK & CLEAR',c:'arcade'},
  {id:'raccoon',n:'Raccoon Run',s:'ALLEY MAZE',c:'arcade'},
@@ -183,7 +185,7 @@ const GAMES=[
 const GMAP=Object.fromEntries(GAMES.map(g=>[g.id,g]));
 const gicon=id=>svgI({g2048:'g2048'}[id]||id);
 const CATS=[['all','All'],['arcade','Arcade'],['board','Board'],['cards','Cards'],['puzzle','Puzzle'],['words','Words'],['duo','2 Player']];
-const bestOf=id=>{if(GMAP[id]&&/board/.test(GMAP[id].c)){const w=LS.get('w_'+id,0);return LS.get('g_'+id,null)?'Game saved':w?`${w} win${w>1?'s':''}`:''}if(id==='blackjack')return`Bank ${LS.get('bj_bank',1000)}`;if(id==='solitaire'){const t=LS.get('best_solitaire_t',0);return t?`Best ${fmt(t)}`:''}if(id==='wild'){const w=LS.get('wild_sc',null);return w?`Wins ${w.you}–${w.phone}`:''}
+const bestOf=id=>{if(id==='city'){const c=LS.get('g_city',null),n=LS.get('cl_shelf',[]).length;return c?`${c.name}, age ${c.age}`:n?`${n} ${n>1?'yearbooks':'yearbook'}`:''}if(GMAP[id]&&/board/.test(GMAP[id].c)){const w=LS.get('w_'+id,0);return LS.get('g_'+id,null)?'Game saved':w?`${w} win${w>1?'s':''}`:''}if(id==='blackjack')return`Bank ${LS.get('bj_bank',1000)}`;if(id==='solitaire'){const t=LS.get('best_solitaire_t',0);return t?`Best ${fmt(t)}`:''}if(id==='wild'){const w=LS.get('wild_sc',null);return w?`Wins ${w.you}–${w.phone}`:''}
   const b=LS.get('best_'+id,0);if(b)return`Best ${b}`;
   if(id==='sudoku'){const s=LS.get('sstats',{w:0});return s.w?`${s.w} solved`:''}if(id==='words'){const s=LS.get('wsstats',{w:0});return s.w?`${s.w} cleared`:''}
   if(id==='wordle'){const s=LS.get('wdstats',{p:0,s:0});return s.p?`Streak ${s.s}`:''}
