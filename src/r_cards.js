@@ -1,7 +1,7 @@
 
 /* ==================================================================================
    CITY LIFE: THE CARDS
-   Everything the game can deal you is in this file. To add an event, copy one and change it.
+   Everything you can draw from the life deck is in this file (the menu deck's cards are in r_acts.js). To add one, copy one and change it.
 
    ev('id', FROM_AGE, TO_AGE, 'place', "What happens.",
       { t:"Left answer",  r:"What comes of it", joy:4 },          // swipe left
@@ -587,32 +587,6 @@ ev('sos_joy',1,17,'home',"It's been a gray kind of year. {P} notices, turns off 
 ev('eighteen',18,18,'home',"Eighteen candles. Everyone's in the kitchen. “Make a wish,” says {P}.",
  {t:"“One more year of this”",r:"Nobody knows what you wished for. {P} knows.",fam:10,joy:8,s:"Wished for one more year at home"},
  {t:"“{A}”",r:"You blow. They all go out at once. The whole city is right there, outside the window.",joy:6,rep:4,s:"Wished for the big one: {A}"},null,{only:true});
-
-/* ==================================================================================
-   YOUR MOVE: once a year you pick 1 of 3. h is the short hint on the card.
-   ================================================================================== */
-const CL_MV=[],mv=(id,a,b,at,t,h,o,x)=>CL_MV.push({id,a,b,at,t,h,...o,x:x||{}});
-mv('m_read',5,9,'school',"Read everything","Smarts",{r:["You read cereal boxes, bus ads and one entire dictionary. You have opinions about the letter Q.","You read under the covers until the flashlight dies. You buy a bigger flashlight."],iq:8,joy:1});
-mv('m_out',5,10,'park',"Play outside until dark","Health · Happy",{r:["Grass stains, a scraped knee, one very good stick. A perfect year.","You come home when the streetlights do. You're faster than all of them."],hp:7,joy:5});
-mv('m_pal',5,12,'people',"Every day at {F}'s","Friendship",{r:["Their fridge is your fridge now. You have a chair.","You invent a language. It has nine words. Six of them mean “snack.”"],fr:12,joy:5});
-mv('m_help',5,12,'home',"Help around the house","Family",{r:["You do the dishes without being asked. {P} checks you for a fever.","You fold the towels in a way that nobody has seen before. {P} keeps it."],fam:11,rep:1});
-mv('m_show',5,10,'stage',"Put on a living room show","Your name",{r:["Tickets are a nickel. It sells out. The couch seats four.","You sing. You juggle one ball. There's an encore, because you announce one."],rep:6,joy:4,cash:2,k:'show'});
-mv('m_save',5,10,'home',"Save every coin","Money",{r:["Under the couch alone there's six dollars.","You put your coins in a sock. The sock needs a second sock."],cash:14,iq:2});
-mv('m_con',6,11,'street',"Run a very small scam","Money · Trouble",{odds:.6,by:'iq',k:'sneak',win:{r:"You sell “invisible fish.” Nobody can prove they aren't there.",cash:16,heat:6,rep:3},lose:{r:"Gary wants his money back, and he's brought his cousin. Also Gary.",heat:8,rep:-3,cash:-3}});
-mv('m_study',10,17,'school',"Study like it pays","Smarts",{r:["You color-code everything. By June you dream in highlighter.","You get a system. The system is “actually do it.” It works."],iq:9,joy:-2});
-mv('m_team',10,17,'sport',"Train every morning","Health",{r:["Six a.m., the river path, the same three joggers. They nod at you now.","You throw up on day one. On day two hundred, the coach asks who you are."],hp:10,rep:2,k:'body'});
-mv('m_sleep',10,17,'home',"Sleep. Just sleep.","Health · Happy",{r:["You sleep like it's a sport. You're very good at it.","You miss a few things. You don't miss them."],hp:6,joy:7,iq:-1});
-mv('m_biz',10,14,'street',"Walk dogs for money","Money",{r:["Nine dogs, two hands. You see things from ground level for a while.","The dogs respect you. The owners tip you. A poodle named Frank runs payroll."],cash:75,hp:3});
-mv('m_volun',10,17,'people',"Help out at the shelter","Your name · Happy",{r:["You serve soup on Sundays. People start saving you a seat.","You learn forty names. Forty people learn yours."],rep:7,joy:4});
-mv('m_truce',9,17,'people',"Make peace with {R}","Rival",{odds:.55,by:'rep',win:{r:"You bring two sodas. {R} takes one. Nobody says the word “sorry,” but it's there.",riv:22,joy:4,s:"Made peace with {R}"},lose:{r:"You bring two sodas. {R} takes both.",riv:3,joy:-3}},{riv:-1});
-mv('m_movie',11,16,'night',"Sneak into the movies","Happy · Trouble",{odds:.65,by:'iq',k:'sneak',win:{r:"You see four in one day and live on popcorn from other people's buckets.",joy:11,heat:5},lose:{r:"The usher's flashlight finds you in the front row. You're both embarrassed. You more.",heat:8,joy:-2}});
-mv('m_film',12,17,'stage',"Post a video every day","Your name",{r:["Day 3: four views. Day 300: someone on the bus says, “Hey, it's you.”","You review benches. People care about the benches. You were right about the benches."],rep:9,joy:2,iq:-1,k:'show'});
-mv('m_work',14,17,'shop',"Work weekends","Money",{r:["You learn how to say “I'll check in the back.” There is no back.","You get a name tag. It says “TRAINEE” until August. You earn that name tag."],cash:260,joy:-3,hp:-2});
-mv('m_flip',12,17,'shop',"Buy low, sell high","Money",{odds:.55,by:'iq',win:{r:"You buy nine broken lamps and sell nine “lamp projects.”",cash:190,iq:3},lose:{r:"You own forty left shoes. Only left.",cash:-45,iq:3}},{cash:45});
-mv('m_sunday',11,17,'home',"Sunday dinners at home","Family",{r:["Phones in a bowl. It's awkward for a month, and then it's the best part of the week.","You learn to cook one thing. You cook it every Sunday. Nobody complains out loud."],fam:12,joy:4});
-mv('m_club',11,17,'school',"Start a club","Your name · Smarts",{r:["The Bridge Appreciation Society has four members and one bridge.","Debate club. The motion is “This house has snacks.” It does. Forty people join."],rep:7,iq:3,joy:2});
-mv('m_crowd',13,17,'night',"Run with the wrong crowd","Money · Trouble",{odds:.6,by:'rep',k:'sneak',win:{r:"You're the lookout, mostly. You look out. It turns out you're good at it.",cash:150,heat:14,rep:5,s:"Started running with the wrong crowd"},lose:{r:"Everybody runs. You run last. You spend a night explaining yourself to {P}.",heat:20,fam:-10,joy:-4,s:"Was the slowest one running"}});
-mv('m_low',8,17,'home',"Lay low and clean up","Less trouble",{r:["You carry groceries for the whole building. People start using your first name again.","You're boring for a full year. It's harder than it looks."],heat:-18,joy:-1,fam:3},{heat:14});
 
 /* ==================================================================================
    THE OPENING DEAL
