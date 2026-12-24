@@ -11,6 +11,8 @@ const DC_CATS=[
 {id:"house",n:"Around the House",col:"#e8483b",ic:'<path d="M3 11l9-7 9 7M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'},
 {id:"barbie",n:"Barbie",col:"#ff4fa8",fan:1,sub:"Dolls, movies, friends & more",ic:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M18.5 2.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"/>'},
 {id:"pony",n:"My Little Pony",col:"#8a5cd6",fan:1,sub:"Every generation, songs & places",ic:'<path d="M7 4v6a5 5 0 0 0 10 0V4"/><path d="M5 4h4M15 4h4"/><path d="M12 15.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/>'},
+{id:"zelda",n:"Zelda",col:"#2f8f5b",fan:1,sub:"Every game, item, boss & shrine",ic:'<path d="M4 11V9a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/><path d="M3.5 11h17v8h-17z"/><path d="M10 11v2.5a2 2 0 0 0 4 0V11M7 11v8M17 11v8"/>'},
+{id:"potter",n:"Harry Potter",col:"#d4485c",fan:1,sub:"Books, movies, spells & places",ic:'<path d="M2.5 18.5c3 2 16 2 19 0"/><path d="M6 18l4.5-11.5L16.5 3l-1.8 5L18 18"/><path d="M7.3 14.6c3 1.3 6.6 1.3 9.6 0"/>'},
 {id:"sports",n:"Sports & Games",col:"#f4b63f",ic:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/>'},
 {id:"science",n:"Science",col:"#2bb3a3",sub:"Space, bodies, tech & dinosaurs",ic:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/>'},
 {id:"music",n:"Music",col:"#8a5cd6",sub:"Artists, songs, albums & Broadway",ic:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'},
@@ -223,7 +225,7 @@ function DeepCuts(){const ROUND=20,N=5;let raf=0,run=null,open=true;dcDbOpen();
   function menu(){stop();run=null;setTop('Deep Cuts',null);const today=dcToday(),daily=LS.get('dc_daily',null),done=daily&&daily.date===today;
     app.innerHTML=`<div class="dc"><div class="dch"><b>Give the answer nobody else would.</b><span>Rarer answers score more. Answer fast for a bonus. Not on our list? Try again before time runs out, and we’ll save it so it can be added.</span></div>
      <button class="dcd${done?' done':''}" id="dcd"><small>${done?'Today’s set · done':'Today’s set · '+new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}</small><b>${done?daily.score+' pts':'Play daily'}</b><span>${done?daily.sq.join('')+' · tap to see':'5 prompts, 5 categories · same for everyone today'}</span></button>
-     <div class="dcl">For Barbie & Pony fans</div><div class="dcg">${DC_CATS.filter(c=>c.fan).map(c=>card(c)).join('')}</div>
+     <div class="dcl">For the superfans</div><div class="dcg">${DC_CATS.filter(c=>c.fan).map(c=>card(c)).join('')}</div>
      <div class="dcl">Everyday categories</div><div class="dcg">${DC_CATS.filter(c=>!c.fan).map((c,i,a)=>card(c,i===a.length-1&&a.length%2)).join('')}</div>${missBtn()}</div>`;
     wireMiss();
     $('#dcd').onclick=()=>{if(done)return results(daily,true);start(null,true)};
@@ -297,6 +299,6 @@ function DeepCuts(){const ROUND=20,N=5;let raf=0,run=null,open=true;dcDbOpen();
     if(!again&&r.score>=300)confetti(60);
     $('#dcsh').onclick=async()=>{const txt=`Deep Cuts ${r.daily?r.date:'· '+(cat.short||cat.n)} — ${r.score} pts\n${r.sq.join('')}`;try{if(navigator.share){await navigator.share({text:txt});return}await navigator.clipboard.writeText(txt);toast('Copied to clipboard')}catch(e){toast('Couldn’t share here')}};
     const ag=$('#dcag');if(ag)ag.onclick=()=>start(cat,false);$('#dcbk').onclick=menu;wireMiss()}
-  const cap=s=>s.replace(/(^|[\s\-(\/])([a-z])/g,(m,p,c)=>p+c.toUpperCase()).replace(/\bAnd\b/g,'and').replace(/\bOf\b/g,'of').replace(/ The\b/g,' the');
+  const cap=s=>s.replace(/(^|[\s\-(\/])([a-z])/g,(m,p,c)=>p+c.toUpperCase()).replace(/\b(Mc|O[’'](?!clock|ah|hu))([a-z])(?=[a-z])/g,(m,p,c)=>p+c.toUpperCase()).replace(/\bAnd\b/g,'and').replace(/\bOf\b/g,'of').replace(/ The\b/g,' the');
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   menu()}

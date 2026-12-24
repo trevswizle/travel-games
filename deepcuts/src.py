@@ -278,3 +278,79 @@ def ponysongs(kind=None):
     s=NEWSONGS if kind=='new' else FIMSONGS
     return [(x.split('/')[0],x.split('/')[1:],3) for x in s.split(',')]
 def compounds():return [(x['compoundWord'],[],3.95 if zf(x['compoundWord'])>=3 else 3) for x in json.load(open(D+'corpora_git/data/words/compounds.json'))['compounds']]
+
+# ---- Zelda and the wizarding world: names from public fan datasets, all under DCDATA/fan ----
+FAN=D+'fan/'
+def _fj(p):return json.load(open(FAN+p)) if os.path.exists(FAN+p) else []
+def _fan(names):
+    o=[];seen=set()
+    for n in names:
+        n=re.sub(r'\s*[(\[].*?[)\]]','',strip(str(n))).replace('/',' ').strip(' .?')
+        if n.count(' ')>6 or not re.search('[A-Za-z]{2}',n) or n.lower() in seen:continue
+        seen.add(n.lower());o.append((n,[],zf(n)))
+    return o
+_TTL=r'^(King|Queen|Prince|Princess|Captain|Master|Chief|Lord|Lady|Sir|Madame|Madam|Mayor|Professor|Great Fairy|Mr|Mrs|Miss|Old Man|Dr) '
+def _solo(rows):
+    """let one name stand for the whole thing ("Flitwick", "Dorephan"), but only when nobody else on the list shares it"""
+    c=collections.Counter(w.lower() for n,_,_ in rows for w in set(re.sub(_TTL,'',n).split(' ')))
+    out=[]
+    for n,al,p in rows:
+        w=re.sub(_TTL,'',n).split(' ');e=[x for x in({w[0],w[-1]} if len(w) in(2,3) else {w[0]}) if len(x)>3 and c[x.lower()]==1 and x!=n and x[0].isupper() and zf(x)<4.6]
+        out.append((n,al+sorted(e),p))
+    return out
+_ZG={}
+def _zg():
+    if not _ZG:_ZG.update({x['id']:x['name'] for x in _fj('zelda-api/public/data/games.json')})
+    return _ZG
+def zel(kind,race='',game='',rx='',no=''):
+    """Zelda API lists: characters, places, items, monsters, dungeons, bosses, staff"""
+    G=_zg();o=[]
+    for x in _fj(f'zelda-api/public/data/{kind}.json'):
+        a=' | '.join(G.get(str(y).split('/')[-1],'') for y in(x.get('appearances') or x.get('games') or []))
+        if race and not re.search(race,str(x.get('race'))) or game and not re.search(game,a):continue
+        if rx and not re.search(rx,x['name']) or no and re.search(no,x['name']):continue
+        o.append(x['name'])
+    return _solo(_fan(o)) if kind in('characters','staff') else _fan(o)
+def _pins(x,o):
+    if isinstance(x,dict):
+        if 'name' in x and 'coords' in x:o.append(x['name'])
+        for v in x.values():_pins(v,o)
+    elif isinstance(x,list):
+        for v in x:_pins(v,o)
+def zpin(game,file,layer='',rx='',no=''):
+    """Zelda Dungeon interactive maps"""
+    o=[]
+    for l in _fj(f'maps/public/{game}/markers/{file}.json'):
+        if not layer or re.search(layer,l.get('name','')):_pins(l,o)
+    return _fan([n for n in o if(not rx or re.search(rx,n)) and not(no and re.search(no,n))])
+def ztk(rx,no=''):
+    """Tears of the Kingdom names, plus the picture names of the Hyrule Compendium"""
+    p=FAN+'totkmap/app/data/i18n/names_en.js';o=re.findall(r'": "([^"]+)"',open(p).read()) if os.path.exists(p) else []
+    for v in('TOTK','BOTW'):
+        q=FAN+'Hyrule-Compendium-API/images/'+v
+        if os.path.isdir(q):o+=[f[:-4].replace('_',' ').replace('+','') for f in sorted(os.listdir(q))]
+    return _fan([n for n in o if re.search(rx,n,re.I) and not(no and re.search(no,n,re.I))])
+def _hpn(n):
+    n=re.sub(r"^User:.*",'',n);n=re.sub(r' (I{1,3}|IV)$','',n);return n if not re.search(r"'s (father|mother|son|daughter|brother|sister|killer|wife|husband|alleged|grand|friend|aunt|uncle|parents|nephew)",n) else ''
+def hpc(house='',group='',species='',staff=False):
+    """wizarding world characters"""
+    o=[]
+    for x in _fj('the-harry-potter-database/resources/characters.json'):
+        if staff or house and not re.match(house,str(x['house'])) or group and not re.search(group,str(x['associated_groups'])) or species and not re.search(species,str(x['species'])):continue
+        o.append(_hpn(x['name']))
+    if not group and not species:
+        for x in _fj('hp-api/data/characters.json')+_fj('potterhead-api/db/characters.json'):
+            if staff and not x.get('hogwartsStaff') or house and not re.match(house,str(x.get('house'))):continue
+            o.append(_hpn(x['name']))
+    return _solo(_fan([n for n in o if n]))
+def hps(kind=''):
+    o=[]
+    for x in _fj('the-harry-potter-database/resources/spells.json'):
+        if kind and not re.search(kind,str(x.get('spell_type'))+' '+x['name']+' '+str(x['other_name']),re.I):continue
+        o+=[x['name']]+([x['other_name']] if x['other_name'] else [])
+    return _fan(o)
+def hpo():return _fan([x['name'] for x in _fj('the-harry-potter-database/resources/potions.json')])
+def hpa():return _fan([y for x in _fj('hp-api/data/characters.json') for y in([x.get('actor')] if x.get('actor') else [])+(x.get('alternate_actors') or [])])
+def hpp():
+    """every place on the fan wiki list of wizarding places, when it's there"""
+    p=FAN+'wiki_places.txt';return _fan([l.strip() for l in open(p)]) if os.path.exists(p) else []

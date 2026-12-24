@@ -425,3 +425,27 @@
 % screen | Name a kids' TV show (live action or educational)
 > Name a sitcom
 % screen | Name a cartoon or animated TV show
+@sports
+> Name a Legend of Zelda character, item or place
+% zelda | Name a Legend of Zelda character
+% zelda | Name a villain or boss in The Legend of Zelda
+% zelda | Name an enemy or monster in The Legend of Zelda
+% zelda | Name a place in Hyrule (or any other Zelda world)
+% zelda | Name a treasure, collectible or quest item in Zelda
+% zelda | Name a sword or melee weapon from Zelda
+% zelda | Name a bow, arrow or shield from Zelda
+% zelda | Name a town, village or settlement in Zelda
+% zelda | Name a Zelda dungeon, temple or palace
+@screen
+> Name a Harry Potter character
+% potter | Name a Harry Potter character
+> Name a Harry Potter spell, potion or magical object
+% potter | Name a Harry Potter spell or charm
+% potter | Name a curse, hex or jinx
+% potter | Name a potion
+% potter | Name a magical object
+> Name a Harry Potter place, school, house or creature
+% potter | Name a place in the wizarding world
+% potter | Name a magical creature from the wizarding world
+% potter | Name a room, tower or spot at Hogwarts
+% potter | Name a wizarding school

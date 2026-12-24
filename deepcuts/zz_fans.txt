@@ -1,0 +1,212 @@
+# Extra answers and nicknames for the Zelda and Harry Potter prompts, found by trying out hundreds of likely guesses.
+@zelda
+> Name a Kokiri, Korok, Deku Scrub or Minish
+= | deku king/king of the deku scrubs | the twins/kokiri twins
+> Name a character from Skyward Sword
+= | old woman/the old one/sheikah elder
+> Name a character from Breath of the Wild
+= | | maz koshia/monk maz koshia/monk
+> Name a character from Tears of the Kingdom
+= ganondorf/demon king/demon king ganondorf | | sayge
+> Name a character from A Link to the Past, A Link Between Worlds or Link's Awakening
+= | bowwow/chain chomp/madam meowmeow's dog | grandma ulrira/grandma yahoo,maple,lost old man/old man
+> Name a race, tribe or people in Zelda
+= | | gibdo/gibdos
+> Name a shopkeeper, merchant or someone who sells things to Link
+= beedle/terry | | koume,kotake,cece,linebeck iii/linebeck 3/linebeck,peatrice
+> Name a console, handheld or device you can play a Zelda game on
+= | computer/pc/laptop
+> Name another game series, show or toy where Zelda or Link shows up
+= | super mario maker/mario maker | robot chicken
+> Name an adventure or fantasy video game (that isn't Zelda)
+= | red dead redemption/red dead redemption 2,cult of the lamb,blue prince,clair obscur: expedition 33/expedition 33/clair obscur,split fiction,it takes two,palworld,black myth wukong,animal crossing
+> Name a Zelda developer, composer, voice actor or person behind the series
+= | reggie fils-aime/reggie
+> Name a Zelda dungeon, temple or palace
+= | | tower of spirits/spirit tower,construct factory,thunderhead isles
+> Name a town, village or settlement in Zelda
+= | windfall island/windfall,outset island/outset | hidden town of kasuto/kasuto/old kasuto,link's house
+> Name an island or sea chart square from The Wind Waker (or another Zelda island)
+= | forest haven,forbidden woods/forbidden forest | private oasis/cabana
+> Name a shrine from Tears of the Kingdom
+= | rauru's blessing
+> Name a stable, tower or region from Breath of the Wild or Tears of the Kingdom
+= | | lindor's brow/lindor's brow skyview tower,sahasra slope/sahasra slope skyview tower,mount lanayru/mount lanayru skyview tower,gerudo canyon/gerudo canyon skyview tower,gerudo highlands/gerudo highlands skyview tower,hyrule field/hyrule field skyview tower | typhlo ruins/thyphlo ruins/typhlo ruins skyview tower,pikida stonegrove/pikida stonegrove skyview tower,rospro pass/rospro pass skyview tower,eldin canyon/eldin canyon skyview tower,ulri mountain/ulri mountain skyview tower,upland zorana/upland zorana skyview tower,rabella wetlands/rabella wetlands skyview tower,popla foothills/popla foothills skyview tower
+> Name a sword or melee weapon from Zelda
+= | trident/ganon's trident
+> Name a tunic, outfit or piece of armor Link can wear
+= | | ancient hero's aspect,mystic armor/mystic robe/mystic headpiece/mystic trousers,charged armor/charged shirt/charged headdress/charged trousers,radiant armor/radiant shirt/radiant mask/radiant tights
+> Name a mask from Majora's Mask or another Zelda game
+= | blast mask/bomb mask | midna's helmet,mask of awakening
+> Name a musical instrument from Zelda (or any instrument)
+= ocarina/ocarina of wind/ocarina of time | bongo drums/bongos/goron drums/goron bongo
+> Name a food, meal, elixir or drink from Zelda
+= | cheese/goat cheese/hateno cheese,steak/spiced meat,rice balls/veggie rice balls/rice ball,curry/curry rice/curry pilaf,egg tart,honey crepe/crepe/wildberry crepe,fried egg/fried egg and rice | rock-hard food/rock hard food,cream stew/creamy meat soup
+> Name a cooking ingredient, plant or material you can collect in Zelda
+= egg/bird egg,milk/fresh milk | hearty durian/durian,rice/hylian rice,rock salt/salt,wheat/tabantha wheat,mighty bananas/banana/bananas,hylian tomato/tomato/tomatoes,cheese/hateno cheese,dragon scale/dinraal's scale/naydra's scale/farosh's scale,red chuchu jelly/fire chuchu jelly,cooking oil/oil/oil jar | raw bird drumstick/bird drumstick,chickaloo tree nut/chickaloo nut,korok frond
+> Name a treasure, collectible or quest item in Zelda
+= | gold skulltula/golden skulltula/gold skulltula token
+> Name an ability, rune, spell or magic power in Zelda
+= | wall merge/merging into walls/turning into a painting,wolf form/transform into wolf/turning into a wolf/wolf link | master cycle zero/master cycle
+> Name a Zonai device, vehicle, machine or Divine Beast
+= wing/glider | wheel/small wheel/big wheel,boat/ship/raft,shock emitter/electric emitter,battery/energy cell | propeller/construct propeller
+> Name a minigame, sidequest or activity in Zelda
+= fishing,horse racing/horse race/horseback racing | cucco catching/catching chickens/catching cuccos/chicken catching,taking pictures/photography/pictobox/photo quest/picture box,bowling/bombchu bowling/snowball bowling,gliding/paragliding/gliding challenge,grave digging/dampe's grave digging/heart-pounding gravedigging tour,side quest/side quests/sidequest,hide and seek/bombers' hideout/bomber's hideout,goron racing/rolling goron | cave of ordeals,savage labyrinth,minecart ride/minecart/mine cart riding,star game/star tent
+> Name something you'd find in a Zelda dungeon
+% zelda | Name an enemy or monster in The Legend of Zelda
+% zelda | Name a villain or boss in The Legend of Zelda
+% zelda | Name an item, tool or weapon Link uses
+= | blade trap/spinning blades/spinning blade,iron bars/bars,warp portal/warp/warp point/teleporter,minecart/mine cart,eyes/eyeball switch
+> Name something Link does on an adventure
+= fight monsters/kill monsters/kill enemies/fight enemies,get the master sword/pull out the master sword/pull the master sword | chase chickens/attack chickens/hit chickens/attack cuccos,take pictures/take photos/take selfies,find korok seeds/collect koroks/find koroks,find shrines/do shrines/complete shrines,hunt/hunting,travel through time/time travel,get heart containers/upgrade hearts/get more hearts,play songs/play music,wear a dress/disguise himself,save hyrule/save the world,wake up,read signs/talk to villagers
+> Name a word that describes Zelda games
+= | difficult,cozy/cosy,masterpiece,fun to play/enjoyable,colorful/colourful,pretty,smart/clever,musical,old,japanese,popular,expensive,huge/big,emotional/sad,funny/silly,spooky,free/freedom
+> Name a type of sword, blade or medieval weapon
+= | excalibur,ninja sword/ninjato | lightsaber
+> Name something a knight, prince or castle would have
+= horse/noble steed/steed/white horse,princess/damsel/damsel in distress | ball/royal ball,servants/maids/maid/butler/servant,ghost/ghosts
+> Name a famous video game hero, princess or villain
+= | | vaas/vaas montenegro,andrew ryan,marcus fenix
+> Name a famous line, sound or saying from Zelda
+= hey listen/hey/listen | item get/chest opening/opening a chest/da da da daaa,secret sound/puzzle solved sound/dun dun dun dun,yahaha/ya ha ha you found me/yahaha you found me/you found me,do you want to hear that again/would you like to hear what i said again/did you get all that,mah boi/my boy | hoy
+> Name something shaped like a triangle
+= | sailboat/sail,set square/triangle ruler/ruler | letter a,delta/letter delta
+> Name something green
+= plant/plants | tennis ball/tennis balls,watermelon,st. patrick's day/shamrock
+> Name something you'd find in a forest or enchanted woods
+= | campers/hikers/hiker,moonlight/moon,magic/spells
+@potter
+> Name a Harry Potter character
+= bill weasley/bill,charlie weasley/charlie,dean thomas/dean,vernon dursley/vernon/uncle vernon,petunia dursley/petunia/aunt petunia,pansy parkinson/pansy
+> Name a Gryffindor
+= seamus finnigan/seamus,james potter/james,lily potter/lily/lily evans,bill weasley/bill,charlie weasley/charlie | | victoire weasley/victoire,rose granger-weasley/rose/rose weasley,james sirius potter/james sirius,natsai onai/natsai/natty
+> Name a Slytherin
+= narcissa malfoy/narcissa | astoria greengrass/astoria,albus severus potter/albus severus/albus potter,antonin dolohov/dolohov | merula snyde/merula
+> Name a Weasley (or somebody in the Weasley family)
+= | james sirius potter/james/james potter,albus severus potter/albus/albus potter,lily luna potter/lily/lily potter
+> Name a Death Eater or dark wizard
+= narcissa malfoy/narcissa | rodolphus lestrange/rodolphus,credence barebone/credence/aurelius dumbledore
+> Name a member of the Order of the Phoenix or Dumbledore's Army
+= george weasley/george,fred weasley/fred,cho chang/cho,james potter/james,bill weasley/bill,charlie weasley/charlie,peter pettigrew/wormtail | ernie macmillan/ernie
+> Name someone who works (or worked) at the Ministry of Magic
+= ron weasley/ron,lucius malfoy/lucius | theseus scamander/theseus,unspeakable/unspeakables,auror/aurors
+> Name a Hogwarts ghost, a talking portrait or a poltergeist
+= | armando dippet/dippet,dilys derwent/dilys,ariana dumbledore/ariana
+> Name a house-elf, goblin, giant, centaur, werewolf or vampire
+= | | queenie
+> Name a pet, owl or named animal in Harry Potter
+= | sebulba | firenze,bane
+> Name a magical creature from the wizarding world
+= | giant spider/spider/acromantula,cerberus/three-headed dog,ogre/ogres,yeti/bigfoot/abominable snowman
+> Name an animal that could be somebody's Patronus
+% animals | Name a mammal
+% animals | Name a bird
+% animals | Name an animal that lives in the ocean
+% animals | Name an animal you'd see on an African safari
+% animals | Name an animal that lives in the rainforest
+% animals | Name a bird of prey
+% animals | Name an extinct animal
+% potter | Name a magical creature from the wizarding world
+= jack russell terrier/jack russell/terrier | cow,pig,sheep,donkey,monkey,turtle,panda,whale,penguin,butterfly,kangaroo,bird,koala,sloth,giraffe,zebra,gorilla,octopus,jellyfish,crab
+> Name a character, place or beast from Fantastic Beasts
+= newt scamander/newt,tina goldstein/tina,queenie goldstein/queenie,jacob kowalski/jacob,credence barebone/credence | theseus scamander/theseus,kowalski bakery/bakery/kowalski quality baked goods,germany/berlin | modesty barebone/modesty,chastity barebone/chastity,austria/austrian mountains
+> Name something from Hogwarts Legacy or another Harry Potter game
+= player/fifth year/new fifth-year | ancient magic,avada kedavra/unforgivable curses,goblin/goblins,cursed vaults/cursed vault/vault,acromantula/giant spider/spiders,isidora morganach/isidora,the keepers/keepers | jacob/jacob's sibling,triptych
+% potter | Name a Harry Potter spell or charm
+% potter | Name a magical creature from the wizarding world
+% potter | Name a Hogwarts professor, headmaster or staff member
+> Name a Quidditch player
+= fred weasley/fred,george weasley/george | angelina johnson/angelina,alicia spinnet/alicia,blaise zabini/blaise,madam hooch/hooch/rolanda hooch
+> Name a Quidditch term: a ball, position, piece of gear, move or foul
+= score/scoring | match/game,field/pitch,catch/catching the snitch,fans/crowd/spectators,nimbus 2000/nimbus
+% potter | Name a model of broomstick
+> Name a model of broomstick
+= | broomstick/broom | ellerby and spudmore
+> Name a Harry Potter spell or charm
+= | occlumency/occlumens,jelly-legs jinx/jelly legs/jelly-legs curse
+% potter | Name a curse, hex or jinx
+> Name a curse, hex or jinx
+= | slug-vomiting charm/eat slugs/slug vomiting | dark mark/morsmordre,severing charm/diffindo,bombarda/bombarda maxima,obscuro/blindfolding curse
+> Name a potion
+= | burn-healing paste/burn salve,bruise-healing paste/bruise paste | sleekeazy's hair potion/sleekeazy/sleekeazy's,fire-breathing potion/fire breathing potion/fire protection potion
+> Name a potion ingredient or magical plant
+= | eye of newt/newt eyes/newt eye,mushroom/mushrooms/toadstool,murtlap/murtlap tentacles
+> Name a wood or core used in a wand
+= | thestral tail hair/thestral hair,kneazle whisker/kneazle hair | snakewood,maple/sugar maple,plum/prunus
+> Name a magical object
+= hufflepuff's cup/cup,the gaunt ring/ring/gaunt's ring,golden egg/egg | portrait/portraits/moving portrait/talking portrait,flying motorbike/flying motorcycle/motorcycle,moody's magical eye/moody's eye/magical eye,hermione's beaded bag/hermione's bag/beaded bag,weasley clock/clock/magic clock,peruvian instant darkness powder/peruvian darkness powder/darkness powder,floating candles/candles,horcrux/horcruxes | dark mark
+% potter | Name a Horcrux, a Deathly Hallow or a famous wizarding treasure
+% potter | Name something sold in the Weasleys' joke shop (or another joke shop)
+% potter | Name a potion
+> Name a Horcrux, a Deathly Hallow or a famous wizarding treasure
+= invisibility cloak/cloak/cloak of invisibility,golden snitch/snitch,harry potter/harry | voldemort
+> Name a Hogwarts class or subject
+= study of ancient runes/ancient runes/runes
+> Name a place in the wizarding world
+= grimmauld place/number twelve grimmauld place/number 12 grimmauld place/12 grimmauld place,platform nine and three quarters/king's cross station/king's cross | sea cave/the cave/cave/horcrux cave,wool's orphanage/orphanage,whomping willow,owlery/the owlery,london zoo/zoo,black lake/the lake/lake,eeylops owl emporium/eeylops,privet drive/dursleys' house/the dursleys,little hangleton graveyard/graveyard/cemetery
+% potter | Name a shop, pub or business in Diagon Alley, Knockturn Alley or Hogsmeade
+% potter | Name a room, tower or spot at Hogwarts
+% potter | Name a real place where Harry Potter was filmed (or a real place tied to it)
+> Name a room, tower or spot at Hogwarts
+= great hall/dining hall,black lake/lake/the lake,grand staircase/stairs/staircase/moving staircases | classroom/classrooms,hallway/corridor/hallways,bell tower/bell towers,broom cupboard/broom closet/closet,bridge/wooden bridge/covered bridge/bridges
+> Name a shop, pub or business in Diagon Alley, Knockturn Alley or Hogsmeade
+= ollivanders/wand shop/wand store,honeydukes/candy store/candy shop/sweet shop,gringotts/bank | flourish and blotts/book store/bookstore/bookshop,zonko's joke shop/joke shop,eeylops owl emporium/owl emporium/owl shop/owl store,madam malkin's robes for all occasions/robe shop/robe store/clothes shop,magical menagerie/pet shop/pet store,scrivenshaft's quill shop/scrivenshaft's/quill shop,gambol and japes wizarding joke shop/gambol and japes,the leaky cauldron/pub/bar
+> Name a wizarding treat, food or drink
+= bertie bott's every flavour beans/bertie botts/bertie bott's/jelly beans,cake/birthday cake,candy/sweets | feast,chicken/roast chicken,pie,pudding,eggs/scrambled eggs,beer,wine/elf-made wine,water,fudge,blood lollipops/blood pops/blood lollipop/blood-flavoured lollipops,steak and kidney pie/steak and kidney pudding,corned beef/corned beef sandwiches,chewing gum/gum,dragon meat/dragon steak,bread/rolls | goblin wine/goblin-made wine,polyjuice potion,hot dogs/sausages
+> Name a department, office, group or law in the wizarding world
+= | department of magical law enforcement/magical law enforcement/law enforcement,department for the regulation and control of magical creatures/magical creatures department/magical creatures,department of magical transportation/magical transportation,accidental magic reversal squad/accidental magic reversal,decree for the reasonable restriction of underage sorcery/underage magic law/no underage magic/underage magic/restriction of underage magic,dragon research and restraint bureau/dragon research
+> Name something sold in the Weasleys' joke shop (or another joke shop)
+= peruvian instant darkness powder/peruvian darkness powder/darkness powder/instant darkness powder,skiving snackbox/snackbox | weasleys' wildfire whiz-bangs/wildfire whizbangs/whizbangs,ten-second pimple vanisher/pimple vanisher | exploding snap,sneakoscope,vomiting sweets/vomit candy/barf candy
+> Name a book you'd find in the wizarding world
+= the half-blood prince's potions book/potions book/potion book,spell book/spellbook | the dark forces: a guide to self-protection/the dark forces/dark forces,nature's nobility: a wizarding genealogy/nature's nobility
+> Name a Harry Potter book, movie, game, show or spin-off
+= | the tales of beedle the bard/beedle the bard,harry potter hbo series/hbo series/hbo show/new hbo show/the new series
+> Name an author, director, composer or other person behind Harry Potter
+= | hbo/hbo max/max,universal studios/universal,hugh laurie
+> Name a real place where Harry Potter was filmed (or a real place tied to it)
+= england/uk/great britain/united kingdom/britain | scottish highlands/the highlands/highlands,universal orlando/florida/orlando/universal studios orlando,universal studios hollywood/hollywood/california/los angeles,universal studios japan/osaka/japan,big ben/houses of parliament,train station/railway station
+> Name a ride, attraction or thing at the Wizarding World theme parks or the Studio Tour
+= hagrid's magical creatures motorbike adventure/hagrid's roller coaster/hagrid's motorbike adventure/hagrid's coaster,hogwarts express/train,roller coaster/roller coasters/rollercoaster | owls/owlery/owl,celestina warbeck show/celestina warbeck,props/movie props,wizard chess/wizard's chess,triwizard spirit rally/triwizard tournament
+% potter | Name a wizarding treat, food or drink
+% potter | Name a shop, pub or business in Diagon Alley, Knockturn Alley or Hogsmeade
+> Name a wizard word, insult, exclamation or saying from Harry Potter
+= quidditch,horcrux/horcruxes,butterbeer | dobby has no master/dobby is free/master has given dobby a sock,wicked,loser/looser
+% potter | Name a Harry Potter spell or charm
+% potter | Name a magical creature from the wizarding world
+> Name a nickname or title for somebody in Harry Potter
+= lord voldemort/voldemort/lord,mad-eye moody/mad-eye/mad eye | professor/professor dumbledore/professor snape,know-it-all/insufferable know-it-all,loony lovegood/loony,buckbeak/witherwings,death eater | mione/hermy,ron ron/won-won,tom riddle/riddle/tom,squib,muggle
+> Name a password or something you'd say to open a door at Hogwarts
+= i solemnly swear that i am up to no good/i solemnly swear i am up to no good/i solemnly swear,open/open up/open the door/open sesame | let me in/may i come in,knock/knock knock,abracadabra,bombarda/reducto,hello/hi | mellon/friend/speak friend and enter,peppermint toads/peppermint toad
+% potter | Name a Harry Potter spell or charm
+% potter | Name a wizarding treat, food or drink
+> Name a way wizards travel
+= flying/fly,flying motorbike/flying motorcycle/motorcycle/sirius's motorbike,floo powder/fireplace/chimney,knight bus/bus/night bus | telephone box/telephone booth/phone booth/red telephone box,ship/durmstrang ship,hippogriff/buckbeak,unicorn/unicorns
+> Name something on a first-year's school supply list or in a Hogwarts trunk
+= potion ingredients/potions kit/potion kit/potion supplies,parchment/paper,quill/pens/feather | backpack/bag/book bag/satchel,marauder's map/map,wizard chess set/wizard chess/chess set,school supplies/supplies,candy/sweets/snacks
+> Name something from the Triwizard Tournament or the Yule Ball
+= cedric diggory/cedric,harry potter/harry,viktor krum/krum/viktor,fleur delacour/fleur,hermione granger/hermione,dancing/dance | cho chang/cho,ron weasley/ron,parvati patil/parvati,padma patil/padma,death/dying,snow/fake snow,feast/food/dinner,dates/date,ludo bagman/bagman,barty crouch/crouch,mad-eye moody/moody,hogwarts,water/underwater/swimming,ice sculptures/ice,bow tie/suit/tuxedo/fancy clothes,acromantula/spider/spiders/giant spider,firebolt/broom/broomstick,thousand galleons/gold/prize money,champagne/drinks/punch,decorations
+> Name a magical illness, injury, cure or thing at St. Mungo's
+= gilderoy lockhart/lockhart,frank and alice longbottom/neville's parents/longbottoms/the longbottoms | mandrake draught/mandrake/mandrakes,healer/healers/nurse/doctor,memory loss/obliviated/memory charm,vomiting slugs/slugs/puking slugs/slug vomiting,wolfsbane potion/wolfsbane,insanity/madness,cruciatus curse/cruciatus torture/torture,lost bones/missing bones/removed bones,levitation sickness/levitation,bed/beds/hospital bed,katie bell,poison/poisoning,love potion/love potion overdose,broken wand/wand | nargles
+% potter | Name a potion
+% potter | Name a curse, hex or jinx
+> Name a famous witch or wizard (the kind on a Chocolate Frog card)
+% potter | Name a Harry Potter character
+= beedle the bard/beedle | | gandalf,the wicked witch of the west/wicked witch,glinda,sabrina/sabrina spellman
+> Name a family or last name from Harry Potter
+= dursley/dursleys
+> Name a newspaper, magazine, radio thing or band in the wizarding world
+= | quidditch weekly/seeker weekly,xenophilius lovegood/luna lovegood/luna
+> Name something a boggart could turn into (somebody's worst fear)
+= failing/failure/failing exams/bad grades,your worst fear/fear/worst fears | bad memories/memories,demons/demon/devil,witch/witches,mice/rats,bats/bat,crying/sadness,happiness/taking your happiness,evil,scary movies/horror movies,small spaces/tight spaces/claustrophobia/enclosed spaces,professor mcgonagall/mcgonagall,your family/kids,tests/exams,wind,bullies,change,old age
+% potter | Name a magical creature from the wizarding world
+> Name a muggle thing that would amaze Arthur Weasley
+= | coffee maker/coffee machine/keurig,movie theater/movies/movie/cinema,artificial intelligence/ai/chatgpt/robots/claude,curling iron/straightener/hair straightener/hair curler,stove/oven,fan/ceiling fan,speaker/speakers/bluetooth speaker,video games/xbox/playstation/nintendo/nintendo switch/nintendo 64,treadmill/exercise bike,clock/digital clock/alarm clock,electric scooter/scooter,lamp/light/flashlight/floor lamp,tampon/tampons,sink/faucet/plumbing/running water,photo/photos/camera,phone charger/charger,electric guitar,ice maker/freezer,self-driving car/waymo,hearing aids,band-aid/band-aids,makeup,sunglasses,magnets/magnet,pool/swimming pool,playground/slide/swing,amusement park/disneyland
+% house | Name a kitchen appliance
+% house | Name a tool (hand or power)
+> Name something you'd find at Hogwarts at Christmas or a holiday feast
+= christmas tree/tree/trees,food/feast/dinner,lights/fairy lights/christmas lights | pumpkin pie,chicken/roast chicken,decorations/ornaments/baubles,santa/santa claus/father christmas,santa hat/christmas hat,mashed potatoes/potatoes/roast potatoes,cookies/christmas cookies,fireplace/fire/roaring fire,elves/house elves/house-elves,suits of armor/suits of armour/armor,singing/carols/christmas carols/carolers,dancing/dance,bread/rolls/bread rolls,gingerbread/gingerbread house/gingerbread man,candy canes/candy cane,students/friends/teachers,ice/ice skating
+% potter | Name a wizarding treat, food or drink
+> Name a ride, attraction or thing at the Wizarding World theme parks or the Studio Tour
+= knight bus/night bus
+> Name a Horcrux, a Deathly Hallow or a famous wizarding treasure
+= | | | harry's scar/scar,goblin-made helmet/goblin helmet,skull with a crown/crowned skull,golden cage/golden statues,the hopping pot,resurrection ring/marvolo's ring stone,bag of galleons

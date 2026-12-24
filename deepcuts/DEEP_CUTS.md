@@ -28,8 +28,9 @@ The `.txt` files are the source. Line starts:
 | `+ a,b/alias` | more answers, rarity worked out from how common the words are |
 | `& python` / `$ python` | answers from a dataset in `src.py` (`&` accepted but never shown, `$` ranked and shown) |
 | `% category \| prompt` | also accept another prompt's answers |
+| `! inc` / `! last` | part of a longer title counts / a surname alone counts |
 | `! word <js test>` | Word Play: any dictionary word that passes the test |
 
 `/` separates spellings, `\/` is a real slash. Then run `python3 deepcuts/build_data.py` and `python3 src/build.py`.
 
-The full build needs the public datasets that `src.py` reads (folder set by `DCDATA`): WordNet, GeoNames cities, Wikipedia movie data, Billboard Hot 100 history, dariusk/corpora, PokeAPI, BoardGameGeek ranks, Minecraft data, Lahman baseball, NFL/NBA/soccer player lists, Olympic medalists, ENABLE word list, and wordfreq. `base.json` is the original 153 prompts.
+The full build needs the public datasets that `src.py` reads (folder set by `DCDATA`): WordNet, GeoNames cities, Wikipedia movie data, Billboard Hot 100 history, dariusk/corpora, PokeAPI, BoardGameGeek ranks, Minecraft data, Lahman baseball, NFL/NBA/soccer player lists, Olympic medalists, ENABLE word list, wordfreq, and (in `fan/`) the public Zelda and Harry Potter fan datasets named in `src.py`. `base.json` is the original 153 prompts.
