@@ -1,7 +1,7 @@
 
 /* ---------- ROUTER (view transitions + skeleton dissolve) ---------- */
 const ROUTES={sudoku:Sudoku,words:WordSearch,wordle:Wordle,ttt:TTT,four:Four,dots:Dots,flight:Flight,pack:Pack,
-  blocks:BlockDrop,raccoon:RaccoonRun,frog:FrogCrossing,pigeon:PigeonFlap,paddle:PaddleBall,drop:NeonDrop,deep:DeepCuts,snake:SubwaySnake,bricks:BrickBreaker,g2048:G2048,memory:Memory,solitaire:Solitaire,wild:WildCards,blackjack:Blackjack,heist:Heist,boom:Boomtown,life:Lifelines,hex:Hexton,city:CityLife};
+  blocks:BlockDrop,raccoon:RaccoonRun,frog:FrogCrossing,pigeon:PigeonFlap,paddle:PaddleBall,drop:NeonDrop,deep:DeepCuts,snake:SubwaySnake,bricks:BrickBreaker,g2048:G2048,memory:Memory,solitaire:Solitaire,wild:WildCards,blackjack:Blackjack,heist:Heist,boom:Boomtown,hex:Hexton,city:CityLife};
 const SKEL=new Set(['sudoku','words','memory']);
 function route(){const h=location.hash.slice(1),fn=ROUTES[h]||Home,prev=curRoute;
   const run=()=>{if(cleanup){cleanup();cleanup=null}TM.forEach(clearTimeout);TM=[];onKey=null;closeModal();closeMenu();lastStatus='';
