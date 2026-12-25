@@ -84,6 +84,18 @@ const CXC={
   load:{k:'s',n:'Lucky Dice',t:['Your next roll is a sure super.','Your next 2 rolls are sure supers.','Your next 3 rolls are sure supers.']},
   umb:{k:'s',n:'Umbrella',t:['The next curse slides right off you.','The next 2 curses slide right off you.','The next 3 curses slide right off you.']},
   head:{k:'s',n:'Headhunter',t:['An enemy pawn joins your side.','2 enemy pawns join your side.','An enemy knight or bishop joins your side.']},
+  dog:{k:'s',n:'Guard Dog',t:['The next piece to check your king gets taken out.','The next 2 pieces to check your king get taken out.','The next 3 pieces to check your king get taken out.']},
+  mail:{k:'s',n:'Return to Sender',t:['Your next curse hits the other side instead.','Your next 2 curses hit the other side instead.','Your next 3 curses hit the other side instead.']},
+  copy:{k:'s',n:'Copy Machine',t:['Copy one of your pawns, knights or bishops.','Copy one of your pieces, up to a rook.','Copy any of your pieces, even the queen.']},
+  crane:{k:'s',n:'Crane',t:['Lift an enemy piece and drop it back on their side.','Lift 2 enemy pieces and drop them back on their side.','Lift 3 enemy pieces and drop them back on their side.']},
+  hyd:{k:'s',n:'Fire Hydrant',t:['Blast an enemy piece straight back as far as it can go.','Blast 2 enemy pieces straight back as far as they can go.','Blast 3 enemy pieces straight back as far as they can go.']},
+  mix:{k:'s',n:'Mix-Up',t:['Swap one of your pieces with an enemy piece.','Swap your pieces with enemy pieces, twice.','Swap your pieces with enemy pieces, 3 times.']},
+  car:{k:'s',n:'Getaway Car',t:['This turn your king can move like a queen.','For 2 turns your king can move like a queen.','For 3 turns your king can move like a queen.']},
+  smart:{k:'s',n:'Street Smarts',t:['This turn your pawns can step and take in any direction.','For 2 turns your pawns can step and take in any direction.','For 3 turns your pawns can step and take in any direction.']},
+  hot:{k:'s',n:'Hot Streak',t:['Your next super card is ×3.','Your next 2 super cards are ×3.','Your next 3 super cards are ×3.']},
+  party:{k:'s',n:'Party Pooper',t:['The other side’s next super card fizzles.','The other side’s next 2 super cards fizzle.','The other side’s next 3 super cards fizzle.']},
+  steal:{k:'s',n:'Pickpocket',t:['Steal a power the other side is saving.','Steal 2 powers the other side is saving.','Steal every power the other side is saving.']},
+  sweep:{k:'s',n:'Street Sweeper',t:['Clear a curse off your side.','Clear 2 curses off your side.','Clear every curse off your side.']},
   grid:{k:'c',n:'Gridlock',t:['One of your pieces is stuck for 2 turns.','2 of your pieces are stuck for 2 turns.','3 of your pieces are stuck for 2 turns.']},
   lay:{k:'c',n:'Layoffs',t:['You lose a pawn.','You lose 2 pawns.','You lose 3 pawns.']},
   demo:{k:'c',n:'Demotion',t:['Your best piece drops a step: queen, rook, knight, pawn.','Your best piece drops 2 steps: queen, rook, knight, pawn.','Your best piece drops 3 steps: queen, rook, knight, pawn.']},
@@ -99,23 +111,49 @@ const CXC={
   nice:{k:'c',n:'Hands Off',t:['You can’t take anything this turn.','You can’t take anything for 2 turns.','You can’t take anything for 3 turns.']},
   start:{k:'c',n:'Head Start',t:['The other side gets an extra move next turn. It can’t take or check.','The other side gets 2 extra moves next turn. They can’t take or check.','The other side gets 3 extra moves next turn. They can’t take or check.']},
   snow:{k:'c',n:'Snow Day',t:['Your pawns are snowed in this turn.','Your pawns are snowed in for 2 turns.','Your pawns are snowed in for 3 turns.']},
+  cat:{k:'c',n:'Black Cat',t:['Your next super card fizzles.','Your next 2 super cards fizzle.','Your next 3 super cards fizzle.']},
+  cold:{k:'c',n:'Cold Streak',t:['Your next curse is ×3.','Your next 2 curses are ×3.','Your next 3 curses are ×3.']},
+  dark:{k:'c',n:'Blackout',t:['This turn you can’t tell enemy pieces apart.','For 2 turns you can’t tell enemy pieces apart.','For 3 turns you can’t tell enemy pieces apart.']},
+  wind:{k:'c',n:'Windy City',t:['Wind blows one of your pieces a square sideways.','Wind blows 2 of your pieces a square sideways.','Wind blows 3 of your pieces a square sideways.']},
+  evict:{k:'c',n:'Evicted',t:['Your king gets kicked out and walks a square.','Your king gets kicked out and walks 2 squares.','Your king gets kicked out and walks 3 squares.']},
+  found:{k:'c',n:'Lost and Found',t:['The other side gets a lost pawn back.','The other side gets a lost piece back, up to a bishop.','The other side gets a lost piece back, up to a rook.']},
+  oneway:{k:'c',n:'One-Way Street',t:['Nothing of yours can move backward this turn.','Nothing of yours can move backward for 2 turns.','Nothing of yours can move backward for 3 turns.']},
+  run:{k:'c',n:'Runaways',t:['One of your pawns runs ahead without you.','2 of your pawns run ahead without you.','3 of your pawns run ahead without you.']},
+  rob:{k:'c',n:'Robbed',t:['The other side steals a power you were saving.','The other side steals 2 powers you were saving.','The other side steals every power you were saving.']},
+  stage:{k:'c',n:'Stage Fright',t:['Your queen freezes up this turn.','Your queen freezes up for 2 turns.','Your queen freezes up for 3 turns.']},
+  mis:{k:'c',n:'Mistaken Identity',t:['One of your pieces trades places with an enemy piece.','2 of your pieces trade places with enemy pieces.','3 of your pieces trade places with enemy pieces.']},
+  flood:{k:'c',n:'Flooded Basement',t:['Your back row is stuck this turn. Kings can swim.','Your back row is stuck for 2 turns. Kings can swim.','Your back row is stuck for 3 turns. Kings can swim.']},
+  /* rescues: only pulled when you roll even in checkmate */
+  just:{k:'s',n:'Not Today',t:['Take out whoever has your king in check.','Take out whoever has your king in check, plus any enemy next to your king.','Take out whoever has your king in check, plus any enemy within 2 squares of your king.'],only:1},
+  coat:{k:'s',n:'Turncoat',t:['Whoever has your king in check joins your side.','Whoever has your king in check joins your side, and so does an enemy pawn.','Whoever has your king in check joins your side, and so do 2 enemy pawns.'],only:1},
+  dbl:{k:'s',n:'Body Double',t:['Your king trades places with one of your pieces.','Your king trades places with one of your pieces.','Your king trades places with one of your pieces.'],only:1},
+  snap:{k:'s',n:'Freeze Frame',t:['Every enemy piece stops for a turn, checks and all.','Every enemy piece stops for a turn, checks and all.','Every enemy piece stops for 2 turns, checks and all.'],only:1},
+  quake:{k:'s',n:'Manhole',t:['Whoever has your king in check falls down a manhole, all the way home.','Whoever has your king in check falls down a manhole, all the way home.','Whoever has your king in check falls down a manhole, all the way home.'],only:1},
   cab:{k:'s',n:'King’s Cab',t:['Your king grabs a cab to any safe square.','Your king grabs a cab to any safe square.','Your king grabs a cab to any safe square.'],only:1}};
 const PNAME=['','pawn','knight','bishop','rook','queen','king'],LADDER=[1,2,4,5];
 /* X is the game: g the board, m what each side is under, co cones [square, half-turns left], lost what each side has lost, dk the two decks.
    Every card returns what happened as a list, so the screen can act it out: mv moved, sw swapped, new appeared, die gone, turn changed into, fz stopped, sh guarded, cone */
 const chessCards=(E,R=n=>Math.random()*n|0)=>{
-  const mods=()=>({horse:0,load:0,bad:0,umb:0,nice:0,rush:0,rl:0,strike:0,st:[],snow:0,extra:0,jump:0,only:null,next:0}),ty=(g,s)=>g.b[s]&7;
+  const mods=()=>({horse:0,load:0,bad:0,umb:0,nice:0,rush:0,rl:0,strike:0,st:[],snow:0,extra:0,jump:0,only:null,next:0,dog:0,mail:0,car:0,smart:0,hot:0,dry:0,cold:0,dark:0,oneway:0,flood:0}),ty=(g,s)=>g.b[s]&7;
   const row=(s,c)=>c?s>>3:7-(s>>3),own=(g,c,f)=>{const L=[];for(let s=0;s<64;s++){const p=g.b[s];if(p&&p!==7&&p>>3===c&&(p&7)!==6&&(!f||f(p&7,s)))L.push(s)}return L},open=(g,f)=>{const L=[];for(let s=0;s<64;s++)if(!g.b[s]&&f(s))L.push(s);return L};
   const mix=a=>{for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-  const deal=()=>({g:E.fresh(),m:[mods(),mods()],co:[],lost:[[],[]],dk:{s:[],c:[]},n:0});
+  const deal=()=>({g:E.fresh(),m:[mods(),mods()],co:[],lost:[[],[]],dk:{s:[],c:[],r:[]},n:0});
+  // a game saved before the newer cards existed gets the parts it's missing
+  const mend=X=>{X.m=X.m.map(m=>({...mods(),...m}));X.dk.r=X.dk.r||[];return X};
+  // what can be stolen, and what counts as a curse
+  const POWERS=['horse','load','umb','dog','mail','car','smart','hot'],HEXES=['rush','strike','snow','nice','bad','dry','cold','dark','oneway','flood'];
+  // every piece of colour c that has square s covered right now
+  const eyes=(g,s,c)=>{const L=[],b=g.b,o=c<<3,f=g.fz,r=s>>3,x=s&7,pr=c?r-1:r+1;if(pr>=0&&pr<8)for(const d of[-1,1])if(x+d>=0&&x+d<8&&b[pr*8+x+d]===o+1&&!f[pr*8+x+d])L.push(pr*8+x+d);for(const q of E.KN[s])if(b[q]===o+2&&!f[q])L.push(q);E.RAY[s].forEach((y,d)=>{for(const q of y)if(b[q]){if((b[q]===o+5||b[q]===o+(d<4?4:3))&&!f[q])L.push(q);break}});return L};
   const clone=X=>({g:E.copy(X.g),m:X.m.map(x=>({...x,st:x.st.slice(),only:x.only&&x.only.slice()})),co:X.co.map(x=>x.slice()),lost:X.lost.map(x=>x.slice())}),take=(X,Y)=>{X.g=Y.g;X.m=Y.m;X.co=Y.co;X.lost=Y.lost};
   const put=(g,s,p)=>{g.b[s]=p;g.fz[s]=g.sh[s]=0},shift=(g,a,z)=>{const p=g.b[a],f=g.fz[a],h=g.sh[a];put(g,a,0);g.b[z]=p;g.fz[z]=f;g.sh[z]=h;if((p&7)===6)g.k[p>>3]=z},trade=(g,a,z)=>{for(const k of['b','fz','sh']){const t=g[k][a];g[k][a]=g[k][z];g[k][z]=t}};
   // moving a rook or king by card can cost you castling
   const tidy=X=>{const b=X.g.b;let k=X.g.ca;if(b[60]!==6)k&=12;if(b[63]!==4)k&=14;if(b[56]!==4)k&=13;if(b[4]!==14)k&=3;if(b[7]!==12)k&=11;if(b[0]!==12)k&=7;X.g.ca=k};
   /* the moves you really have this turn, with every power and curse counted. If curses leave you nothing, they let go. quiet: an extra move, so no taking and no check */
   function moves(X,quiet){const g=X.g,c=g.t,m=X.m[c],b=g.b,L=E.gen(g),has=new Set(L.map(x=>x&4095)),add=(s,q)=>{const z=b[q],k=s|q<<6;if(z&&(z===7||z>>3===c||(z&7)===6||g.sh[q])||has.has(k))return;has.add(k);L.push(k)};
+    if(m.smart)for(const s of own(g,c,t=>t===1))if(!g.fz[s])for(const q of E.KG[s])if(q>7&&q<56)add(s,q);
+    if(m.car)for(const y of E.RAY[g.k[c]])for(const q of y){add(g.k[c],q);if(b[q])break}
     if(m.jump||m.horse)for(const s of own(g,c,t=>t>2)){if(g.fz[s])continue;const t=ty(g,s);if(m.horse)for(const q of E.KN[s])add(s,q);if(m.jump)for(let d=t===3?4:0;d<(t===4?4:8);d++){let n=0;for(const q of E.RAY[s][d]){if(n)add(s,q);if(b[q]&&++n>m.jump)break}}}
-    const cap=x=>b[x>>6&63]||x>>15===1,A=E.safe(g,L),ok=x=>{const a=x&63,z=x>>6&63,t=b[a]&7;return!(m.only&&!m.only.includes(a)||m.strike&&m.st.includes(t)||m.snow&&t===1||m.nice&&cap(x)||m.rush&&t!==2&&t!==6&&Math.max(Math.abs((a>>3)-(z>>3)),Math.abs((a&7)-(z&7)))>m.rl)},B=A.filter(ok);return quiet?B.filter(x=>{if(cap(x))return false;const u=E.make(g,x),k=E.chk(g);E.undo(g,u);return!k}):B.length?B:A}
+    const cap=x=>b[x>>6&63]||x>>15===1,A=E.safe(g,L),ok=x=>{const a=x&63,z=x>>6&63,t=b[a]&7;return!(m.oneway&&row(z,c)<row(a,c)||m.flood&&t!==6&&row(a,c)===0||m.only&&!m.only.includes(a)||m.strike&&m.st.includes(t)||m.snow&&t===1||m.nice&&cap(x)||m.rush&&t!==2&&t!==6&&Math.max(Math.abs((a>>3)-(z>>3)),Math.abs((a&7)-(z&7)))>m.rl)},B=A.filter(ok);return quiet?B.filter(x=>{if(cap(x))return false;const u=E.make(g,x),k=E.chk(g);E.undo(g,u);return!k}):B.length?B:A}
   const stuck=X=>!moves(X).length,mated=X=>E.chk(X.g)&&stuck(X),fine=X=>!mated(X);
   const climb=(t,n)=>{let i=LADDER.indexOf(t===3?2:t);return LADDER[Math.max(0,Math.min(3,i+n))]};
   // super cards: n how many times you choose, a the squares to choose from, b the second choice if there is one, go does it
@@ -133,9 +171,25 @@ const chessCards=(E,R=n=>Math.random()*n|0)=>{
     green:{n:P=>P,say:['Pick a pawn to step forward'],a:(X,c)=>own(X.g,c,(t,s)=>t===1&&row(s,c)<6&&!X.g.b[s+(c?8:-8)]),go:(X,c,P,a)=>{const z=a+(c?8:-8);shift(X.g,a,z);return[{k:'mv',a,z,how:'step'}]}},
     load:{go:(X,c,P)=>{X.m[c].load+=P;return[]}},umb:{go:(X,c,P)=>{X.m[c].umb+=P;return[]}},
     head:{n:P=>P===2?2:1,say:['Pick who joins your side'],a:(X,c,P)=>own(X.g,c^1,t=>P<3?t===1:t===2||t===3),go:(X,c,P,a)=>{const p=c<<3|ty(X.g,a);put(X.g,a,p);return[{k:'turn',s:a,p}]}},
+    dog:{go:(X,c,P)=>{X.m[c].dog+=P;return[]}},mail:{go:(X,c,P)=>{X.m[c].mail+=P;return[]}},hot:{go:(X,c,P)=>{X.m[c].hot+=P;return[]}},party:{go:(X,c,P)=>{X.m[c^1].dry+=P;return[]}},
+    car:{go:(X,c,P)=>{X.m[c].car=Math.max(X.m[c].car,P);return[]}},smart:{ok:(X,c)=>own(X.g,c,t=>t===1).length,go:(X,c,P)=>{X.m[c].smart=Math.max(X.m[c].smart,P);return[]}},
+    copy:{n:()=>1,say:['Pick a piece to copy','Where does the copy go?'],a:(X,c,P)=>own(X.g,c,t=>t<=[3,4,5][P-1]),b:(X,c,P,a)=>E.KG[a].filter(s=>!X.g.b[s]&&!(ty(X.g,a)===1&&(s<8||s>55))),go:(X,c,P,a,z)=>{put(X.g,z,X.g.b[a]);return[{k:'new',s:z,p:X.g.b[a],from:a}]}},
+    crane:{n:P=>P,say:['Pick an enemy piece to lift','Where do you drop it?'],a:(X,c)=>own(X.g,c^1),b:(X,c,P,a)=>open(X.g,s=>row(s,c^1)<3&&!(ty(X.g,a)===1&&row(s,c^1)<1)),go:(X,c,P,a,z)=>{shift(X.g,a,z);return[{k:'mv',a,z,how:'crane'}]}},
+    hyd:{n:P=>P,say:['Pick an enemy piece to blast'],to:(X,c,a)=>{const d=c?8:-8,lo=ty(X.g,a)===1?1:0;let z=a;while(row(z+d,c^1)>=lo&&row(z,c^1)>lo&&!X.g.b[z+d])z+=d;return z},a:(X,c)=>own(X.g,c^1,(t,s)=>SU.hyd.to(X,c,s)!==s),go:(X,c,P,a)=>{const z=SU.hyd.to(X,c,a);shift(X.g,a,z);return[{k:'mv',a,z,how:'splash'}]}},
+    mix:{n:P=>P,say:['Pick one of your pieces','Pick the enemy piece it swaps with'],a:(X,c)=>own(X.g,c),b:(X,c,P,a)=>own(X.g,c^1,(t,s)=>!(ty(X.g,a)===1&&(s<8||s>55))&&!(t===1&&(a<8||a>55))),go:(X,c,P,a,z)=>{trade(X.g,a,z);return[{k:'sw',a,z}]}},
+    steal:{ok:(X,c)=>POWERS.some(k=>X.m[c^1][k]),go:(X,c,P)=>grab(X,c,P)},
+    sweep:{ok:(X,c)=>HEXES.some(k=>X.m[c][k])||own(X.g,c,(t,s)=>X.g.fz[s]).length,go:(X,c,P)=>{const m=X.m[c],fr=own(X.g,c,(t,s)=>X.g.fz[s]),L=mix([...HEXES.filter(k=>m[k]),...(fr.length?['fz']:[])]).slice(0,P>2?99:P);for(const k of L)if(k==='fz')fr.forEach(s=>X.g.fz[s]=0);else m[k]=0;return[{k:'pow',L,from:c,to:-1}]}},
+    // rescues. Each one keeps going until nobody has the king in check
+    just:{go:(X,c,P)=>{const g=X.g,k=g.k[c],o=c^1,ev=[],out=s=>{X.lost[o].push(ty(g,s));put(g,s,0);ev.push({k:'die',s,how:'bolt'})};for(let L;(L=eyes(g,k,o)).length;)out(L[0]);if(P>1)for(const s of own(g,o))if(Math.max(Math.abs((s>>3)-(k>>3)),Math.abs((s&7)-(k&7)))<P)out(s);for(let L;(L=eyes(g,k,o)).length;)out(L[0]);return ev}},
+    coat:{go:(X,c,P)=>{const g=X.g,k=g.k[c],o=c^1,ev=[],turn=s=>{const p=c<<3|ty(g,s);put(g,s,p);ev.push({k:'turn',s,p})};for(let L;(L=eyes(g,k,o)).length;)turn(L[0]);some(own(g,o,t=>t===1),P-1).forEach(turn);return ev}},
+    dbl:{n:()=>1,say:['Pick who your king trades places with'],a:(X,c)=>own(X.g,c,(t,s)=>!(t===1&&(X.g.k[c]<8||X.g.k[c]>55))),go:(X,c,P,a)=>{const k=X.g.k[c];trade(X.g,a,k);X.g.k[c]=a;return[{k:'sw',a:k,z:a}]}},
+    snap:{go:(X,c,P)=>{const L=own(X.g,c^1);L.forEach(s=>X.g.fz[s]=Math.max(X.g.fz[s],P>2?2:1));return[{k:'snap',L}]}},
+    quake:{go:(X,c)=>{const g=X.g,k=g.k[c],o=c^1,ev=[];for(let L,n=0;(L=eyes(g,k,o)).length&&n<20;n++){const a=L[0],p=g.b[a],t=p&7;put(g,a,0);const z=some(open(g,s=>(t===1?row(s,o)===1:row(s,o)<2)&&s!==a),30).find(s=>{g.b[s]=p;const x=E.hit(g,k,o)&&eyes(g,k,o).includes(s);g.b[s]=0;return!x});if(z==null){X.lost[o].push(t);ev.push({k:'die',s:a,how:'hole'})}else{put(g,z,p);ev.push({k:'mv',a,z,how:'hole'})}}return ev}},
     cab:{n:()=>1,say:['Pick a safe square for your king'],a:(X,c)=>{const g=X.g,k=g.k[c],p=g.b[k];g.b[k]=0;const L=open(g,s=>s!==k&&!E.hit(g,s,c^1));g.b[k]=p;return L},go:(X,c,P,a)=>{const f=X.g.k[c];shift(X.g,f,a);return[{k:'mv',a:f,z:a,how:'taxi'}]}}};
   // curses pick their own victims. Nothing back means this card has nothing to do right now
   const some=(L,n)=>mix(L).slice(0,n);
+  // powers change hands: c takes them
+  const grab=(X,c,P)=>{const a=X.m[c],b=X.m[c^1],L=mix(POWERS.filter(k=>b[k])).slice(0,P>2?99:P);for(const k of L){a[k]+=b[k];b[k]=0}return[{k:'pow',L,from:c^1,to:c}]};
   const CU={
     grid:(X,c,P)=>{const mv=new Set(moves(X).map(x=>x&63)),L=own(X.g,c,(t,s)=>!X.g.fz[s]);const q=some(L.filter(s=>mv.has(s)),P);if(!q.length)return;q.forEach(s=>X.g.fz[s]=2);return q.map(s=>({k:'fz',s}))},
     lay:(X,c,P)=>{const q=some(own(X.g,c,t=>t===1),P);if(!q.length)return;q.forEach(s=>{put(X.g,s,0);X.lost[c].push(1)});return q.map(s=>({k:'die',s,how:'box'}))},
@@ -150,22 +204,39 @@ const chessCards=(E,R=n=>Math.random()*n|0)=>{
     butter:(X,c,P)=>{const L=[...new Set(moves(X).map(x=>x&63))];if(L.length<=4-P)return;X.m[c].only=some(L,4-P);return[]},
     neigh:(X,c,P)=>{const q=some(open(X.g,s=>row(s,c^1)===1||row(s,c^1)===2),P);if(!q.length)return;const p=(c^1)<<3|1;return q.map(s=>{put(X.g,s,p);return{k:'new',s,p}})},
     nice:(X,c,P)=>{X.m[c].nice=Math.max(X.m[c].nice,P);return[]},start:(X,c,P)=>{X.m[c^1].next+=P;return[]},
-    snow:(X,c,P)=>{if(!own(X.g,c,t=>t===1).length)return;X.m[c].snow=Math.max(X.m[c].snow,P);return[]}};
+    snow:(X,c,P)=>{if(!own(X.g,c,t=>t===1).length)return;X.m[c].snow=Math.max(X.m[c].snow,P);return[]},
+    cat:(X,c,P)=>{X.m[c].dry+=P;return[]},cold:(X,c,P)=>{X.m[c].cold+=P;return[]},dark:(X,c,P)=>{X.m[c].dark=Math.max(X.m[c].dark,P);return[]},oneway:(X,c,P)=>{X.m[c].oneway=Math.max(X.m[c].oneway,P);return[]},
+    wind:(X,c,P)=>{for(const d of mix([-1,1])){const ev=[];for(let i=0;i<P;i++){const a=some(own(X.g,c,(t,s)=>(s&7)+d>=0&&(s&7)+d<8&&!X.g.b[s+d]&&!ev.some(e=>e.z===s)),1)[0];if(a==null)break;shift(X.g,a,a+d);ev.push({k:'mv',a,z:a+d,how:'wind'})}if(ev.length)return ev}},
+    evict:(X,c,P)=>{const g=X.g,ev=[],been=[g.k[c]];for(let i=0;i<P;i++){const k=g.k[c],p=g.b[k];g.b[k]=0;const z=mix(E.KG[k].filter(s=>!g.b[s]&&!been.includes(s)&&!E.hit(g,s,c^1))).sort((a,b)=>row(b,c)-row(a,c))[0];g.b[k]=p;if(z==null)break;shift(g,k,z);been.push(z);ev.push({k:'mv',a:k,z,how:'step'})}return ev.length?ev:undefined},
+    found:(X,c,P)=>{const o=c^1,t=Math.max(0,...X.lost[o].filter(t=>t<=[1,3,4][P-1]));if(!t)return;const z=some(open(X.g,s=>t===1?row(s,o)===1||row(s,o)===2:row(s,o)<2),1)[0];if(z==null)return;X.lost[o].splice(X.lost[o].indexOf(t),1);put(X.g,z,o<<3|t);return[{k:'new',s:z,p:o<<3|t}]},
+    run:(X,c,P)=>{const d=c?8:-8,q=some(own(X.g,c,(t,s)=>t===1&&row(s,c)<6&&!X.g.b[s+d]),P);if(!q.length)return;return q.map(a=>{shift(X.g,a,a+d);return{k:'mv',a,z:a+d,how:'step'}})},
+    rob:(X,c,P)=>POWERS.some(k=>X.m[c][k])?grab(X,c^1,P):undefined,
+    stage:(X,c,P)=>{const q=own(X.g,c,(t,s)=>t===5&&!X.g.fz[s]);if(!q.length)return;const s=some(q,1)[0];X.g.fz[s]=P;return[{k:'fz',s}]},
+    mis:(X,c,P)=>{const ev=[],used=new Set;for(let i=0;i<P;i++){const z=mix(own(X.g,c^1,(t,s)=>!used.has(s)));let hit=null;for(const a of mix(own(X.g,c,(t,s)=>!used.has(s)))){const q=z.find(s=>!(ty(X.g,a)===1&&(s<8||s>55))&&!(ty(X.g,s)===1&&(a<8||a>55)));if(q!=null){hit=[a,q];break}}if(!hit)break;trade(X.g,...hit);hit.forEach(s=>used.add(s));ev.push({k:'sw',a:hit[0],z:hit[1]})}return ev.length?ev:undefined},
+    flood:(X,c,P)=>{if(!own(X.g,c,(t,s)=>row(s,c)===0).length)return;X.m[c].flood=Math.max(X.m[c].flood,P);return[]}};
   // what this square choice would do. A power can never leave you in checkmate
   const tryIt=(X,id,c,P,pk)=>{const Y=clone(X),ev=SU[id].go(Y,c,P,...pk);tidy(Y);return{Y,ev}};
-  const choices=(X,id,c,P,a)=>{const s=SU[id];if(a==null)return s.a(X,c,P).filter(q=>s.b?s.b(X,c,P,q).length:fine(tryIt(X,id,c,P,[q]).Y));return s.b(X,c,P,a).filter(q=>fine(tryIt(X,id,c,P,[a,q]).Y))};
+  const choices=(X,id,c,P,a)=>{const s=SU[id];if(a==null)return s.a(X,c,P).filter(q=>s.b?s.b(X,c,P,q).length:id==='dbl'?!E.chk(tryIt(X,id,c,P,[q]).Y.g):fine(tryIt(X,id,c,P,[q]).Y));return s.b(X,c,P,a).filter(q=>fine(tryIt(X,id,c,P,[a,q]).Y))};
   /* the roll. Lucky and cursed dice cancel out */
   const roll=X=>{const m=X.m[X.g.t];let want=0;if(m.load&&m.bad){m.load--;m.bad--}else if(m.load){m.load--;want=2}else if(m.bad){m.bad--;want=1}return want?want+R(3)*2:1+R(6)};
   /* pull the next card that can do something. A curse comes back already worked out (Y after, ev what happened) and never leaves you with no move */
-  function draw(X,k,P){const c=X.g.t;for(let go=0;go<2;go++){const D=X.dk[k];for(let i=0;i<D.length;i++){const id=D[i];if(k==='s'){if(SU[id].n&&!choices(X,id,c,P).length)continue;D.splice(i,1);return{id}}for(let q=0;q<5;q++){const Y=clone(X),ev=CU[id](Y,c,P);if(!ev)break;tidy(Y);if(stuck(Y))continue;D.splice(i,1);return{id,Y,ev}}}X.dk[k]=mix(Object.keys(CXC).filter(i=>CXC[i].k===k&&!CXC[i].only))}
-    const Y=clone(X);(k==='s'?SU.load:{go:CU.bad}).go(Y,c,P);return{id:k==='s'?'load':'bad',Y,ev:[]}}
+  function draw(X,k,P,mail){const c=X.g.t,v=mail?c^1:c,all=Object.keys(CXC).filter(i=>CXC[i].k===k&&!CXC[i].only);
+    // mail: the curse lands on the other side, worked out as if it were their turn
+    const hex=id=>{const Y=clone(X),ep=Y.g.ep;if(mail){Y.g.t=v;Y.g.ep=-1}const ev=CU[id](Y,v,P);if(!ev)return null;tidy(Y);const bad=stuck(Y);if(mail){Y.g.t=c;Y.g.ep=ep}return{id,Y,ev,bad:bad||mail&&stuck(Y)}};
+    for(let go=0;go<2;go++){const D=X.dk[k];for(let i=0;i<D.length;i++){const id=D[i];if(!CXC[id])continue;if(k==='s'){const S=SU[id];if(S.n?!choices(X,id,c,P).length:S.ok&&!S.ok(X,c))continue;D.splice(i,1);return{id}}for(let q=0;q<5;q++){const r=hex(id);if(!r)break;if(r.bad)continue;D.splice(i,1);return r}}X.dk[k]=mix(all.slice())}
+    if(k==='s')return{id:'load'};const Y=clone(X);CU.bad(Y,v,P);return{id:'bad',Y,ev:[]}}
+  // an even roll in checkmate: a rescue that truly gets the king out
+  const RES=['just','coat','dbl','snap','quake','cab'],saves=(X,id,P)=>{const c=X.g.t,S=SU[id];if(S.n)return choices(X,id,c,P).some(a=>!E.chk(tryIt(X,id,c,P,[a]).Y.g));const Y=clone(X);S.go(Y,c,P);return!E.chk(Y.g)};
+  function rescue(X,P){for(let go=0;go<2;go++){const D=X.dk.r;for(let i=0;i<D.length;i++)if(saves(X,D[i],P))return{id:D.splice(i,1)[0]};X.dk.r=mix(RES.slice())}return{id:'just'}}
+  // guard dogs go for whoever has the king in check. Nothing back if there's no dog or no check
+  function bite(X,c){const g=X.g,m=X.m[c],o=c^1,ev=[];for(let L;m.dog&&(L=eyes(g,g.k[c],o)).length;){const s=L[0];X.lost[o].push(ty(g,s));put(g,s,0);m.dog--;ev.push({k:'die',s,how:'dog'})}return ev}
   // the computer weighs up its choices
   const rate=(Y,c)=>{const g=Y.g,ep=g.ep;g.t=c;const a=E.peek(g);g.ep=-1;g.t=c^1;const b=-E.peek(g);g.t=c;g.ep=ep;return a*.5+b*.5};
-  function botPick(X,id,P,lv=3){const c=X.g.t,s=SU[id],cur=s.b||id!=='cab'?rate(clone(X),c):-1e9;let L=[];for(const a of s.a(X,c,P)){if(s.b)for(const z of s.b(X,c,P,a))L.push([a,z]);else L.push([a])}
-    L=mix(L).map(pk=>{const{Y}=tryIt(X,id,c,P,pk);return{pk,Y,v:E.score(Y.g)}}).filter(x=>fine(x.Y)).sort((a,b)=>b.v-a.v);if(!L.length)return null;const T=L.slice(0,14).concat(id==='door'||id==='red'?L.slice(14,30):[]);T.forEach(x=>x.v=rate(x.Y,c)+(lv<2?R(160):lv<3?R(40):0));T.sort((a,b)=>b.v-a.v);return T[0].v<cur-30&&lv>1&&id!=='cab'?null:T[0].pk}
+  function botPick(X,id,P,lv=3){const c=X.g.t,s=SU[id],must=id==='cab'||id==='dbl',cur=!must?rate(clone(X),c):-1e9;let L=[];for(const a of s.a(X,c,P)){if(s.b)for(const z of s.b(X,c,P,a))L.push([a,z]);else L.push([a])}
+    L=mix(L).map(pk=>{const{Y}=tryIt(X,id,c,P,pk);return{pk,Y,v:E.score(Y.g)}}).filter(x=>id==='dbl'?!E.chk(x.Y.g):fine(x.Y)).sort((a,b)=>b.v-a.v);if(!L.length)return null;const T=L.slice(0,14).concat(id==='door'||id==='red'?L.slice(14,30):[]);T.forEach(x=>x.v=rate(x.Y,c)+(lv<2?R(160):lv<3?R(40):0));T.sort((a,b)=>b.v-a.v);return T[0].v<cur-30&&lv>1&&!must?null:T[0].pk}
   // after a move: whoever was taken goes on the list
   const play=(X,m)=>{const c=X.g.t,u=E.make(X.g,m);if(u[1])X.lost[c^1].push(u[1]&7);return u};
   const again=(X,c)=>{X.g.t=c;X.g.ep=-1};
   /* the turn is over: everything that lasts a number of turns counts down. Returns cones that just left */
-  function endTurn(X,c){const g=X.g,m=X.m[c],gone=[];for(const k of['horse','nice','rush','strike','snow'])if(m[k])m[k]--;m.jump=m.extra=0;m.only=null;for(let s=0;s<64;s++){const p=g.b[s];if(!p||p===7)continue;if(p>>3===c){if(g.fz[s])g.fz[s]--}else if(g.sh[s])g.sh[s]--}X.co=X.co.filter(k=>{if(--k[1]>0)return true;g.b[k[0]]=0;/* it stays a moment longer if leaving would expose the player who just moved */if(E.chk(g,c)){g.b[k[0]]=7;return true}gone.push(k[0]);return false});if(g.t===c){g.t=c^1;g.ep=-1}X.n++;return gone}
-  return{SU,CU,deal,clone,take,moves,stuck,mated,choices,tryIt,roll,draw,botPick,play,again,endTurn,row,own,tidy}};
+  function endTurn(X,c){const g=X.g,m=X.m[c],gone=[];for(const k of['horse','nice','rush','strike','snow','car','smart','dark','oneway','flood'])if(m[k])m[k]--;m.jump=m.extra=0;m.only=null;for(let s=0;s<64;s++){const p=g.b[s];if(!p||p===7)continue;if(p>>3===c){if(g.fz[s])g.fz[s]--}else if(g.sh[s])g.sh[s]--}X.co=X.co.filter(k=>{if(--k[1]>0)return true;g.b[k[0]]=0;/* it stays a moment longer if leaving would expose the player who just moved */if(E.chk(g,c)){g.b[k[0]]=7;return true}gone.push(k[0]);return false});if(g.t===c){g.t=c^1;g.ep=-1}X.n++;return gone}
+  return{SU,CU,deal,mend,clone,take,moves,stuck,mated,choices,tryIt,roll,draw,rescue,bite,botPick,play,again,endTurn,row,own,tidy}};
