@@ -3,7 +3,7 @@
 import re,subprocess,hashlib,json,os
 d=os.path.dirname(os.path.abspath(__file__))+'/';out_dir=d if os.path.exists(d+'deepcuts.js') else os.path.dirname(d[:-1])+'/'
 rd=lambda f:open(d+f).read()
-out=''.join(rd(f) for f in['a_head.html','b_core.js','g_helpers.js','c_home.js','g_mods.js','d_arcade.js','k_snake.js','i_drop.js','e_dom.js','h_cards.js','j_deep.js','m_table.js','g_feel.js','n_heist.js','o_boom.js','q_hex.js','r_cards.js','r_acts.js','r_adult.js','r_acts2.js','r_street.js','r_more.js','r_look.js','r_body.js','r_home.js','r_city.js','r_life.js','r_attr.js','r_try.js','r_ties.js','r_table.js','t_chess.js','t_art.js','t_play.js','f_tail.js']).replace('/*TABLE_CSS*/',rd('table.css')+rd('city.css')+rd('chess.css'))
+out=''.join(rd(f) for f in['a_head.html','b_core.js','g_helpers.js','c_home.js','g_mods.js','d_arcade.js','k_snake.js','i_drop.js','e_dom.js','h_cards.js','j_deep.js','m_table.js','g_feel.js','n_heist.js','o_boom.js','q_hex.js','r_cards.js','r_acts.js','r_adult.js','r_acts2.js','r_street.js','r_more.js','r_look.js','r_body.js','r_home.js','r_city.js','r_life.js','r_attr.js','r_try.js','r_ties.js','s_icons.js','s_data.js','s_core.js','s_old.js','s_events.js','s_do.js','s_game.js','s_ui.js','t_chess.js','t_art.js','t_play.js','f_tail.js']).replace('/*TABLE_CSS*/',rd('table.css')+rd('city.css')+rd('sim.css')+rd('chess.css'))
 v=hashlib.sha1(open(out_dir+'deepcuts.js','rb').read()+open(out_dir+'deepcuts-words.js','rb').read()).hexdigest()[:8]
 cnt={};tot=0;c=None
 for l in open(out_dir+'deepcuts.js'):
