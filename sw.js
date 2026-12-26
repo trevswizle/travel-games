@@ -2,7 +2,7 @@
 // The page itself is network-first: with internet you always get the newest version,
 // in airplane mode or on a very slow connection it falls back to the saved copy. Icons and the Deep Cuts lists are cache-first.
 // The lists carry a version (?v=) so a new page never reads an old list while there is internet.
-const CACHE = 'travel-games-v49';
+const CACHE = 'travel-games-v50';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './deepcuts.js?v=a411d52d', './deepcuts-words.js?v=a411d52d'];
 
