@@ -99,7 +99,7 @@ const BlockDrop=()=>Arcade({id:'blocks',n:'Block Drop',how:'Tap to turn · drag 
  create(api){const CO=10,RO=20,S=24,B=Array.from({length:RO},()=>Array(CO).fill(0));let bag=[],cur,next,gT=0,lockT=0,lines=0,level=1,score=0,moves=0,gx=0,g0x=0,g0y=0,gAxis=null,gDrop=false;
   let px=0,py=0,vx=0,vy=0,rv=0,rvv=0,drop=null,clr=null,landT=0,landCells=[],nextPop=1;const rowOff=Array(RO).fill(0),rowV=Array(RO).fill(0);
   /* holding: a finger pulled down (or resting still) on the board, or the down button. The piece speeds up the longer you hold, and a new piece gets a moment before it starts */
-  let holding=false,wait=0,soft=0,finger=false,still=0,mt=0,my=0,fv=0,t0=0,fresh=false;
+  let holding=false,wait=0,soft=0,finger=false,still=0,mt=0,my=0,fv=0,t0=0,fresh=false,rows=0;
   const softOn=w=>{if(!holding){holding=true;wait=w;soft=0}},softOff=()=>{if(holding){holding=false;soft=0;api.score(score)}};
   const take=()=>{if(!bag.length)bag=shuffle(Object.keys(BSH));return bag.pop()};
   const hit=(m,x,y)=>{for(let r=0;r<m.length;r++)for(let c=0;c<m[r].length;c++)if(m[r][c]){const X=x+c,Y=y+r;if(X<0||X>=CO||Y>=RO)return true;if(Y>=0&&B[Y][X])return true}return false};
@@ -128,14 +128,15 @@ const BlockDrop=()=>Arcade({id:'blocks',n:'Block Drop',how:'Tap to turn · drag 
     if(clr){clr.t+=dt;if(clr.t>=.2)finishClear();return}if(!cur)return;
     if(drop){drop.t+=dt;const k=Math.min(1,drop.t/drop.d);py=drop.from+(drop.to-drop.from)*k*k;px=cur.x;if(k>=1){drop=null;py=cur.y;lock(true)}return}
     if(finger&&gAxis===null&&!holding&&(still+=dt)>.32)softOn(0);
-    const run=holding&&(wait-=dt)<=0;if(run){if(!soft)api.buzz('tap');soft=Math.min(1,soft+dt/.55)}const gv=run?Math.min(grav(),1/(13+30*soft)):grav();
-    if(!grounded()){gT+=dt;while(gT>=gv&&!grounded()){gT-=gv;mv(0,1);if(run)score++}lockT=0}if(grounded()){gT=0;lockT+=dt;if(lockT>(run?.13:.5)){lock(false,run);return}}
-    const ty=cur.y+(grounded()?0:Math.min(1,gT/gv));[px,vx]=spr(px,cur.x,vx,1300,dt);if(run){const o=py;py+=(ty-py)*Math.min(1,dt*60);vy=(py-o)/dt}else[py,vy]=spr(py,ty,vy,900,dt);[rv,rvv]=spr(rv,0,rvv,620,dt,.62)},
+    const run=holding&&(wait-=dt)<=0;if(run){if(!soft)api.buzz('tap');soft=Math.min(1,soft+dt/.5)}
+    // gT is how far it is through this row, 0 to 1. Holding adds speed like gravity does, from whatever speed it had
+    const v0=1/grav(),v=run?Math.max(v0,v0+(44-v0)*soft):v0;if(!grounded()){gT+=dt*v;while(gT>=1&&!grounded()){gT-=1;mv(0,1);if(run){score++;rows++}}lockT=0}if(grounded()){gT=0;lockT+=dt;if(lockT>(run?.13:.5)){lock(false,run);return}}
+    const ty=cur.y+(grounded()?0:Math.min(1,gT));[px,vx]=spr(px,cur.x,vx,1300,dt);if(run){const o=py;py+=(ty-py)*Math.min(1,dt*60);vy=Math.min(5,(py-o)/dt)}else[py,vy]=spr(py,ty,vy,900,dt);[rv,rvv]=spr(rv,0,rvv,620,dt,.62)},
    dir(d){if(drop||!cur)return;if(d==='left')mv(-1,0);else if(d==='right')mv(1,0);else if(d==='down'){if(mv(0,1)){score++;api.score(score);gT=0}}else if(d==='rot'||d==='up')turn();else if(d==='hard')hard()},
    key(k){if(k==='space')hard()},tap(){if(cur&&!drop&&!gDrop&&!holding)turn()},
    // letting go while the finger is still flicking down slams the piece. Letting go after a hold just stops the hurry
-   swipe(d){if(d==='down'){if(!gDrop&&fresh&&gAxis!=='h'&&(performance.now()-t0<280||performance.now()-mt<80&&fv>.25)){gDrop=true;softOff();hard()}}else if(d==='up'&&cur&&!gDrop&&!holding)turn()},
-   hold(on){if(on){if(cur&&!drop&&!clr)this.dir('down');softOn(.13)}else softOff()},up(){finger=false;softOff()},
+   swipe(d){if(d==='down'){if(!gDrop&&fresh&&gAxis!=='h'&&(performance.now()-t0<280||performance.now()-mt<80&&fv>.18)){gDrop=true;softOff();hard()}}else if(d==='up'&&cur&&!gDrop&&!holding)turn()},
+   hold(on){if(on){rows=0;softOn(0)}else{const tap=holding&&!rows;softOff();if(tap&&cur&&!drop&&!clr)this.dir('down')}},up(){finger=false;softOff()},
    // one gesture = one intent: once a swipe is clearly heading down it can no longer slide the piece sideways,
    // and nothing moves sideways again until the finger lifts and touches down anew
    down(x,y,id,e){gx=x;g0x=x;g0y=y;gAxis=null;gDrop=false;fresh=true;finger=true;still=0;fv=0;t0=mt=performance.now();my=e?e.clientY:0},
