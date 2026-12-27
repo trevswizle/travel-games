@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Travel Games</title>
-<meta name="claude:search" content="Travel Games: a pack of offline phone games for flights and long trips, with a colorful city theme. Has sudoku, word search, a five-letter word game, falling blocks, a full-screen subway snake with seven modes, solitaire, blackjack, a color card game, peg drop, two-player pong, chess (classic, or Multipliers with a die, super cards and curses before every turn), three board games for 1 to 4 players (Midnight Heist, a whodunit; Boomtown, buying and building property; Hexton, a hex trading and building game), City Life, a life simulator told in pop-ups, from birth to old age, with school, careers, crime, politics, fame, love, family, heists and hacking, City Clicker, an idle tapping game about taxing a growing city of potato people, and Deep Cuts, a rarest-answer trivia game with animals, food, music, movies, Barbie, My Little Pony, Zelda and Harry Potter categories.">
+<meta name="claude:search" content="Travel Games: a pack of offline phone games for flights and long trips, with a colorful city theme. Has sudoku, word search, a five-letter word game, falling blocks, a full-screen subway snake with seven modes, solitaire, blackjack, a color card game, peg drop, two-player pong, chess (classic, or Multipliers with a die, super cards and curses before every turn), three board games for 1 to 4 players (Midnight Heist, a whodunit; Boomtown, buying and building property; Hexton, a hex trading and building game), City Life, a life simulator told in pop-ups, from birth to old age, with school, careers, crime, politics, fame, love, family, heists and hacking, City Clicker, an idle tapping game about taxing a growing city of potato people, Deep Cuts, a rarest-answer trivia game with animals, food, music, movies, Barbie, My Little Pony, Zelda and Harry Potter categories, and Night Market, a match-three stall of city treats.">
 <style>
 /* VOICE: a pocket arcade printed like a city transit poster: warm, inky, a little worn
    IDEA: kraft-paper woodcut print of a downtown block; each game is a shop on the street
@@ -326,6 +326,24 @@ select,input:not([type=checkbox]){height:46px;border-radius:12px;border:1px soli
 .mc .fa{transform:rotateY(180deg);background:var(--card);border:1.5px solid var(--ink)}
 .mc .fa svg{width:62%;height:62%}
 .mc.got .fa{background:#c9f2e2}
+/* night market */
+.nm{position:relative;background:#1b1f45;box-shadow:inset 0 0 0 3px #1f1d1a,0 10px 0 #12142c;border-radius:18px;padding:8px;touch-action:none;user-select:none;-webkit-user-select:none;width:min(440px,100%);margin:0 auto;overflow:hidden}
+.nm:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 18% 12%,rgb(255 228 92/.16),transparent 28%),radial-gradient(circle at 86% 8%,rgb(255 79 168/.14),transparent 26%);pointer-events:none}
+.nm .nmg{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.nm .nmg i{aspect-ratio:1;border-radius:10px;background:rgb(239 231 214/.07)}
+.nmt{position:absolute;left:8px;top:8px;width:calc((100% - 51px)/8);aspect-ratio:1;border:0;padding:0;background:none;transform:translate(calc(var(--c)*(100% + 5px)),calc(var(--r)*(100% + 5px)));transition:transform 220ms var(--spr);z-index:1;border-radius:11px}
+.nmt svg{width:100%;height:100%;display:block;background:color-mix(in srgb,var(--paper) 18%,#2a3168);border-radius:11px;box-shadow:inset 0 0 0 1.5px rgb(255 244 224/.18),0 2px 0 rgb(0 0 0/.28)}
+.nmt.on svg,.nmt.cur svg{box-shadow:inset 0 0 0 2.5px #ffe45c,0 0 0 2px #1f1d1a}
+.nmt.hint svg{animation:nmhint .7s ease-in-out infinite}
+.nmt.pop{z-index:2;pointer-events:none}
+.nmt.pop svg{animation:nmpop .17s ease-in forwards}
+.nmt .st,.nmt .bx{position:absolute;pointer-events:none}
+.nmt .st.h{left:12%;right:12%;top:46%;height:8%;border-radius:99px;background:repeating-linear-gradient(90deg,#fff4e0 0 6px,transparent 6px 10px);box-shadow:0 0 0 1px #1f1d1a}
+.nmt .st.v{top:12%;bottom:12%;left:46%;width:8%;border-radius:99px;background:repeating-linear-gradient(#fff4e0 0 6px,transparent 6px 10px);box-shadow:0 0 0 1px #1f1d1a}
+.nmt .bx{inset:10%;border:2px dashed #ffe45c;border-radius:8px}
+@keyframes nmhint{50%{transform:scale(1.08);filter:brightness(1.18)}}
+@keyframes nmpop{to{transform:scale(.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.nmt{transition:none}.nmt.hint svg,.nmt.pop svg{animation:none}}
 /* playing cards */
 .pc{position:absolute;left:0;top:0;width:var(--cw);height:calc(var(--cw)*1.4);border-radius:calc(var(--cw)*.13);background:#fffaf0;border:1.5px solid #1f1d1a;color:#1f1d1a;box-shadow:0 2px 0 rgb(0 0 0/.18);font-family:var(--disp);user-select:none;-webkit-user-select:none;touch-action:none}
 .pc.rd{color:#e2483b}
