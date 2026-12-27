@@ -36,7 +36,7 @@ const NeonDrop=()=>Arcade({id:'drop',n:'Neon Drop',how:'Slide anywhere like a tr
    // arrows
    ()=>{const o=[];for(let k=0;k<6;k++)for(let i=-5;i<=5;i++)o.push([160+i*26,TOP+16+k*47+(5-Math.abs(i))*10]);return o}].map(f=>()=>pack(f()));
   /* ---- power-ups: what a green peg does. Three different ones on every map ---- */
-  const POW={twin:['TWIN BALL','A second ball joins in'],boom:['BOOM','Lights up everything around it'],fire:['FIREBALL','Your ball burns through pegs'],big:['BIG BALL','Your ball doubles and smashes pegs'],zap:['ZAP','Lightning jumps to 5 more pegs'],limo:['LIMO','A longer taxi for 3 shots'],sight:['LONG SIGHT','See your bounces for 3 shots'],sub:['SUBWAY','Fall off the bottom, ride back to the top']};
+  const POW={twin:['TWIN BALL','A second ball joins in'],boom:['BOOM','Lights up everything around it'],fire:['FIREBALL','Charges up your next shot'],big:['BIG BALL','Your ball doubles and smashes pegs'],zap:['ZAP','Lightning jumps to 5 more pegs'],limo:['LIMO','A longer taxi for 3 shots'],sight:['LONG SIGHT','See your bounces for 3 shots'],sub:['SUBWAY','Fall off the bottom, ride back to the top']};
   const build=()=>{const L=LAYOUTS[(level-1)%LAYOUTS.length]();pegs=L.map(([x,y,o],i)=>({x,y,bx:x,by:y,r:PR,t:'b',lit:false,go:o||null,born:i*.012+Math.random()*.08}));
    const idx=pegs.map((_,i)=>i).sort(()=>Math.random()-.5),np=Math.min(25,Math.round(pegs.length*.33));const mix=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]),kinds=mix(Object.keys(POW)).slice(0,3),far=[];
    // power-ups are a bit bigger, and spread out
@@ -65,8 +65,12 @@ const NeonDrop=()=>Arcade({id:'drop',n:'Neon Drop',how:'Slide anywhere like a tr
    if(q.hit){const k=Math.min(1,(q.t-.95)*7)*(1-out);c.globalAlpha=k;neon(c,q.win?'BALL BACK!':'NO LUCK',W/2,318,q.win?FUN.neonY:'#b9b4dd',30);c.globalAlpha=1}else{c.globalAlpha=Math.min(1,q.t*4);neon(c,'HIT NOTHING',W/2,330,FUN.neonB,20);c.fillStyle='#fff';c.font='600 13px system-ui';c.textAlign='center';c.fillText('50/50 to get your ball back',W/2,350);c.globalAlpha=1}};
   const pts=p=>p.t==='o'?100:p.t==='p'?500:10;
   const cart=()=>({x:160+Math.sin(cartT*.9)*(147-limoW/2),y:H-22,w:limoW});
-  const fire=()=>{if(phase!=='aim'||ended||balls<=0||intro<.5)return;balls--;api.extra(balls);phase='fly';shotPts=0;hits=0;tip=null;teased=false;
-   flying=[{x:LX+Math.cos(aim)*22,y:LY+Math.sin(aim)*22,vx:Math.cos(aim)*430,vy:Math.sin(aim)*430,r:BR,fire:0,sub:0,true:sight?4:0}];if(sight)sight--;trail=[];flash=1;api.buzz('ok');firePop();setReady(false)};
+  /* the fireball: the peg's flames fly up into the cannon, the cannon heats up, and the whole next shot burns. It keeps until you use it, even on to the next map */
+  let charge=0,heat=0,embers=[];
+  const flames=(c,x,y,vx,vy,r,k,time)=>{const v=Math.hypot(vx,vy)||1;for(let i=6;i>0;i--){c.globalAlpha=(.75-i*.1)*k;c.fillStyle=['#fff3b0','#ffe45c','#ffb02e','#ff7a2e','#ff4a2e','#c92a4a'][i-1];c.beginPath();c.arc(x-vx/v*i*4.6+Math.sin(time*40+i*2)*1.6,y-vy/v*i*4.6+Math.cos(time*36+i)*1.6,r*(1.5-i*.17),0,7);c.fill()}c.globalAlpha=1};
+  const chargeUp=p=>{charge++;const n=RM?6:20;for(let i=0;i<n;i++){const a=Math.random()*6.283,q=26+Math.random()*34;embers.push({x:p.x,y:p.y,mx:p.x+Math.cos(a)*q*1.7,my:p.y+Math.sin(a)*q,t:-i*.022,d:.5+Math.random()*.16,s:2.4+Math.random()*2.6,k:1/n})}hotBtn()};
+  const fire=()=>{if(phase!=='aim'||ended||balls<=0||intro<.5)return;balls--;const hot=charge>0;if(hot){charge--;embers=[];heat=0;api.shake(6);api.burst(LX+Math.cos(aim)*30,LY+Math.sin(aim)*30,26,'#ffb02e',{ang:aim,spread:1.5,sp:300,life:.5,size:4,g:60})}api.extra(balls);phase='fly';shotPts=0;hits=0;tip=null;teased=false;
+   flying=[{x:LX+Math.cos(aim)*22,y:LY+Math.sin(aim)*22,vx:Math.cos(aim)*430,vy:Math.sin(aim)*430,r:hot?BR*1.45:BR,fire:hot?99:0,sub:0,true:sight?4:0}];if(sight)sight--;trail=[];flash=1;api.buzz(hot?'win':'ok');firePop(hot);hotBtn();setReady(false)};
   // invisible trackpad: where your finger is doesn't matter, only how far it slides. slow slides = fine aim, fast slides = big turns
   const pad=new Map();
   const padDown=(id,e)=>{if(e)pad.set(id,e.clientX)};
@@ -79,6 +83,7 @@ const NeonDrop=()=>Arcade({id:'drop',n:'Neon Drop',how:'Slide anywhere like a tr
    if(p.t==='p')float(p.x,p.y-26,'BONUS!','#b46bff',true)};
   const power=(p,B)=>{const k=p.pow,b=B&&!B.gone?B:flying.find(z=>!z.gone),G='#5cff8a';api.burst(p.x,p.y,16,G,{sp:170,life:.6,size:3.5});api.buzz('ok');
    // lightning can set one off after the last ball is gone
+   if(k==='fire'&&balls>0){chargeUp(p);waves.push({x:p.x,y:p.y,l:.45,m:.45,R:44,col:'#ffb02e'});float(Math.max(112,Math.min(W-112,p.x)),p.y-26,'NEXT SHOT CHARGED!','#ffb02e',true);return}
    if(!b&&['twin','fire','big','sub'].includes(k)){score+=500;api.score(score);float(p.x,p.y-26,'+500',G,true);return}
    float(Math.max(62,Math.min(W-62,p.x)),p.y-26,POW[k][0]+'!',G,true);waves.push({x:p.x,y:p.y,l:.45,m:.45,R:34,col:G});
    if(k==='twin'&&flying.length<5)flying.push({...b,vx:-b.vx*.9||60,vy:b.vy*.9-60,my:null,st:0});
@@ -106,20 +111,21 @@ const NeonDrop=()=>Arcade({id:'drop',n:'Neon Drop',how:'Slide anywhere like a tr
    phase='aim';movePurple()};
   // feaver bins: shown once every pink peg is lit
   const BINS=[[0,64,2500],[64,128,10000],[128,192,50000],[192,256,10000],[256,320,2500]];
-  const path=()=>{const o=[];let x=LX+Math.cos(aim)*22,y=LY+Math.sin(aim)*22,vx=Math.cos(aim)*430,vy=Math.sin(aim)*430,left=sight?3:0;const h=1/240,far=sight?560:360;
+  const path=()=>{const o=[];let x=LX+Math.cos(aim)*22,y=LY+Math.sin(aim)*22,vx=Math.cos(aim)*430,vy=Math.sin(aim)*430,left=sight?3:0;const h=1/240,far=sight||charge?560:360;
    for(let i=0;i<far;i++){vy+=GR*h;x+=vx*h;y+=vy*h;if(x<BR||x>W-BR){vx=-vx*.9;x=Math.max(BR,Math.min(W-BR,x))}if(sight&&y<BR){y=BR;vy=Math.abs(vy)*.6}if(i%12===11)o.push([x,y]);if(y>H-20)break;
-    const t=cartT+i*h;let hit=null;for(const p of pegs){if(!p.go&&(p.x-x>30||x-p.x>30))continue;const q=p.go?posAt(p,t):[p.x,p.y],dx=x-q[0],dy=y-q[1],R=p.r+BR;if(dx*dx+dy*dy<R*R){hit=[q,dx,dy,R];break}}
+    const t=cartT+i*h;let hit=null;if(!charge)for(const p of pegs){if(!p.go&&(p.x-x>30||x-p.x>30))continue;const q=p.go?posAt(p,t):[p.x,p.y],dx=x-q[0],dy=y-q[1],R=p.r+BR;if(dx*dx+dy*dy<R*R){hit=[q,dx,dy,R];break}}
     if(hit){if(!left--)break;const [q,dx,dy,R]=hit,d=Math.hypot(dx,dy)||1,nx=dx/d,ny=dy/d;x=q[0]+nx*R;y=q[1]+ny*R;const vn=vx*nx+vy*ny;if(vn<0){vx-=1.66*vn*nx;vy-=1.66*vn*ny;const sp=Math.hypot(vx,vy);if(sp<90){vx*=90/sp;vy*=90/sp}}o.push([x,y,1])}}return o};
   // ---- the FIRE button: the only way to shoot (dragging just aims) ----
   const fb=$('#fireb'),fl=$('#firel');let ready=false,flash=0;
-  const setReady=on=>{if(on===ready)return;ready=on;fb.classList.toggle('off',!on);swap(fl,on?'Fire':ended?'Out':'In play');
+  const setReady=on=>{if(on===ready)return;ready=on;fb.classList.toggle('off',!on);swap(fl,on?charge?'Fireball':'Fire':ended?'Out':'In play');
    if(on)anim(fb.firstElementChild,[{transform:'scale(.82)',filter:'blur(2px)'},{transform:'scale(1)',filter:'blur(0)'}],{duration:SPR.pop.d,easing:SPR.pop.e})};
-  const firePop=()=>{const r=document.createElement('i');r.className='fring';fb.parentNode.appendChild(r);
-   const a=anim(r,[{transform:'scale(1)',opacity:.9},{transform:'scale(1.14,1.5)',opacity:0}],{duration:520,easing:'cubic-bezier(.2,.7,.3,1)'});if(a)a.onfinish=()=>r.remove();else r.remove();
+  const hotBtn=()=>fb.classList.toggle('hot',charge>0);
+  const firePop=hot=>{const r=document.createElement('i');r.className='fring'+(hot?' hot':'');fb.parentNode.appendChild(r);
+   const a=anim(r,[{transform:'scale(1)',opacity:.9},{transform:hot?'scale(1.24,2)':'scale(1.14,1.5)',opacity:0}],{duration:hot?680:520,easing:'cubic-bezier(.2,.7,.3,1)'});if(a)a.onfinish=()=>r.remove();else r.remove();
    anim(fb.firstElementChild,[{transform:'scale(.9)'},{transform:'scale(1.18)',offset:.3},{transform:'scale(1)'}],{duration:SPR.pop.d,easing:'ease-out'})};
   const press=()=>{fb.classList.add('dn');buzz('tap')},release=()=>fb.classList.remove('dn');
   fb.onpointerdown=e=>{e.preventDefault();e.stopPropagation();if(api.state==='ready'||api.state==='paused'){api.start();return}press();if(ready)fire()};
-  fb.onpointerup=fb.onpointercancel=fb.onpointerleave=release;
+  hotBtn();fb.onpointerup=fb.onpointercancel=fb.onpointerleave=release;
   build();
   return{extra0:10,label1:()=>score,
    // tap a green peg to see what it does
@@ -131,7 +137,8 @@ const NeonDrop=()=>Arcade({id:'drop',n:'Neon Drop',how:'Slide anywhere like a tr
     const nr=phase==='fly'?closing():null;if(nr){if(!near){tick=age=0;api.buzz('tap')}near=nr;nearT=.12;tick+=rdt;age+=rdt;if(tick>.3){tick=0;api.buzz('tap')}}else if(near&&fever&&slowT>.8);else if(near&&(nearT-=rdt)<=0){if(!fever&&!teased&&phase==='fly'){teased=true;float(Math.max(70,Math.min(W-70,near.g.x)),near.g.y-22,'SO CLOSE!',FUN.neonB,true)}near=null}
     ts+=((near&&!fever?(age>1.7?.45:.15):slow?.28:1)-ts)*Math.min(1,rdt*(near?16:9));if(ts>.985)ts=1;
     const cam=!RM&&near&&(!fever||slowT>.8),K=Math.min(1,rdt*(cam?6.5:4.5));zm+=((cam?2.1:1)-zm)*K;if(cam){const b=near.b,g=near.g,fx=g.x*.6+b.x*.4,fy=g.y*.6+b.y*.4;if(zm<1.06){zx=fx;zy=fy}zx+=(fx-zx)*K;zy+=(fy-zy)*K}if(zm<1.002)zm=1;
-    const dt=rdt*ts;cartT+=dt;intro=Math.min(4,intro+rdt);limoW+=((limo?108:58)-limoW)*Math.min(1,rdt*9);if(tip&&(tip.l-=rdt)<=0)tip=null;waves.forEach(w=>w.l-=rdt);waves=waves.filter(w=>w.l>0);bolts.forEach(z=>z.l-=rdt);bolts=bolts.filter(z=>z.l>0);
+    const dt=rdt*ts;cartT+=dt;intro=Math.min(4,intro+rdt);limoW+=((limo?108:58)-limoW)*Math.min(1,rdt*9);if(tip&&(tip.l-=rdt)<=0)tip=null;waves.forEach(w=>w.l-=rdt);waves=waves.filter(w=>w.l>0);
+    for(const m of embers){m.t+=rdt;if(m.t>=m.d&&!m.in){m.in=1;heat=Math.min(1,heat+m.k);api.burst(LX+Math.cos(aim)*18,LY+Math.sin(aim)*18,2,'#ffe45c',{sp:90,life:.3,size:2.4,g:0});if(heat>.98){waves.push({x:LX,y:LY,l:.5,m:.5,R:46,col:'#ffb02e'});api.buzz('ok')}}}embers=embers.filter(m=>!m.in);if(charge&&!embers.length)heat=Math.min(1,heat+rdt*3);bolts.forEach(z=>z.l-=rdt);bolts=bolts.filter(z=>z.l>0);
     for(const z of zaps){z.t-=dt;if(z.t<=0){bolts.push({a:[z.a.x,z.a.y],b:[z.b.x,z.b.y],l:.28,s:Math.random()*99});if(!z.b.lit){hitPeg(z.b,flying[0]);api.burst(z.b.x,z.b.y,6,'#bff4ff',{sp:120,life:.35,size:2.5})}}}zaps=zaps.filter(z=>z.t>0);
     pegs.forEach(p=>{pegPos(p);if(p.lit)p.lt+=rdt});
     floaters.forEach(f=>{f.l-=rdt;f.y-=rdt*(f.big?18:30)});floaters=floaters.filter(f=>f.l>0);if(msg){msg.l-=rdt;if(msg.l<=0)msg=null}
@@ -164,7 +171,7 @@ const NeonDrop=()=>Arcade({id:'drop',n:'Neon Drop',how:'Slide anywhere like a tr
     // fever bins
     if(fever){BINS.forEach(([a,z,v],i)=>{c.fillStyle=['#3b2a6b','#2b5b8a','#a8336b','#2b5b8a','#3b2a6b'][i];c.globalAlpha=.85;c.fillRect(a+1,H-34,z-a-2,34);c.globalAlpha=1;neon(c,v>=1000?v/1000+'K':v,(a+z)/2,H-12,i===2?FUN.neonY:FUN.neonB,15)})}
     // aim guide
-    if(phase==='aim'&&!ended){c.fillStyle='rgba(255,255,255,.55)';path().forEach(([x,y,b],i)=>{c.globalAlpha=Math.max(.16,.7-i*(sight?.012:.02));c.beginPath();if(b){c.strokeStyle='#5cff8a';c.lineWidth=1.6;c.arc(x,y,BR,0,7);c.stroke()}else{c.arc(x,y,2,0,7);c.fill()}});c.globalAlpha=1}
+    if(phase==='aim'&&!ended){c.fillStyle=charge?'#ffb02e':'rgba(255,255,255,.55)';path().forEach(([x,y,b],i)=>{c.globalAlpha=Math.max(charge?.3:.16,.7-i*(sight?.012:.02));c.beginPath();if(b){c.strokeStyle='#5cff8a';c.lineWidth=1.6;c.arc(x,y,BR,0,7);c.stroke()}else{c.arc(x,y,2,0,7);c.fill()}});c.globalAlpha=1}
     // pegs
     for(const p of pegs){const col=pegCol(p),age=intro-p.born,sc=age<=0?0:age<.3?1-Math.pow(1-age/.3,3)*1:1;if(sc<=0)continue;
      c.save();c.translate(p.x,p.y);c.scale(sc,sc);
@@ -177,10 +184,12 @@ const NeonDrop=()=>Arcade({id:'drop',n:'Neon Drop',how:'Slide anywhere like a tr
     // taxi catch cart
     if(!fever){const k=cart();c.save();c.translate(k.x,k.y);c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(0,16,k.w/2,4,0,0,7);c.fill();c.fillStyle=FUN.mustard;c.strokeStyle=FUN.ink;c.lineWidth=1.8;rr(c,-k.w/2,-6,k.w,18,5);c.fill();c.stroke();c.fillStyle=FUN.ink;for(let i=0;i<Math.round((k.w-4)/9);i++)c.fillRect(-k.w/2+4+i*9,4,4,4);if(k.w>70){c.fillStyle='#cfe8ff';for(let i=0;i<Math.floor((k.w-20)/16);i++)c.fillRect(-k.w/2+12+i*16,-3,10,5);c.fillStyle=FUN.ink}c.beginPath();c.arc(-k.w/2+10,13,4,0,7);c.arc(k.w/2-10,13,4,0,7);c.fill();c.fillStyle=FUN.cream;c.beginPath();c.arc(-k.w/2,-6,4,0,7);c.arc(k.w/2,-6,4,0,7);c.fill();c.stroke();c.restore()}
     // launcher (a street lamp cannon)
-    if(flash>0){c.save();c.globalAlpha=flash;c.strokeStyle=FUN.neonP;c.lineWidth=3;c.beginPath();c.arc(LX+Math.cos(aim)*26,LY+Math.sin(aim)*26,8+(1-flash)*22,0,7);c.stroke();c.restore()}c.save();c.translate(LX,LY);c.fillStyle='#2b2f55';c.strokeStyle=FUN.neonB;c.lineWidth=2;c.beginPath();c.arc(0,0,15,0,7);c.fill();c.stroke();c.rotate(aim);c.fillStyle='#3c4378';rr(c,0,-6,26,12,4);c.fill();c.stroke();if(phase==='aim'&&!ended){c.fillStyle=FUN.orange;c.beginPath();c.arc(20,0,BR,0,7);c.fill()}c.restore();
+    if(flash>0){c.save();c.globalAlpha=flash;c.strokeStyle=FUN.neonP;c.lineWidth=3;c.beginPath();c.arc(LX+Math.cos(aim)*26,LY+Math.sin(aim)*26,8+(1-flash)*22,0,7);c.stroke();c.restore()}c.save();c.translate(LX,LY);c.fillStyle='#2b2f55';c.strokeStyle=FUN.neonB;c.lineWidth=2;c.beginPath();c.arc(0,0,15,0,7);c.fill();c.stroke();if(heat>0){const g=c.createRadialGradient(0,0,8,0,0,40);g.addColorStop(0,`rgba(255,150,46,${(heat*(.5+.12*Math.sin(time*13))).toFixed(3)})`);g.addColorStop(1,'rgba(255,90,46,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,40,0,7);c.fill()}
+    c.rotate(aim);c.fillStyle='#3c4378';rr(c,0,-6,26,12,4);c.fill();if(heat>0){const g=c.createLinearGradient(0,0,26,0);g.addColorStop(0,'#c92a4a');g.addColorStop(1,'#ffb02e');c.save();c.globalAlpha=heat;c.fillStyle=g;c.fill();c.restore();c.strokeStyle=heat>.6?'#ffe45c':FUN.neonB}c.stroke();if(phase==='aim'&&!ended){if(heat>0)flames(c,21,0,-1,0,BR*(1+.15*Math.sin(time*17)),heat*.9,time);c.fillStyle=heat>.6?'#ffd76a':FUN.orange;c.beginPath();c.arc(20,0,BR,0,7);c.fill()}c.restore();
+    for(const m of embers){if(m.t<0)continue;const f=m.t/m.d,e=f*f*(3-2*f),q=1-e,x=q*q*m.x+2*q*e*m.mx+e*e*(LX+Math.cos(aim)*18),y=q*q*m.y+2*q*e*m.my+e*e*(LY+Math.sin(aim)*18);c.globalAlpha=Math.min(1,f*6);c.fillStyle=f<.4?'#ff7a2e':f<.75?'#ffb02e':'#ffe45c';c.beginPath();c.arc(x,y,m.s*(1.15-.5*e),0,7);c.fill()}c.globalAlpha=1;
     // balls
     trail.forEach(([x,y],i)=>{c.globalAlpha=i/trail.length*.35;c.fillStyle=FUN.orange;c.beginPath();c.arc(x,y,BR*(.3+.7*i/trail.length),0,7);c.fill()});c.globalAlpha=1;
-    for(const b of flying){c.save();if(b.fire>0){const v=Math.hypot(b.vx,b.vy)||1,k=Math.min(1,b.fire*2);for(let i=6;i>0;i--){c.globalAlpha=(.75-i*.1)*k;c.fillStyle=['#fff3b0','#ffe45c','#ffb02e','#ff7a2e','#ff4a2e','#c92a4a'][i-1];c.beginPath();c.arc(b.x-b.vx/v*i*4.6+Math.sin(time*40+i*2)*1.6,b.y-b.vy/v*i*4.6+Math.cos(time*36+i)*1.6,b.r*(1.5-i*.17),0,7);c.fill()}c.globalAlpha=1}
+    for(const b of flying){c.save();if(b.fire>0)flames(c,b.x,b.y,b.vx,b.vy,b.r,Math.min(1,b.fire*2),time);
      if(b.sub){c.strokeStyle='#5cff8a';c.lineWidth=1.6;c.beginPath();c.arc(b.x,b.y,b.r+3+Math.sin(time*9),0,7);c.stroke()}
      c.shadowColor=b.fire>0?'#ff5a2e':FUN.orange;c.shadowBlur=slow||b.fire>0?18:8;c.fillStyle=b.fire>0?'#ffd76a':FUN.orange;c.beginPath();c.arc(b.x,b.y,b.r,0,7);c.fill();c.shadowBlur=0;c.fillStyle='rgba(255,255,255,.8)';c.beginPath();c.arc(b.x-b.r*.36,b.y-b.r*.36,b.r*.36,0,7);c.fill();c.restore()}
     // rings and lightning
@@ -194,7 +203,7 @@ const NeonDrop=()=>Arcade({id:'drop',n:'Neon Drop',how:'Slide anywhere like a tr
     const left=pegs.filter(p=>p.t==='o'&&!p.lit).length;c.save();c.font='700 11px ui-monospace,monospace';c.textAlign='left';c.fillStyle='rgba(255,255,255,.75)';c.fillText('LEVEL '+level,10,18);c.textAlign='right';c.fillStyle=FUN.neonP;c.fillText(left+' PINK LEFT',W-10,18);c.fillStyle=FUN.neonY;c.fillText('x'+mult(),W-10,32);c.restore();
     // balls left as dots under the launcher
     for(let i=0;i<Math.min(balls,15);i++){c.fillStyle=FUN.orange;c.globalAlpha=.85;c.beginPath();c.arc(10+i*9,32,3,0,7);c.fill()}c.globalAlpha=1;
-    let hx0=10;for(const [k,n] of [['limo',Math.min(3,limo)],['sight',sight]])if(n){c.save();c.fillStyle='rgba(92,255,138,.16)';c.strokeStyle='#5cff8a';c.lineWidth=1.2;rr(c,hx0,40,34,18,9);c.fill();c.stroke();c.translate(hx0+11,49);c.scale(.8,.8);glyph(c,k,'#5cff8a');c.restore();c.fillStyle='#fff';c.font='700 12px ui-monospace,monospace';c.textAlign='left';c.fillText(n,hx0+21,53.5);hx0+=39}
+    let hx0=10;for(const [k,n] of [['fire',charge],['limo',Math.min(3,limo)],['sight',sight]])if(n){c.save();c.fillStyle='rgba(92,255,138,.16)';c.strokeStyle='#5cff8a';c.lineWidth=1.2;rr(c,hx0,40,34,18,9);c.fill();c.stroke();c.translate(hx0+11,49);c.scale(.8,.8);glyph(c,k,'#5cff8a');c.restore();c.fillStyle='#fff';c.font='700 12px ui-monospace,monospace';c.textAlign='left';c.fillText(n,hx0+21,53.5);hx0+=39}
     // each map introduces its power-ups by name
     if(intro<3&&phase==='aim'&&!tip){c.globalAlpha=Math.min(1,intro*2.5,(3-intro)*2);for(const p of pegs)if(p.t==='g'&&!p.lit)tag(c,p.x,p.y-p.r-5,POW[p.pow][0]);c.globalAlpha=1}
     if(tip&&pegs.includes(tip.p)){c.globalAlpha=Math.min(1,tip.l*3,(3.2-tip.l)*8);tag(c,tip.p.x,tip.p.y-tip.p.r-5,POW[tip.p.pow][0],POW[tip.p.pow][1]);c.globalAlpha=1}

@@ -43,6 +43,14 @@ html.lock,html.lock body{touch-action:none;overscroll-behavior:none;-webkit-user
 .fire.dn{transform:translateY(6px);box-shadow:0 1px 0 #a3125a,0 0 0 3px #1f1d1a,0 4px 10px rgba(255,79,168,.35)}
 .fire.off{background:linear-gradient(180deg,#5e5774,#423c56);color:rgba(255,255,255,.55);box-shadow:0 7px 0 #2a2638,0 0 0 3px #1f1d1a,0 6px 14px rgba(0,0,0,.18);cursor:default}
 .fire.off::after{opacity:.25}.fire.off .fb i{transform:scale(.6);opacity:.35}
+.fire.hot{background:linear-gradient(180deg,#ffc13d,#ff6a2e 62%,#d92c3f);box-shadow:0 7px 0 #8f1f26,0 0 0 3px #1f1d1a,0 10px 30px rgba(255,122,46,.6)}
+.fire.hot.dn{box-shadow:0 1px 0 #8f1f26,0 0 0 3px #1f1d1a,0 4px 12px rgba(255,122,46,.5)}
+.fire.hot.off{background:linear-gradient(180deg,#8a5a4a,#5c3340);box-shadow:0 7px 0 #38202a,0 0 0 3px #1f1d1a,0 6px 16px rgba(255,122,46,.25)}
+.fire.hot .fb i{background:radial-gradient(circle at 50% 65%,#fff3b0 0 26%,#ffd23d 45%,#ff7a2e 100%);animation:fhot .5s ease-in-out infinite alternate}
+.fire.hot::before{content:"";position:absolute;inset:-5px;border-radius:26px;box-shadow:0 0 20px 3px rgba(255,150,46,.75);opacity:.5;animation:fglow .8s ease-in-out infinite alternate;pointer-events:none}.fire.hot.off::before{animation:none;opacity:.2}
+@keyframes fhot{from{box-shadow:0 0 0 2px #1f1d1a,0 0 8px 1px #ffb02e}to{box-shadow:0 0 0 2px #1f1d1a,0 -2px 18px 5px #ff7a2e}}@keyframes fglow{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fire.hot .fb i,.fire.hot::before{animation:none}}
+.fring.hot{border-color:#ffb02e;box-shadow:0 0 26px #ff7a2e}
 .fring{position:absolute;left:0;right:0;top:0;height:66px;border-radius:22px;border:3px solid #ff4fa8;pointer-events:none;box-shadow:0 0 18px #ff4fa8}
 .dc{max-width:480px;margin:0 auto;min-width:0;overflow-x:hidden;display:flex;flex-direction:column;gap:12px;padding-bottom:28px}
 .dch{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:4px}.dch b{font:700 22px/1.1 var(--disp)}.dch span{color:var(--ink2);font-size:14px;line-height:1.35}

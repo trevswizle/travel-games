@@ -22,9 +22,9 @@ const SPR={snap:spring(620,40),pop:spring(520,28),glide:spring(400,22),soft:spri
 document.documentElement.style.setProperty('--spr',SPR.glide.e);document.documentElement.style.setProperty('--sprd',SPR.glide.d+'ms');
 const anim=(el,kf,o)=>el&&!RM&&el.animate?el.animate(kf,o):null;
 const blurIn=el=>anim(el,[{opacity:0,filter:'blur(4px)',transform:'scale(.93)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:SPR.snap.d,easing:SPR.snap.e});
-function swap(el,txt){if(!el)return;txt=String(txt);if(el.textContent===txt)return;if(RM||el._sw){el.textContent=txt;return}
-  const a=el.animate([{opacity:1,filter:'blur(0)',transform:'scale(1)'},{opacity:0,filter:'blur(4px)',transform:'scale(.86)'}],{duration:80,easing:'ease-in'});el._sw=1;
-  a.onfinish=a.oncancel=()=>{el.textContent=txt;el._sw=0;anim(el,[{opacity:0,filter:'blur(4px)',transform:'scale(1.12)'},{opacity:1,filter:'blur(0)',transform:'scale(1)'}],{duration:SPR.pop.d,easing:SPR.pop.e})}}
+function swap(el,txt){if(!el)return;txt=String(txt);if(el._sw)el._sv=txt;if(el.textContent===txt)return;if(RM||el._sw){el.textContent=txt;return}
+  const a=el.animate([{opacity:1,filter:'blur(0)',transform:'scale(1)'},{opacity:0,filter:'blur(4px)',transform:'scale(.86)'}],{duration:80,easing:'ease-in'});el._sw=1;el._sv=txt;
+  a.onfinish=a.oncancel=()=>{el.textContent=el._sv;el._sw=0;anim(el,[{opacity:0,filter:'blur(4px)',transform:'scale(1.12)'},{opacity:1,filter:'blur(0)',transform:'scale(1)'}],{duration:SPR.pop.d,easing:SPR.pop.e})}}
 const shakeEl=(el,a=8)=>anim(el,{transform:[0,a,-a*.78,a*.55,-a*.34,a*.16,0].map(v=>`translateX(${v}px)`)},{duration:420,easing:'linear'});
 
 /* ---------- HAPTICS ---------- */

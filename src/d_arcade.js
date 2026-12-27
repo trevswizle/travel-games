@@ -32,7 +32,7 @@ function Arcade(def){
   function showOv(b,s,em){ov.innerHTML=`<b>${b}</b><span>${s}</span><em>${em}</em>`;ov.hidden=false;blurIn(ov)}
   function hideOv(){const a=anim(ov,{opacity:[1,0],filter:['blur(0)','blur(6px)']},{duration:130,easing:'ease-in'});const f=()=>{ov.hidden=true};a?a.onfinish=f:f()}
   function start(){if(state==='ready'){state='play';hideOv();G.start&&G.start()}else if(state==='paused'){state='play';hideOv();hp.innerHTML=ICO.pause}}
-  function pause(){if(state!=='play')return;state='paused';showOv('Paused',def.how,'Tap to resume');hp.innerHTML=ICO.play}
+  function pause(){if(state!=='play')return;state='paused';G.hold&&G.hold(false);showOv('Paused',def.how,'Tap to resume');hp.innerHTML=ICO.play}
   function gameOver(o={}){if(state==='over')return;state='over';const sc=o.score??0,nb=!def.l2&&sc>best;if(nb){best=sc;LS.set('best_'+def.id,best);swap(hb,best)}buzz(o.win?'win':'bad');
     later(()=>showModal(`<h2>${o.title||'Game over'}</h2><p>${o.text||`Score ${sc}${nb?' · new best!':best?` · best ${best}`:''}`}</p><button class="btn" data-m="n">Play again</button><button class="btn alt" data-m="h">All games</button>`,{n:()=>{restart()},h:()=>{closeModal();location.hash=''}}),550)}
   hp.onclick=()=>state==='play'?pause():start();
@@ -43,13 +43,13 @@ function Arcade(def){
     if(state==='ready'||state==='paused'){start();if(!def.tapStart)return}if(state!=='play')return;const p=loc(e);ptrs.set(e.pointerId,{sx:e.clientX,sy:e.clientY,t:performance.now()});G.down&&G.down(p.x,p.y,e.pointerId,e)};
   const pm=e=>{if(state!=='play'||!ptrs.has(e.pointerId))return;const p=loc(e);G.move&&G.move(p.x,p.y,e.pointerId,e);
     if(def.liveSwipe&&G.swipe){const s=ptrs.get(e.pointerId);if(def.swipeOnce&&s.fired)return;const dx=e.clientX-s.sx,dy=e.clientY-s.sy;if(Math.max(Math.abs(dx),Math.abs(dy))>=16){G.swipe(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));s.sx=e.clientX;s.sy=e.clientY;s.fired=true}}};
-  const up=e=>{const s=ptrs.get(e.pointerId);if(!s)return;ptrs.delete(e.pointerId);if(state!=='play')return;if(s.fired){G.up&&G.up(e.pointerId);return}const dx=e.clientX-s.sx,dy=e.clientY-s.sy,d=Math.hypot(dx,dy),p=loc(e);
+  const up=e=>{const s=ptrs.get(e.pointerId);if(!s)return;ptrs.delete(e.pointerId);if(state!=='play')return;if(s.fired||e.type==='pointercancel'){G.up&&G.up(e.pointerId);return}const dx=e.clientX-s.sx,dy=e.clientY-s.sy,d=Math.hypot(dx,dy),p=loc(e);
     if(d<12&&performance.now()-s.t<350)G.tap&&G.tap(p.x,p.y);else if(d>=28)G.swipe&&G.swipe(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));G.up&&G.up(e.pointerId)};
   document.addEventListener('pointerdown',pd,{passive:false});document.addEventListener('pointermove',pm);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
   lockScreen(true);
   document.querySelectorAll('.dpad button,.bpad button').forEach(b=>{let rt=null;const d=b.dataset.d;
-    b.addEventListener('pointerdown',e=>{e.preventDefault();if(state==='ready'||state==='paused')start();if(state!=='play')return;buzz('tap');b.classList.add('dn');G.dir(d);if(['left','right','down'].includes(d)&&def.pad==='blocks'){rt=setTimeout(function rep(){if(state==='play')G.dir(d);rt=setTimeout(rep,55)},180)}});
-    const s=()=>{clearTimeout(rt);b.classList.remove('dn')};b.addEventListener('pointerup',s);b.addEventListener('pointercancel',s);b.addEventListener('pointerleave',s)});
+    b.addEventListener('pointerdown',e=>{e.preventDefault();if(state==='ready'||state==='paused')start();if(state!=='play')return;buzz('tap');b.classList.add('dn');if(d==='down'&&G.hold){G.hold(true);return}G.dir(d);if(['left','right'].includes(d)&&def.pad==='blocks'){rt=setTimeout(function rep(){if(state==='play')G.dir(d);rt=setTimeout(rep,55)},180)}});
+    const s=()=>{clearTimeout(rt);if(d==='down'&&G.hold&&b.classList.contains('dn'))G.hold(false);b.classList.remove('dn')};b.addEventListener('pointerup',s);b.addEventListener('pointercancel',s);b.addEventListener('pointerleave',s)});
   onKey=e=>{const K={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'}[e.key];
     if(e.key==='p'||e.key==='P'){state==='play'?pause():start();return}
     if(e.key===' '||e.key==='Enter'){e.preventDefault();if(state!=='play'){start();if(!def.tapStart)return}if(G.key)G.key('space');else if(G.tap)G.tap(def.W/2,def.H/2);return}
@@ -95,21 +95,24 @@ const BCOL={I:'#2bb3a3',O:'#f4b63f',T:'#9b5fd0',S:'#6cc04a',Z:'#ff6f59',J:'#4a8f
 const rotM=m=>m[0].map((_,i)=>m.map(r=>r[i]).reverse());
 function blockCell(c,x,y,s,col){c.fillStyle=col;rr(c,x+1,y+1,s-2,s-2,3);c.fill();c.fillStyle='rgba(255,255,255,.22)';c.fillRect(x+3,y+3,s-6,2.5);c.lineWidth=1.6;c.strokeStyle='#1f1d1a';c.stroke();c.fillStyle='rgba(255,248,232,.6)';c.fillRect(x+s*.32,y+s*.3,s*.36,s*.28)}
 const spr=(x,t,v,k,dt,z=.9)=>{const a=k*(t-x)-2*Math.sqrt(k)*z*v;v+=a*dt;return[x+v*dt,v]};
-const BlockDrop=()=>Arcade({id:'blocks',n:'Block Drop',how:'Tap to turn · drag to slide · swipe down to drop',W:330,H:480,extra:'Lines',pad:'blocks',
+const BlockDrop=()=>Arcade({id:'blocks',n:'Block Drop',how:'Tap to turn · drag to slide · hold to speed up · flick down to drop',W:330,H:480,extra:'Lines',pad:'blocks',
  create(api){const CO=10,RO=20,S=24,B=Array.from({length:RO},()=>Array(CO).fill(0));let bag=[],cur,next,gT=0,lockT=0,lines=0,level=1,score=0,moves=0,gx=0,g0x=0,g0y=0,gAxis=null,gDrop=false;
   let px=0,py=0,vx=0,vy=0,rv=0,rvv=0,drop=null,clr=null,landT=0,landCells=[],nextPop=1;const rowOff=Array(RO).fill(0),rowV=Array(RO).fill(0);
+  /* holding: a finger pulled down (or resting still) on the board, or the down button. The piece speeds up the longer you hold, and a new piece gets a moment before it starts */
+  let holding=false,wait=0,soft=0,finger=false,still=0,mt=0,my=0,fv=0,t0=0,fresh=false;
+  const softOn=w=>{if(!holding){holding=true;wait=w;soft=0}},softOff=()=>{if(holding){holding=false;soft=0;api.score(score)}};
   const take=()=>{if(!bag.length)bag=shuffle(Object.keys(BSH));return bag.pop()};
   const hit=(m,x,y)=>{for(let r=0;r<m.length;r++)for(let c=0;c<m[r].length;c++)if(m[r][c]){const X=x+c,Y=y+r;if(X<0||X>=CO||Y>=RO)return true;if(Y>=0&&B[Y][X])return true}return false};
-  const spawn=()=>{const k=next||take();next=take();nextPop=0;const m=BSH[k].map(r=>r.slice());cur={k,m,x:Math.floor((CO-m[0].length)/2),y:k==='I'?-1:0};lockT=0;moves=0;gT=0;px=cur.x;py=cur.y-1.2;vx=vy=0;rv=rvv=0;if(hit(cur.m,cur.x,cur.y))api.over({score})};
+  const spawn=()=>{const k=next||take();next=take();nextPop=0;const m=BSH[k].map(r=>r.slice());cur={k,m,x:Math.floor((CO-m[0].length)/2),y:k==='I'?-1:0};lockT=0;moves=0;gT=0;soft=0;fresh=false;if(holding)wait=.28;px=cur.x;py=cur.y-1.2;vx=vy=0;rv=rvv=0;if(hit(cur.m,cur.x,cur.y))api.over({score})};
   const grounded=()=>hit(cur.m,cur.x,cur.y+1);
   const mv=(dx,dy)=>{if(!hit(cur.m,cur.x+dx,cur.y+dy)){cur.x+=dx;cur.y+=dy;if(moves<15){lockT=0;if(dx)moves++}return true}if(dx){vx+=dx*-3}return false};
   const turn=()=>{if(cur.k==='O'){rv=.25;return true}const m=rotM(cur.m);for(const k of [0,-1,1,-2,2])if(!hit(m,cur.x+k,cur.y)){cur.m=m;cur.x+=k;rv=-Math.PI/2;rvv=0;if(moves<15){lockT=0;moves++}return true}return false};
   const grav=()=>Math.max(.05,.8*Math.pow(.84,level-1));
   const ghost=()=>{let y=cur.y;while(!hit(cur.m,cur.x,y+1))y++;return y};
   const cellsOf=(y=cur.y)=>{const o=[];cur.m.forEach((row,r)=>row.forEach((v,c)=>{if(v)o.push([cur.x+c,y+r])}));return o};
-  const lock=(hard)=>{let top=false;const cs=cellsOf();cs.forEach(([x,y])=>{if(y<0)top=true;else B[y][x]=cur.k});if(top)return api.over({score});
-    landCells=cs;landT=.22;const bottom=Math.max(...cs.map(c=>c[1]));cs.filter(c=>c[1]===bottom).forEach(([x,y])=>api.burst((x+.5)*S,(y+1)*S,hard?5:2,api.C.ink2,{ang:-Math.PI/2,spread:2.6,sp:hard?120:60,life:.45,size:2.2,g:420}));
-    api.shake(hard?4:1.2);api.buzz(hard?'ok':'tap');
+  const lock=(hard,fast)=>{let top=false;if(fast)api.score(score);const cs=cellsOf();cs.forEach(([x,y])=>{if(y<0)top=true;else B[y][x]=cur.k});if(top)return api.over({score});
+    landCells=cs;landT=.22;const bottom=Math.max(...cs.map(c=>c[1]));cs.filter(c=>c[1]===bottom).forEach(([x,y])=>api.burst((x+.5)*S,(y+1)*S,hard?5:fast?3:2,api.C.ink2,{ang:-Math.PI/2,spread:2.6,sp:hard?120:fast?95:60,life:.45,size:2.2,g:420}));
+    api.shake(hard?4:fast?2.2:1.2);api.buzz(hard?'ok':'tap');
     const full=[];for(let r=0;r<RO;r++)if(B[r].every(Boolean))full.push(r);
     if(full.length){clr={rows:full,t:0};full.forEach(r=>{for(let x=0;x<CO;x++)api.burst((x+.5)*S,(r+.5)*S,3,FUNC[rand(8)],{sp:180,life:.8,size:4,sq:1,g:600})});api.shake(2+full.length*1.5);api.buzz(full.length>=4?'win':'ok');cur=null}
     else spawn()};
@@ -124,15 +127,20 @@ const BlockDrop=()=>Arcade({id:'blocks',n:'Block Drop',how:'Tap to turn · drag 
     for(let r=0;r<RO;r++)if(rowOff[r]<0||rowV[r]){rowV[r]+=70*dt;rowOff[r]+=rowV[r]*dt;if(rowOff[r]>=0){rowOff[r]=0;if(rowV[r]>4)rowV[r]*=-.2;else rowV[r]=0}}
     if(clr){clr.t+=dt;if(clr.t>=.2)finishClear();return}if(!cur)return;
     if(drop){drop.t+=dt;const k=Math.min(1,drop.t/drop.d);py=drop.from+(drop.to-drop.from)*k*k;px=cur.x;if(k>=1){drop=null;py=cur.y;lock(true)}return}
-    if(!grounded()){gT+=dt;if(gT>=grav()){gT=0;mv(0,1)}lockT=0}else{lockT+=dt;if(lockT>.5){lock(false);return}}
-    const ty=cur.y+(grounded()?0:Math.min(1,gT/grav()));[px,vx]=spr(px,cur.x,vx,1300,dt);[py,vy]=spr(py,ty,vy,900,dt);[rv,rvv]=spr(rv,0,rvv,620,dt,.62)},
+    if(finger&&gAxis===null&&!holding&&(still+=dt)>.32)softOn(0);
+    const run=holding&&(wait-=dt)<=0;if(run){if(!soft)api.buzz('tap');soft=Math.min(1,soft+dt/.55)}const gv=run?Math.min(grav(),1/(13+30*soft)):grav();
+    if(!grounded()){gT+=dt;while(gT>=gv&&!grounded()){gT-=gv;mv(0,1);if(run)score++}lockT=0}if(grounded()){gT=0;lockT+=dt;if(lockT>(run?.13:.5)){lock(false,run);return}}
+    const ty=cur.y+(grounded()?0:Math.min(1,gT/gv));[px,vx]=spr(px,cur.x,vx,1300,dt);if(run){const o=py;py+=(ty-py)*Math.min(1,dt*60);vy=(py-o)/dt}else[py,vy]=spr(py,ty,vy,900,dt);[rv,rvv]=spr(rv,0,rvv,620,dt,.62)},
    dir(d){if(drop||!cur)return;if(d==='left')mv(-1,0);else if(d==='right')mv(1,0);else if(d==='down'){if(mv(0,1)){score++;api.score(score);gT=0}}else if(d==='rot'||d==='up')turn();else if(d==='hard')hard()},
-   key(k){if(k==='space')hard()},tap(){if(cur&&!drop&&!gDrop)turn()},swipe(d){if(d==='down'){if(!gDrop)hard();gDrop=true}else if(d==='up'&&cur&&!gDrop)turn()},
+   key(k){if(k==='space')hard()},tap(){if(cur&&!drop&&!gDrop&&!holding)turn()},
+   // letting go while the finger is still flicking down slams the piece. Letting go after a hold just stops the hurry
+   swipe(d){if(d==='down'){if(!gDrop&&fresh&&gAxis!=='h'&&(performance.now()-t0<280||performance.now()-mt<80&&fv>.25)){gDrop=true;softOff();hard()}}else if(d==='up'&&cur&&!gDrop&&!holding)turn()},
+   hold(on){if(on){if(cur&&!drop&&!clr)this.dir('down');softOn(.13)}else softOff()},up(){finger=false;softOff()},
    // one gesture = one intent: once a swipe is clearly heading down it can no longer slide the piece sideways,
-   // the drop fires mid-swipe, and nothing moves sideways again until the finger lifts and touches down anew
-   down(x,y){gx=x;g0x=x;g0y=y;gAxis=null;gDrop=false},
-   move(x,y){if(gAxis===null){const dx=x-g0x,dy=y-g0y;if(dy>S*.55&&dy>Math.abs(dx)*1.1)gAxis='v';else if(Math.abs(dx)>=S*.85)gAxis='h'}
-    if(gAxis==='v'){if(!gDrop&&y-g0y>S*1.4){gDrop=true;hard()}return}
+   // and nothing moves sideways again until the finger lifts and touches down anew
+   down(x,y,id,e){gx=x;g0x=x;g0y=y;gAxis=null;gDrop=false;fresh=true;finger=true;still=0;fv=0;t0=mt=performance.now();my=e?e.clientY:0},
+   move(x,y,id,e){if(e){const n=performance.now(),q=Math.max(1,n-mt);fv+=((e.clientY-my)/q-fv)*Math.min(1,q/30);mt=n;my=e.clientY}if(gAxis===null){const dx=x-g0x,dy=y-g0y;if(dy>S*.55&&dy>Math.abs(dx)*1.1){gAxis='v';softOn(0)}else if(Math.abs(dx)>=S*.85){gAxis='h';softOff()}}
+    if(gAxis==='v')return;
     if(gDrop||!cur||drop)return;while(x-gx>=S*.85){mv(1,0);gx+=S*.85}while(gx-x>=S*.85){mv(-1,0);gx-=S*.85}},
    draw(c,time){const d=this._d||(this._d={city:cityRow(7,240,60,190,24,44)});
     const g=c.createLinearGradient(0,0,0,480);g.addColorStop(0,'#1b1f45');g.addColorStop(.7,'#3b2a62');g.addColorStop(1,'#5a2f5e');c.fillStyle=g;c.fillRect(0,0,240,480);
@@ -150,6 +158,8 @@ const BlockDrop=()=>Arcade({id:'blocks',n:'Block Drop',how:'Tap to turn · drag 
       if(fl){const t=clr.t/.2,s=S*(1-t*.9);c.globalAlpha=1-t;blockCell(c,k*S+(S-s)/2,r*S+(S-s)/2,s,FUN.cream);c.globalAlpha=1;continue}
       const land=landT>0&&landCells.some(([x,y])=>x===k&&y===r);blockCell(c,k*S,(r+rowOff[r])*S,S,BCOL[B[r][k]]);if(land){c.fillStyle=`rgba(255,250,235,${landT/.22*.6})`;c.fillRect(k*S+1,(r+rowOff[r])*S+1,S-2,S-2)}}}
     if(cur){const n=cur.m.length;if(!drop){const gy=ghost();cur.m.forEach((row,r)=>row.forEach((v,k)=>{if(v&&gy+r>=0){c.strokeStyle='rgba(255,244,224,.5)';c.setLineDash([3,3]);c.lineWidth=1.4;c.strokeRect((px+k)*S+3,(gy+r)*S+3,S-6,S-6);c.setLineDash([])}}))}
+     // speed lines while you hold
+     if(!drop&&soft>.15){const top=c=>{for(let r=0;r<n;r++)if(cur.m[r][c])return r;return-1};c.save();c.lineCap='round';c.lineWidth=2.4;for(let k=0;k<cur.m[0].length;k++){const r=top(k);if(r<0)continue;for(const q of [.28,.72]){const L=(26+34*Math.abs(Math.sin(k*7+q*9+time*22)))*soft,y0=(py+r)*S-4,x0=(px+k+q)*S,g=c.createLinearGradient(0,y0-L,0,y0);g.addColorStop(0,'rgba(255,244,224,0)');g.addColorStop(1,`rgba(255,244,224,${(.55*soft).toFixed(2)})`);c.strokeStyle=g;c.beginPath();c.moveTo(x0,y0-L);c.lineTo(x0,y0);c.stroke()}}c.restore()}
      if(drop){for(let i=3;i>=1;i--){const ty=py-i*.9;if(ty<drop.from)continue;c.globalAlpha=.14*(4-i);cur.m.forEach((row,r)=>row.forEach((v,k)=>{if(v)blockCell(c,(px+k)*S,(ty+r)*S,S,BCOL[cur.k])}));c.globalAlpha=1}}
      c.save();c.translate((px+n/2)*S,(py+n/2)*S);c.rotate(rv);cur.m.forEach((row,r)=>row.forEach((v,k)=>{if(v&&py+r>-1)blockCell(c,(k-n/2)*S,(r-n/2)*S,S,BCOL[cur.k])}));c.restore()}}}}});
 
