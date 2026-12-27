@@ -152,7 +152,8 @@ chess:'<rect class="ik" x="4" y="4" width="40" height="40" rx="8"/>'+[[0,0],[2,0
 heist:'<path class="ik" d="M5 21L24 6l19 15z"/><path class="br" d="M15 19h18l4 7-13 16L11 26z" style="stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round"/><path class="st" style="stroke-width:1.9" d="M11 26h26M19 19l5 23 5-23"/><path class="kr" d="M15.5 21.5h5l-1.6 3h-5.4z"/>',
 boom:'<rect class="ik" x="5" y="22" width="12" height="21" rx="1.5"/><rect class="br" x="18" y="8" width="13" height="35" rx="1.5" style="stroke:var(--ink);stroke-width:2"/><rect class="tx" x="32" y="17" width="12" height="26" rx="1.5" style="stroke:var(--ink);stroke-width:2"/>'+[[9,27],[9,34],[22.5,13],[22.5,20],[22.5,27],[22.5,34],[36,22],[36,29],[36,36]].map(([x,y])=>`<rect class="kr" x="${x}" y="${y}" width="4" height="4"/>`).join(''),
 city:'<rect class="tx" x="6" y="9" width="25" height="33" rx="4" style="stroke:var(--ink);stroke-width:2.200" transform="rotate(-9 18 26)"/><rect class="pp" x="17" y="6" width="26" height="35" rx="4" style="stroke:var(--ink);stroke-width:2.400" transform="rotate(7 30 24)"/><g transform="rotate(7 30 24)"><circle class="ik" cx="30" cy="17" r="5.200"/><path class="br" d="M20.500 34q0-10 9.500-10t9.500 10z" style="stroke:var(--ink);stroke-width:2"/></g>',
-hex:[[24,13,'br'],[14.5,29.5,'tx'],[33.5,29.5,'sg']].map(([x,y,c])=>`<path class="${c}" style="stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round" d="M${x} ${y-10.5}l9.2 5.25v10.5L${x} ${y+10.5}l-9.2-5.25v-10.5z"/>`).join('')+'<path class="ik" d="M19.5 17v-6l4.5-3.6 4.5 3.6v6z"/>'});
+hex:[[24,13,'br'],[14.5,29.5,'tx'],[33.5,29.5,'sg']].map(([x,y,c])=>`<path class="${c}" style="stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round" d="M${x} ${y-10.5}l9.2 5.25v10.5L${x} ${y+10.5}l-9.2-5.25v-10.5z"/>`).join('')+'<path class="ik" d="M19.5 17v-6l4.5-3.6 4.5 3.6v6z"/>',
+market:'<rect class="ik" x="5" y="8" width="38" height="32" rx="6"/><circle class="tx" cx="16" cy="20" r="6"/><circle class="br" cx="32" cy="20" r="6"/><circle class="sg" cx="24" cy="32" r="6"/><circle class="kr" cx="16" cy="20" r="2.2"/><path class="st" style="stroke:var(--kraft);stroke-width:2" d="M10 8V5h28v3"/>'});
 const svgI=(k,cls='')=>`<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#ink)">${IC[k]||''}</g></svg>`;
 
 /* ---------- GAME REGISTRY ---------- */
@@ -175,6 +176,7 @@ const GAMES=[
  {id:'blackjack',n:'Blackjack',s:'BEAT THE DEALER',c:'cards'},
  {id:'g2048',n:'2048',s:'SLIDE & MERGE',c:'puzzle'},
  {id:'memory',n:'City Match',s:'FIND THE PAIRS',c:'puzzle'},
+ {id:'market',n:'Night Market',s:'MATCH THREE',c:'puzzle'},
  {id:'sudoku',n:'Sudoku',s:'1 TO 9',c:'puzzle'},
  {id:'deep',n:'Deep Cuts',s:'RAREST ANSWER WINS',c:'words'},
  {id:'wordle',n:'Wordle',s:'SIX GUESSES',c:'words'},
