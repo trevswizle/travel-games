@@ -154,12 +154,12 @@ boom:'<rect class="ik" x="5" y="22" width="12" height="21" rx="1.5"/><rect class
 city:'<rect class="tx" x="6" y="9" width="25" height="33" rx="4" style="stroke:var(--ink);stroke-width:2.200" transform="rotate(-9 18 26)"/><rect class="pp" x="17" y="6" width="26" height="35" rx="4" style="stroke:var(--ink);stroke-width:2.400" transform="rotate(7 30 24)"/><g transform="rotate(7 30 24)"><circle class="ik" cx="30" cy="17" r="5.200"/><path class="br" d="M20.500 34q0-10 9.500-10t9.500 10z" style="stroke:var(--ink);stroke-width:2"/></g>',
 hex:[[24,13,'br'],[14.5,29.5,'tx'],[33.5,29.5,'sg']].map(([x,y,c])=>`<path class="${c}" style="stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round" d="M${x} ${y-10.5}l9.2 5.25v10.5L${x} ${y+10.5}l-9.2-5.25v-10.5z"/>`).join('')+'<path class="ik" d="M19.5 17v-6l4.5-3.6 4.5 3.6v6z"/>',
 market:'<rect class="ik" x="5" y="8" width="38" height="32" rx="6"/><circle class="tx" cx="16" cy="20" r="6"/><circle class="br" cx="32" cy="20" r="6"/><circle class="sg" cx="24" cy="32" r="6"/><circle class="kr" cx="16" cy="20" r="2.2"/><path class="st" style="stroke:var(--kraft);stroke-width:2" d="M10 8V5h28v3"/>'});
-IC.clicker='<rect class="ik" x="2" y="2" width="44" height="44" rx="9"/><rect x="4.500" y="4.500" width="39" height="39" rx="7" fill="#fffaf0"/><g fill="none" stroke="#1f1d1a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="13.2" r="4.1" fill="#fffaf0"/><path d="M20.2 11.2q3.6-3.4 7.4-.2"/><path d="M24 17.6v9.2M24 21.2l-5.4 3.2M24 21.4l5.6 2.6M21.2 26.8L18.6 36M26.6 26.8L30.2 36"/><path d="M30.4 24.2h6.2v5.2h-6.2z"/></g>';
+IC.clicker='<rect class="ik" x="2" y="2" width="44" height="44" rx="9"/><rect x="4.500" y="4.500" width="39" height="39" rx="7" fill="#f3efe6"/><g fill="#1a1814" stroke="#1a1814" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="23.4" cy="12.6" rx="3.6" ry="4.2"/><path d="M20.2 18.4q-.6 8.4.4 14.2" fill="none"/><path d="M26.6 18.6q1.2 8.2.2 14" fill="none"/><path d="M18.8 22.4q-3.4 2.2-4.2 6.4" fill="none"/><path d="M27.8 22.2q4.2 1.6 5.6 6.2" fill="none"/><path d="M19.6 32.8l-2.4 6.4M27.2 32.8l2.8 6.2" fill="none"/></g>';
 const svgI=(k,cls='')=>`<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#ink)">${IC[k]||''}</g></svg>`;
 
 /* ---------- GAME REGISTRY ---------- */
 const GAMES=[
- {id:'clicker',n:'City Clicker',s:'TAP THE STREET',c:'arcade'},
+ {id:'clicker',n:'City Clicker',s:'TAP THE PAGE',c:'arcade'},
  {id:'heist',n:'Midnight Heist',s:'WHO TOOK IT?',c:'board duo'},
  {id:'boom',n:'Boomtown',s:'BUY · BUILD · RENT',c:'board duo'},
  {id:'chess',n:'Chess',s:'CLASSIC OR MULTIPLIERS',c:'board duo'},
