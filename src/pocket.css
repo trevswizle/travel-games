@@ -131,3 +131,6 @@ html.pcw .modal .btn.alt{background:var(--pp);color:var(--pi)}
 .pc-life em{font-style:normal;color:var(--ink2);white-space:nowrap}
 @media(max-height:640px){.pc-life{max-height:62px}}
 .pc-yr{font:500 14px/1 system-ui,sans-serif;color:var(--ink2);margin-left:6px;white-space:nowrap}
+.pc-rip p{margin:0;display:flex;justify-content:space-between;gap:8px;padding:5px 2px;border-bottom:1.2px dashed var(--pi);font:500 14px/1.3 system-ui,sans-serif}
+.pc-rip b{font:700 16px/1.2 var(--disp)}
+.pc-rip span{color:var(--ink2);white-space:nowrap}

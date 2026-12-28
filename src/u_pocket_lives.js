@@ -65,10 +65,10 @@ Object.assign(PC,{
   S.pop=S.folk.length;S.vac=nv;S.openJ=no;S.idle=S.folk.reduce((a,f)=>a+(!f.j&&f.ag>17&&f.ag<66&&!f.ret?1:0),0);const T=new Map(S.towns.map(t=>[t.id,t]));for(const t of S.towns)t.pop=0;for(const f of S.folk){const b=by.get(f.h);if(b){f.x0=b.x;f.y0=b.y;const t=T.get(b.tn);if(t)t.pop++}}return S},
  befriend(a,b,S,at){if(a.f===b.f)return;for(const[p,q]of[[a,b],[b,a]]){p.fr=p.fr||[];if(p.fr.includes(q.id))continue;p.fr.unshift(q.id);if(p.fr.length>3)p.fr.pop();if(S&&!(p.met||[]).includes(q.id)){p.met=(p.met||[]).slice(-5).concat(q.id);PC.recall(S,p,'met',`Met ${PC.full(q)}${at?' by '+at:''}`)}}},
  /* one short row per person in the save */
- packFolk:S=>S.folk.map(f=>{const o=[f.id,f.fn,f.ln,f.g,f.k,f.ag,f.h,f.u,f.f,f.j,f.i,f.a],x={};for(const k of['dg','fr','hb','st','met','pt','mem','yc','was','ret','lv','bb','pj','pjT'])if(f[k]&&(!f[k].length||f[k].length))x[k]=f[k];if(Object.keys(x).length)o.push(x);return o}),
+ packFolk:S=>S.folk.map(f=>{const o=[f.id,f.fn,f.ln,f.g,f.k,f.ag,f.h,f.u,f.f,f.j,f.i,f.a],x={};for(const k of['dg','fr','hb','st','met','wd','pt','mem','yc','was','ret','lv','bb','pj','pjT'])if(f[k]&&(!f[k].length||f[k].length))x[k]=f[k];if(Object.keys(x).length)o.push(x);return o}),
  unpackFolk(S,L){S.folk=[];S.fk=new Map();S.nf=1;for(const o of L){if(!Array.isArray(o)||!o[1])continue;const f={id:o[0]|0,fn:String(o[1]).slice(0,14),ln:String(o[2]||'').slice(0,16),g:o[3]?1:0,k:pcC(o[4]|0,0,PC_LOOKS.length-1),ag:pcC(o[5]|0,0,110),h:o[6]|0,u:o[7]|0,f:o[8]|0,j:o[9]|0,i:o[10]|0,a:+o[11]||0,...(o[12]&&typeof o[12]==='object'?o[12]:{})};if(S.fk.has(f.id))continue;S.folk.push(f);S.fk.set(f.id,f);S.nf=Math.max(S.nf,f.id+1)}
   /* cities saved before people remembered anything: pair up the couples and give everyone the day they arrived */
-  for(const f of S.folk){if(!Array.isArray(f.mem)){const b=S.by&&S.by.get(f.h),t=b&&S.towns.find(t=>t.id===b.tn);{const n=t?t.name:S.towns[0]?S.towns[0].name:'town',here=f.ag<(S.tick-(f.a||0))/PC_YEAR;f.mem=[[Math.floor((f.a||0)/PC_YEAR)+1,here?'born':'in',here?`Born in ${n}`:`Moved to ${n}`]]}}else f.mem=f.mem.filter(e=>Array.isArray(e)&&e.length===3).slice(0,8).map(e=>[e[0]|0,String(e[1]).slice(0,5),String(e[2]).slice(0,90)]);if(f.ag>=66&&!f.j)f.ret=1;if(f.pt!=null)continue;const h=S.fk.get(f.f);if(h&&h!==f&&f.id===h.id+1&&f.g!==h.g&&f.ag>18&&h.ag>18&&Math.abs(f.ag-h.ag)<14&&h.pt==null){f.pt=h.id;h.pt=f.id}}}
+  const old=!S.folk.some(f=>Array.isArray(f.mem));for(const f of S.folk){if(!Array.isArray(f.mem)){const b=S.by&&S.by.get(f.h),t=b&&S.towns.find(t=>t.id===b.tn);{const n=t?t.name:S.towns[0]?S.towns[0].name:'town',here=f.ag<(S.tick-(f.a||0))/PC_YEAR;f.mem=[[Math.floor((f.a||0)/PC_YEAR)+1,here?'born':'in',here?`Born in ${n}`:`Moved to ${n}`]]}}else f.mem=f.mem.filter(e=>Array.isArray(e)&&e.length===3).slice(0,8).map(e=>[e[0]|0,String(e[1]).slice(0,5),String(e[2]).slice(0,90)]);if(f.ag>=66&&!f.j)f.ret=1;if(!old||f.pt!=null)continue;const h=S.fk.get(f.f);if(h&&h!==f&&f.id===h.id+1&&f.g!==h.g&&f.ag>18&&h.ag>18&&Math.abs(f.ag-h.ag)<14&&h.pt==null){f.pt=h.id;h.pt=f.id}}}
 });
 
 /* ---------- lives that change: birthdays, love, babies, new jobs, growing up, retiring ----------
@@ -87,7 +87,7 @@ Object.assign(PC,{
  lifeEv(S,fast,k,f,t,o){if(!fast)S.ev.push({k:'life',w:k,f,o,t})},
  /* once a second, from the census */
  life(S,dt,fast){if(fast===2||!S.folk.length)return;const Y=PC_YEAR,now=S.tick,yr=PC.year(S),odds=r=>Math.random()<r*dt/Y,kids=fam=>S.folk.filter(o=>o.f===fam&&o.ag<18);let VC=null;const home=(x,y)=>{VC=VC||PC.vacant(S,0,0);let n=-1,d=1e9;VC.forEach((v,i)=>{const q=Math.hypot(v[0].x-x,v[0].y-y);if(q<d){d=q;n=i}});return n<0?null:VC.splice(n,1)[0]};
-  const leave=[];
+  const leave=[],dies=[];
   for(const f of S.folk.slice()){if(!S.fk.has(f.id))continue;
    /* birthdays, spread out over the year */
    if(f._nb==null||now>=f._nb){const ph=pcHash(f.id,7)*Y,c=Math.floor((now-ph)/Y);f._nb=ph+(c+1)*Y;if(f.yc==null)f.yc=c;
@@ -99,7 +99,9 @@ Object.assign(PC,{
     if(f.j&&f.ag>=65&&f.i>=0&&(f.ag>=72||Math.random()<.4)){const b=S.by.get(f.j);if(b){f.was=`${PC.role(b,f.i).toLowerCase()} at ${PC.place(S,b)}`;PC.recall(S,f,'ret',`Retired from ${PC.place(S,b)}`);PC.lifeEv(S,fast,'ret',f,`${PC.full(f)} retired from ${PC.place(S,b)}`)}f.j=0;f.ret=1}
     else if(!f.j&&f.ag>=66)f.ret=1;
     /* the oldest folks go to live by the sea, couples together, once the kids are grown */
-    if(f.ag>=80&&f.h&&Math.random()<(f.ag-76)*.035&&!kids(f.f).some(k=>k!==f)){const m=PC.mate(S,f);leave.push(m&&m.ag>=60?[f,m]:[f])}
+    if(f.ag>=80&&f.h&&Math.random()<(f.ag-78)*.018&&!kids(f.f).some(k=>k!==f)){const m=PC.mate(S,f);leave.push(m&&m.ag>=60?[f,m]:[f])}
+    /* and in time, everybody's story ends; never leaving children with no grown-up at home */
+    else if(f.ag>=75&&Math.random()<(f.ag-73)*.03+(f.ag>=95?.3:0)&&!(kids(f.f).some(k=>k!==f)&&!S.folk.some(o=>o!==f&&o.f===f.f&&o.ag>=18)))dies.push(f)
    }}
    if(!f.h)continue;
    /* grown kids get a place of their own */
@@ -107,10 +109,15 @@ Object.assign(PC,{
    /* a new job now and then */
    if(f.j&&f.ag>17&&f.i>0&&f.ag<62&&odds(.06)){const b=S.by.get(f.j);if(b){f.pj=b.id;f.pjT=PC.place(S,b);f.j=0;f.i=0}}
    /* falling in love */
-   if(f.ag>=20&&f.ag<=70&&!PC.mate(S,f)&&odds(.16)){const ok=o=>o!==f&&o.h&&o.f!==f.f&&o.ag>=20&&Math.abs(o.ag-f.ag)<=(o.ag>40?14:9)&&!PC.mate(S,o)&&(o.g!==f.g||Math.random()<.12);let o=(f.fr||[]).map(i=>S.fk.get(i)).find(o=>o&&ok(o));if(!o)for(let k=0;k<16&&!o;k++){const q=S.folk[Math.random()*S.folk.length|0];if(q&&ok(q)&&(S.by.get(q.h)||{}).tn===(S.by.get(f.h)||{}).tn)o=q}
+   if(f.ag>=20&&f.ag<=70&&!PC.mate(S,f)&&now-(f.wd||-1e9)>Y*2&&odds(.16)){const ok=o=>o!==f&&o.h&&now-(o.wd||-1e9)>Y*2&&o.f!==f.f&&o.ag>=20&&Math.abs(o.ag-f.ag)<=(o.ag>40?14:9)&&!PC.mate(S,o)&&(o.g!==f.g||Math.random()<.12);let o=(f.fr||[]).map(i=>S.fk.get(i)).find(o=>o&&ok(o));if(!o)for(let k=0;k<16&&!o;k++){const q=S.folk[Math.random()*S.folk.length|0];if(q&&ok(q)&&(S.by.get(q.h)||{}).tn===(S.by.get(f.h)||{}).tn)o=q}
     if(o){f.pt=o.id;o.pt=f.id;f.lv=o.lv=now;PC.recall(S,f,'love',`Fell in love with ${PC.full(o)}`);PC.recall(S,o,'love',`Fell in love with ${PC.full(f)}`);PC.lifeEv(S,fast,'love',f,`${PC.full(f)} and ${PC.full(o)} fell in love`,o)}}
   }
   for(const L of leave){if(!L.every(f=>S.fk.has(f.id)))continue;const fam=L[0].f;PC.lifeEv(S,fast,'sea',L[0],L.length>1?`${L[0].ln===L[1].ln?`${L[0].fn} and ${L[1].fn} ${L[0].ln}`:`${PC.full(L[0])} and ${PC.full(L[1])}`} retired to the seaside`:`${PC.full(L[0])} retired to the seaside`,L[1]);for(const f of L){for(const o of S.folk)if(o.fr&&o.fr.includes(f.id))o.fr=o.fr.filter(i=>i!==f.id);PC.gone(S,f)}for(const f of L)if(f.f!==fam)PC.rehead(S,f.f);PC.rehead(S,fam)}
+  for(const f of dies){if(!S.fk.has(f.id))continue;const m=PC.mate(S,f),fam=f.f,who=PC.full(f);S.rip=S.rip||[];S.rip.unshift([who,f.ag,yr]);if(S.rip.length>20)S.rip.length=20;
+   PC.lifeEv(S,fast,'rip',f,`${who} passed away at ${f.ag}`,m);
+   if(m){PC.recall(S,m,'loss',`Lost ${f.g?'his wife':'her husband'}, ${f.fn}`.replace(f.g===m.g?/his wife|her husband/:/^$/,f.g?'her wife':'his husband'));m.pt=0;m.wd=now}
+   for(const o of S.folk){if(o===f||o===m)continue;if(o.f===fam)PC.recall(S,o,'loss',`${who} passed away`);else if(o.fr&&o.fr.includes(f.id))PC.recall(S,o,'loss',`Said goodbye to ${who}`);if(o.fr&&o.fr.includes(f.id))o.fr=o.fr.filter(i=>i!==f.id)}
+   PC.gone(S,f);PC.rehead(S,fam)}
   /* couples move in together, then sometimes a baby comes along */
   for(const f of S.folk){const o=PC.mate(S,f);if(!o||f.id>o.id||!f.h||!o.h)continue;
    if(f.h!==o.h||f.u!==o.u){if(now-(f.lv||0)<Y*.35)continue;

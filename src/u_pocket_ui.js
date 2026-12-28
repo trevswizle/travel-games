@@ -231,7 +231,7 @@ function PocketCity(){
   if(P_.length>70||!(S.pop<70||inView(b)))return;const T=door(b);if(!T)return;let s=-1,bd=0;for(let k=0;k<40;k++){const x=Math.floor(b.x+(Math.random()-.5)*26),y=Math.floor(b.y+(Math.random()-.5)*26);if(!PC.inb(x,y)||!S.R[PC.I(x,y)])continue;const q=Math.hypot(x-b.x,y-b.y);if(q>bd&&q<14){bd=q;s=PC.I(x,y)}}if(s<0)return;let n=0;for(const f of M){if(f.ag<6)continue;const p=body(f),pts=trip({i:s},T);if(!pts||pts.length<2)continue;begin(p,pts,b,'moving in');p.sp=.46;if(adult(f))p.pr=2;p.wait=.01+n++*.75;rt(f).at=0;street(p)}}
  let sayAt=0;
  /* someone's life changed: always tell if it's the person you're looking at, now and then for the big moments */
- const BIG={baby:.9,love:.8,wed:.6,sea:.7,grad:.3,ret:.35,job:.25,out:.3};
+ const BIG={rip:.8,baby:.9,love:.8,wed:.6,sea:.7,grad:.3,ret:.35,job:.25,out:.3};
  function lived(e){const me=[e.f,e.o].some(f=>f&&(f.id===selP||f.id===follow));if(me){say(e.t,3000);sayAt=S.tick;const f=S.fk.get(selP);if(f&&Panel.dataset.k==='who:'+f.id){const st=Panel.querySelector('.folk'),sl=st?st.scrollLeft:0;person(f);const n=Panel.querySelector('.folk');if(n)n.scrollLeft=sl}return}
   if(BIG[e.w]&&S.tick-sayAt>22&&Math.random()<BIG[e.w]){sayAt=S.tick;say(e.t,3000)}}
  function hired(f,b){if(f.i!==0||S.tick-sayAt<18)return;if(b.t==='hall'){sayAt=S.tick;say(`${PC.full(f)} is the new mayor`,3000)}else if((b.t==='shop'||b.t==='cafe')&&S.pop<240){sayAt=S.tick;say(`${PC.full(f)} opened ${b.name||b.sign?PC.place(S,b):PC.poss(f.ln)+' '+PC.title(PC.sign(b))}`,3000)}}
@@ -431,7 +431,7 @@ function PocketCity(){
   Sheet.innerHTML=`<header><h2>${esc(S.towns[0].name)} <small class="pc-yr">Year ${PC.year(S)}</small></h2><button data-x="close" aria-label="Close">${PC_IC.no}</button></header>
    <canvas id="pcGr"></canvas><p class="pc-n"><b>${S.pop.toLocaleString('en-US')}</b> people <b>${S.homes||0}</b> homes <b>${S.shops||0}</b> shops <b>${(S.jobs||0).toLocaleString('en-US')}</b> jobs</p>
    <h3>Townspeople</h3><input id="pcFind" class="pc-find" placeholder="Find someone by name" autocomplete="off" aria-label="Find someone by name"><div id="pcHits">${hits('')}</div><p class="pc-n"><b>${S.idle||0}</b> looking for work <b>${S.openJ||0}</b> jobs open <b>${S.vac||0}</b> empty homes</p>
-   <h3>Homes covered</h3>${row('police','Police')}${row('fire','Fire')}${row('health','Health')}${row('park','Parks')}
+   ${(S.rip||[]).length?`<h3>In memory</h3><div class="pc-rip">${S.rip.slice(0,6).map(r=>`<p><b>${esc(r[0])}</b><span>${r[1]} · Year ${r[2]}</span></p>`).join('')}</div>`:''}<h3>Homes covered</h3>${row('police','Police')}${row('fire','Fire')}${row('health','Health')}${row('park','Parks')}
    <h3>Towns</h3>${S.towns.map(t=>`<button class="pc-t" data-go="${t.id}"><b>${esc(t.name)}</b><span>${(t.pop||0).toLocaleString('en-US')} people</span></button>`).join('')}
    <h3>Money</h3><div class="pc-seg"><button data-x="sand" class="${S.budget?'':'on'}">Sandbox</button><button data-x="bud" class="${S.budget?'on':''}">Budget</button></div>
    ${S.budget?`<p class="pc-n"><b>${fund(S.money)}</b> in the bank <b>${inc<0?'−':'+'}${fund(Math.abs(inc))}</b> a minute${S.loan?` <b>${fund(S.loan)}</b> owed`:''}</p>${[['taxR','Homes tax'],['taxC','Shops tax'],['taxI','Work tax']].map(([k,n])=>`<label class="pc-sl"><span>${n}</span><input type="range" min="0" max="20" value="${S[k]}" data-tax="${k}"><em>${S[k]}%</em></label>`).join('')}

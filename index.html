@@ -994,6 +994,9 @@ html.pcw .modal .btn.alt{background:var(--pp);color:var(--pi)}
 .pc-life em{font-style:normal;color:var(--ink2);white-space:nowrap}
 @media(max-height:640px){.pc-life{max-height:62px}}
 .pc-yr{font:500 14px/1 system-ui,sans-serif;color:var(--ink2);margin-left:6px;white-space:nowrap}
+.pc-rip p{margin:0;display:flex;justify-content:space-between;gap:8px;padding:5px 2px;border-bottom:1.2px dashed var(--pi);font:500 14px/1.3 system-ui,sans-serif}
+.pc-rip b{font:700 16px/1.2 var(--disp)}
+.pc-rip span{color:var(--ink2);white-space:nowrap}
 
 /* ---------- LOADING SCREEN: the city poster drifts out of focus, then the lens snaps sharp on the app ---------- */
 #boot{position:fixed;inset:0;z-index:200;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;animation:btx .01s 9s forwards}@keyframes btx{to{visibility:hidden}}/* if anything ever goes wrong, it still gets out of the way */
@@ -8335,10 +8338,10 @@ const PC={
  /* ---------- saving ---------- */
  enc(a){let s='',i=0;while(i<a.length){let j=i;while(j<a.length&&a[j]===a[i]&&j-i<999)j++;s+=(j-i>1?j-i:'')+String.fromCharCode(65+a[i]);i=j}return s},
  dec(s){const a=new Uint8Array(PC_N*PC_N);let i=0;for(const m of String(s||'').matchAll(/(\d*)([A-`])/g)){const n=+m[1]||1;a.fill(m[2].charCodeAt(0)-65,i,i+n);i+=n}return a},
- pack(S){const o={v:3};for(const k of['name','budget','taxR','taxC','taxI','ord','night','speed','cam','theme','auto','seen','loan','pool','ledger','hist','next','nextTown','ms','pop'])o[k]=S[k];o.money=Math.round(S.money);o.tick=Math.round(S.tick);o.R=PC.enc(S.R);o.U=PC.enc(S.U);o.F=PC.enc(S.F);o.exp=S.exp;o.q=S.q;
+ pack(S){const o={v:3};for(const k of['name','budget','taxR','taxC','taxI','ord','night','speed','cam','theme','auto','seen','loan','pool','ledger','hist','next','nextTown','ms','pop','rip'])o[k]=S[k];o.money=Math.round(S.money);o.tick=Math.round(S.tick);o.R=PC.enc(S.R);o.U=PC.enc(S.U);o.F=PC.enc(S.F);o.exp=S.exp;o.q=S.q;
   o.nf=S.nf;o.folk=PC.packFolk(S);o.towns=S.towns.map(t=>({id:t.id,x:t.x,y:t.y,sat:t.sat,born:Math.round(t.born),seed:t.seed,name:t.name,link:t.link,hw:t.hw}));
   o.blds=S.blds.map(b=>{const q={};for(const k of['id','t','x','y','rot','face','floors','roof','fac','hatch','shape','props','name','sign','dens','lock','pool','own','seed'])if(b[k]&&(typeof b[k]!=='object'||Object.keys(b[k]).length))q[k]=b[k];if(b.build){q.build=+b.build.toFixed(1);q.bt=+b.bt.toFixed(1);q.p0=+b.p0.toFixed(2)}return q});return o},
- unpack(o){const S=PC.blank();if(o.v===3){for(const k of['name','budget','taxR','taxC','taxI','ord','night','speed','cam','theme','auto','seen','loan','pool','ledger','hist','money','tick','ms','exp','q'])if(o[k]!==undefined&&o[k]!==null)S[k]=o[k];S.R=PC.dec(o.R);S.U=PC.dec(o.U);S.F=PC.dec(o.F)}
+ unpack(o){const S=PC.blank();if(o.v===3){for(const k of['name','budget','taxR','taxC','taxI','ord','night','speed','cam','theme','auto','seen','loan','pool','ledger','hist','money','tick','ms','exp','q'])if(o[k]!==undefined&&o[k]!==null)S[k]=o[k];S.R=PC.dec(o.R);S.U=PC.dec(o.U);S.F=PC.dec(o.F);S.rip=Array.isArray(o.rip)?o.rip.filter(r=>Array.isArray(r)).slice(0,20).map(r=>[String(r[0]).slice(0,32),r[1]|0,r[2]|0]):[]}
   else{/* a city from the first Pocket City: same roads, same buildings, new ink */const src=Array.isArray(o.tiles)?o.tiles:[],off=src.length===24?16:0;S.budget=o.budget?1:0;S.night=o.night?1:0;if(+o.money>0)S.money=+o.money;S.seen=+o.seen||Date.now();src.forEach((row,y)=>row.forEach((t,x)=>{if(!t||!t.r)return;const X=x+off,Y=y+off,c=PC_RD.indexOf(t.r);if(!PC.inb(X,Y)||c<1)return;const i=PC.I(X,Y);S.R[i]=c;S.F[i]=1;const u=t.up||{};S.U[i]=(u.lamp?1:0)|(u.tree?2:0)|(u.bike?4:0)|(u.bench?8:0)}));(o.blds||[]).forEach(b=>{b.x+=off;b.y+=off});(o.towns||[]).forEach(t=>{t.x+=off;t.y+=off})}
   S.speed=pcC(S.speed|0,0,3);S.cam=pcC(S.cam|0,0,3);if(!S.ord)S.ord={park:1};let mx=0;
   for(const z of o.blds||[]){const b=PC.clean(z);if(!b||!PC.can(S,b))continue;if(!(o.v===3)){b.face=PC.faceRoad(S,b);if(b.floors>PC_BLD[b.t].fl[1])b.floors=Math.max(1,PC_BLD[b.t].fl[1])}S.blds.push(b);S.by.set(b.id,b);const[x0,y0,w,h]=PC.foot(b);for(let j=0;j<h;j++)for(let i=0;i<w;i++){S.B[PC.I(x0+i,y0+j)]=b.id;S.F[PC.I(x0+i,y0+j)]=1}mx=Math.max(mx,b.id)}
@@ -8417,10 +8420,10 @@ Object.assign(PC,{
   S.pop=S.folk.length;S.vac=nv;S.openJ=no;S.idle=S.folk.reduce((a,f)=>a+(!f.j&&f.ag>17&&f.ag<66&&!f.ret?1:0),0);const T=new Map(S.towns.map(t=>[t.id,t]));for(const t of S.towns)t.pop=0;for(const f of S.folk){const b=by.get(f.h);if(b){f.x0=b.x;f.y0=b.y;const t=T.get(b.tn);if(t)t.pop++}}return S},
  befriend(a,b,S,at){if(a.f===b.f)return;for(const[p,q]of[[a,b],[b,a]]){p.fr=p.fr||[];if(p.fr.includes(q.id))continue;p.fr.unshift(q.id);if(p.fr.length>3)p.fr.pop();if(S&&!(p.met||[]).includes(q.id)){p.met=(p.met||[]).slice(-5).concat(q.id);PC.recall(S,p,'met',`Met ${PC.full(q)}${at?' by '+at:''}`)}}},
  /* one short row per person in the save */
- packFolk:S=>S.folk.map(f=>{const o=[f.id,f.fn,f.ln,f.g,f.k,f.ag,f.h,f.u,f.f,f.j,f.i,f.a],x={};for(const k of['dg','fr','hb','st','met','pt','mem','yc','was','ret','lv','bb','pj','pjT'])if(f[k]&&(!f[k].length||f[k].length))x[k]=f[k];if(Object.keys(x).length)o.push(x);return o}),
+ packFolk:S=>S.folk.map(f=>{const o=[f.id,f.fn,f.ln,f.g,f.k,f.ag,f.h,f.u,f.f,f.j,f.i,f.a],x={};for(const k of['dg','fr','hb','st','met','wd','pt','mem','yc','was','ret','lv','bb','pj','pjT'])if(f[k]&&(!f[k].length||f[k].length))x[k]=f[k];if(Object.keys(x).length)o.push(x);return o}),
  unpackFolk(S,L){S.folk=[];S.fk=new Map();S.nf=1;for(const o of L){if(!Array.isArray(o)||!o[1])continue;const f={id:o[0]|0,fn:String(o[1]).slice(0,14),ln:String(o[2]||'').slice(0,16),g:o[3]?1:0,k:pcC(o[4]|0,0,PC_LOOKS.length-1),ag:pcC(o[5]|0,0,110),h:o[6]|0,u:o[7]|0,f:o[8]|0,j:o[9]|0,i:o[10]|0,a:+o[11]||0,...(o[12]&&typeof o[12]==='object'?o[12]:{})};if(S.fk.has(f.id))continue;S.folk.push(f);S.fk.set(f.id,f);S.nf=Math.max(S.nf,f.id+1)}
   /* cities saved before people remembered anything: pair up the couples and give everyone the day they arrived */
-  for(const f of S.folk){if(!Array.isArray(f.mem)){const b=S.by&&S.by.get(f.h),t=b&&S.towns.find(t=>t.id===b.tn);{const n=t?t.name:S.towns[0]?S.towns[0].name:'town',here=f.ag<(S.tick-(f.a||0))/PC_YEAR;f.mem=[[Math.floor((f.a||0)/PC_YEAR)+1,here?'born':'in',here?`Born in ${n}`:`Moved to ${n}`]]}}else f.mem=f.mem.filter(e=>Array.isArray(e)&&e.length===3).slice(0,8).map(e=>[e[0]|0,String(e[1]).slice(0,5),String(e[2]).slice(0,90)]);if(f.ag>=66&&!f.j)f.ret=1;if(f.pt!=null)continue;const h=S.fk.get(f.f);if(h&&h!==f&&f.id===h.id+1&&f.g!==h.g&&f.ag>18&&h.ag>18&&Math.abs(f.ag-h.ag)<14&&h.pt==null){f.pt=h.id;h.pt=f.id}}}
+  const old=!S.folk.some(f=>Array.isArray(f.mem));for(const f of S.folk){if(!Array.isArray(f.mem)){const b=S.by&&S.by.get(f.h),t=b&&S.towns.find(t=>t.id===b.tn);{const n=t?t.name:S.towns[0]?S.towns[0].name:'town',here=f.ag<(S.tick-(f.a||0))/PC_YEAR;f.mem=[[Math.floor((f.a||0)/PC_YEAR)+1,here?'born':'in',here?`Born in ${n}`:`Moved to ${n}`]]}}else f.mem=f.mem.filter(e=>Array.isArray(e)&&e.length===3).slice(0,8).map(e=>[e[0]|0,String(e[1]).slice(0,5),String(e[2]).slice(0,90)]);if(f.ag>=66&&!f.j)f.ret=1;if(!old||f.pt!=null)continue;const h=S.fk.get(f.f);if(h&&h!==f&&f.id===h.id+1&&f.g!==h.g&&f.ag>18&&h.ag>18&&Math.abs(f.ag-h.ag)<14&&h.pt==null){f.pt=h.id;h.pt=f.id}}}
 });
 
 /* ---------- lives that change: birthdays, love, babies, new jobs, growing up, retiring ----------
@@ -8439,7 +8442,7 @@ Object.assign(PC,{
  lifeEv(S,fast,k,f,t,o){if(!fast)S.ev.push({k:'life',w:k,f,o,t})},
  /* once a second, from the census */
  life(S,dt,fast){if(fast===2||!S.folk.length)return;const Y=PC_YEAR,now=S.tick,yr=PC.year(S),odds=r=>Math.random()<r*dt/Y,kids=fam=>S.folk.filter(o=>o.f===fam&&o.ag<18);let VC=null;const home=(x,y)=>{VC=VC||PC.vacant(S,0,0);let n=-1,d=1e9;VC.forEach((v,i)=>{const q=Math.hypot(v[0].x-x,v[0].y-y);if(q<d){d=q;n=i}});return n<0?null:VC.splice(n,1)[0]};
-  const leave=[];
+  const leave=[],dies=[];
   for(const f of S.folk.slice()){if(!S.fk.has(f.id))continue;
    /* birthdays, spread out over the year */
    if(f._nb==null||now>=f._nb){const ph=pcHash(f.id,7)*Y,c=Math.floor((now-ph)/Y);f._nb=ph+(c+1)*Y;if(f.yc==null)f.yc=c;
@@ -8451,7 +8454,9 @@ Object.assign(PC,{
     if(f.j&&f.ag>=65&&f.i>=0&&(f.ag>=72||Math.random()<.4)){const b=S.by.get(f.j);if(b){f.was=`${PC.role(b,f.i).toLowerCase()} at ${PC.place(S,b)}`;PC.recall(S,f,'ret',`Retired from ${PC.place(S,b)}`);PC.lifeEv(S,fast,'ret',f,`${PC.full(f)} retired from ${PC.place(S,b)}`)}f.j=0;f.ret=1}
     else if(!f.j&&f.ag>=66)f.ret=1;
     /* the oldest folks go to live by the sea, couples together, once the kids are grown */
-    if(f.ag>=80&&f.h&&Math.random()<(f.ag-76)*.035&&!kids(f.f).some(k=>k!==f)){const m=PC.mate(S,f);leave.push(m&&m.ag>=60?[f,m]:[f])}
+    if(f.ag>=80&&f.h&&Math.random()<(f.ag-78)*.018&&!kids(f.f).some(k=>k!==f)){const m=PC.mate(S,f);leave.push(m&&m.ag>=60?[f,m]:[f])}
+    /* and in time, everybody's story ends; never leaving children with no grown-up at home */
+    else if(f.ag>=75&&Math.random()<(f.ag-73)*.03+(f.ag>=95?.3:0)&&!(kids(f.f).some(k=>k!==f)&&!S.folk.some(o=>o!==f&&o.f===f.f&&o.ag>=18)))dies.push(f)
    }}
    if(!f.h)continue;
    /* grown kids get a place of their own */
@@ -8459,10 +8464,15 @@ Object.assign(PC,{
    /* a new job now and then */
    if(f.j&&f.ag>17&&f.i>0&&f.ag<62&&odds(.06)){const b=S.by.get(f.j);if(b){f.pj=b.id;f.pjT=PC.place(S,b);f.j=0;f.i=0}}
    /* falling in love */
-   if(f.ag>=20&&f.ag<=70&&!PC.mate(S,f)&&odds(.16)){const ok=o=>o!==f&&o.h&&o.f!==f.f&&o.ag>=20&&Math.abs(o.ag-f.ag)<=(o.ag>40?14:9)&&!PC.mate(S,o)&&(o.g!==f.g||Math.random()<.12);let o=(f.fr||[]).map(i=>S.fk.get(i)).find(o=>o&&ok(o));if(!o)for(let k=0;k<16&&!o;k++){const q=S.folk[Math.random()*S.folk.length|0];if(q&&ok(q)&&(S.by.get(q.h)||{}).tn===(S.by.get(f.h)||{}).tn)o=q}
+   if(f.ag>=20&&f.ag<=70&&!PC.mate(S,f)&&now-(f.wd||-1e9)>Y*2&&odds(.16)){const ok=o=>o!==f&&o.h&&now-(o.wd||-1e9)>Y*2&&o.f!==f.f&&o.ag>=20&&Math.abs(o.ag-f.ag)<=(o.ag>40?14:9)&&!PC.mate(S,o)&&(o.g!==f.g||Math.random()<.12);let o=(f.fr||[]).map(i=>S.fk.get(i)).find(o=>o&&ok(o));if(!o)for(let k=0;k<16&&!o;k++){const q=S.folk[Math.random()*S.folk.length|0];if(q&&ok(q)&&(S.by.get(q.h)||{}).tn===(S.by.get(f.h)||{}).tn)o=q}
     if(o){f.pt=o.id;o.pt=f.id;f.lv=o.lv=now;PC.recall(S,f,'love',`Fell in love with ${PC.full(o)}`);PC.recall(S,o,'love',`Fell in love with ${PC.full(f)}`);PC.lifeEv(S,fast,'love',f,`${PC.full(f)} and ${PC.full(o)} fell in love`,o)}}
   }
   for(const L of leave){if(!L.every(f=>S.fk.has(f.id)))continue;const fam=L[0].f;PC.lifeEv(S,fast,'sea',L[0],L.length>1?`${L[0].ln===L[1].ln?`${L[0].fn} and ${L[1].fn} ${L[0].ln}`:`${PC.full(L[0])} and ${PC.full(L[1])}`} retired to the seaside`:`${PC.full(L[0])} retired to the seaside`,L[1]);for(const f of L){for(const o of S.folk)if(o.fr&&o.fr.includes(f.id))o.fr=o.fr.filter(i=>i!==f.id);PC.gone(S,f)}for(const f of L)if(f.f!==fam)PC.rehead(S,f.f);PC.rehead(S,fam)}
+  for(const f of dies){if(!S.fk.has(f.id))continue;const m=PC.mate(S,f),fam=f.f,who=PC.full(f);S.rip=S.rip||[];S.rip.unshift([who,f.ag,yr]);if(S.rip.length>20)S.rip.length=20;
+   PC.lifeEv(S,fast,'rip',f,`${who} passed away at ${f.ag}`,m);
+   if(m){PC.recall(S,m,'loss',`Lost ${f.g?'his wife':'her husband'}, ${f.fn}`.replace(f.g===m.g?/his wife|her husband/:/^$/,f.g?'her wife':'his husband'));m.pt=0;m.wd=now}
+   for(const o of S.folk){if(o===f||o===m)continue;if(o.f===fam)PC.recall(S,o,'loss',`${who} passed away`);else if(o.fr&&o.fr.includes(f.id))PC.recall(S,o,'loss',`Said goodbye to ${who}`);if(o.fr&&o.fr.includes(f.id))o.fr=o.fr.filter(i=>i!==f.id)}
+   PC.gone(S,f);PC.rehead(S,fam)}
   /* couples move in together, then sometimes a baby comes along */
   for(const f of S.folk){const o=PC.mate(S,f);if(!o||f.id>o.id||!f.h||!o.h)continue;
    if(f.h!==o.h||f.u!==o.u){if(now-(f.lv||0)<Y*.35)continue;
@@ -9049,7 +9059,7 @@ function PocketCity(){
   if(P_.length>70||!(S.pop<70||inView(b)))return;const T=door(b);if(!T)return;let s=-1,bd=0;for(let k=0;k<40;k++){const x=Math.floor(b.x+(Math.random()-.5)*26),y=Math.floor(b.y+(Math.random()-.5)*26);if(!PC.inb(x,y)||!S.R[PC.I(x,y)])continue;const q=Math.hypot(x-b.x,y-b.y);if(q>bd&&q<14){bd=q;s=PC.I(x,y)}}if(s<0)return;let n=0;for(const f of M){if(f.ag<6)continue;const p=body(f),pts=trip({i:s},T);if(!pts||pts.length<2)continue;begin(p,pts,b,'moving in');p.sp=.46;if(adult(f))p.pr=2;p.wait=.01+n++*.75;rt(f).at=0;street(p)}}
  let sayAt=0;
  /* someone's life changed: always tell if it's the person you're looking at, now and then for the big moments */
- const BIG={baby:.9,love:.8,wed:.6,sea:.7,grad:.3,ret:.35,job:.25,out:.3};
+ const BIG={rip:.8,baby:.9,love:.8,wed:.6,sea:.7,grad:.3,ret:.35,job:.25,out:.3};
  function lived(e){const me=[e.f,e.o].some(f=>f&&(f.id===selP||f.id===follow));if(me){say(e.t,3000);sayAt=S.tick;const f=S.fk.get(selP);if(f&&Panel.dataset.k==='who:'+f.id){const st=Panel.querySelector('.folk'),sl=st?st.scrollLeft:0;person(f);const n=Panel.querySelector('.folk');if(n)n.scrollLeft=sl}return}
   if(BIG[e.w]&&S.tick-sayAt>22&&Math.random()<BIG[e.w]){sayAt=S.tick;say(e.t,3000)}}
  function hired(f,b){if(f.i!==0||S.tick-sayAt<18)return;if(b.t==='hall'){sayAt=S.tick;say(`${PC.full(f)} is the new mayor`,3000)}else if((b.t==='shop'||b.t==='cafe')&&S.pop<240){sayAt=S.tick;say(`${PC.full(f)} opened ${b.name||b.sign?PC.place(S,b):PC.poss(f.ln)+' '+PC.title(PC.sign(b))}`,3000)}}
@@ -9249,7 +9259,7 @@ function PocketCity(){
   Sheet.innerHTML=`<header><h2>${esc(S.towns[0].name)} <small class="pc-yr">Year ${PC.year(S)}</small></h2><button data-x="close" aria-label="Close">${PC_IC.no}</button></header>
    <canvas id="pcGr"></canvas><p class="pc-n"><b>${S.pop.toLocaleString('en-US')}</b> people <b>${S.homes||0}</b> homes <b>${S.shops||0}</b> shops <b>${(S.jobs||0).toLocaleString('en-US')}</b> jobs</p>
    <h3>Townspeople</h3><input id="pcFind" class="pc-find" placeholder="Find someone by name" autocomplete="off" aria-label="Find someone by name"><div id="pcHits">${hits('')}</div><p class="pc-n"><b>${S.idle||0}</b> looking for work <b>${S.openJ||0}</b> jobs open <b>${S.vac||0}</b> empty homes</p>
-   <h3>Homes covered</h3>${row('police','Police')}${row('fire','Fire')}${row('health','Health')}${row('park','Parks')}
+   ${(S.rip||[]).length?`<h3>In memory</h3><div class="pc-rip">${S.rip.slice(0,6).map(r=>`<p><b>${esc(r[0])}</b><span>${r[1]} · Year ${r[2]}</span></p>`).join('')}</div>`:''}<h3>Homes covered</h3>${row('police','Police')}${row('fire','Fire')}${row('health','Health')}${row('park','Parks')}
    <h3>Towns</h3>${S.towns.map(t=>`<button class="pc-t" data-go="${t.id}"><b>${esc(t.name)}</b><span>${(t.pop||0).toLocaleString('en-US')} people</span></button>`).join('')}
    <h3>Money</h3><div class="pc-seg"><button data-x="sand" class="${S.budget?'':'on'}">Sandbox</button><button data-x="bud" class="${S.budget?'on':''}">Budget</button></div>
    ${S.budget?`<p class="pc-n"><b>${fund(S.money)}</b> in the bank <b>${inc<0?'−':'+'}${fund(Math.abs(inc))}</b> a minute${S.loan?` <b>${fund(S.loan)}</b> owed`:''}</p>${[['taxR','Homes tax'],['taxC','Shops tax'],['taxI','Work tax']].map(([k,n])=>`<label class="pc-sl"><span>${n}</span><input type="range" min="0" max="20" value="${S[k]}" data-tax="${k}"><em>${S[k]}%</em></label>`).join('')}
