@@ -8201,7 +8201,7 @@ const PC_DIR=[[1,0],[0,1],[-1,0],[0,-1]];/* the four ways to face */
    n: the age's name, pop/yrs: what the main town needs to move on, fl: tallest building, road: best road it lays,
    ok: what it can build, st: how buildings of that age tend to look */
 const PC_AGES=[
- {n:'Tribal',w:'a tribe',pop:18,yrs:3,fl:1,road:1,ok:['house','farm','hall','grove','pond','park'],st:{}},
+ {n:'Tribal',w:'a tribe',pop:18,yrs:3,fl:1,road:1,ok:['house','farm','hall','grove','pond'],st:{}},
  {n:'Village',w:'a village',pop:55,yrs:4,fl:1,road:1,ok:['house','farm','hall','grove','pond','park','barn','market','shop','cafe','works'],st:{roof:['gable'],hatch:['stipple','stipple','white'],fac:['grid','shutters'],shape:['box']}},
  {n:'Kingdom',w:'a kingdom',pop:150,yrs:5,fl:3,road:2,ok:['house','farm','hall','grove','pond','park','barn','market','shop','cafe','works','duplex','school','clinic','plaza','fountain'],st:{roof:['gable','gable','mansard','spire'],hatch:['cross','cross','white','stipple'],fac:['shutters','arch','grid'],shape:['box','L']}},
  {n:'Industrial',w:'an industrial town',pop:360,yrs:5,fl:6,road:3,ok:['house','farm','hall','grove','pond','park','barn','market','shop','cafe','works','duplex','school','clinic','plaza','fountain','apt','police','fire','hospital','tower'],st:{roof:['flat','gable','saw','mansard'],hatch:['brick','brick','white','cross'],fac:['grid','arch','bay','shutters'],shape:['box','L','step']}},
@@ -8237,7 +8237,7 @@ homestead(S,x,y,sat,fam,age){const seed=(Math.random()*1e9)|0,r=pcRng(seed),used
 
  /* ---------- buildings ---------- */
  make(S,t,x,y,st){st=st||{};const d=PC_BLD[t],seed=(Math.random()*1e9)|0,r=pcRng(seed),era=st.era!=null?st.era:pcAge(S,PC.townAt(S,x,y)),es=PC_AGES[era].st,df=es&&d.fl[1]?{...d.df,...es}:d.df,fam=S.pool.filter(p=>p.k===d.k),pl=fam.length&&!st.plain&&era>=4&&r()<.45?pcPick(fam,r):null,g=(k,l)=>st[k]||pl&&pl[k]||(df[k]?pcPick(df[k],r):l[0]);
-  const pr=st.props||pl&&pl.props||(era<2?(d.k==='r'?['tree','bush','fence'].filter(()=>r()<.35):[]):d.k==='r'&&d.w*d.h===1?['tree','bush','fence','car'].filter(()=>r()<.4):d.k==='r'?['tree','bush','bench'].filter(()=>r()<.5):d.k==='c'||d.k==='s'?['tree','lamp','bench'].filter(()=>r()<.35):[]);
+  const pr=st.props||pl&&pl.props||(era<3?(d.k==='r'?['tree','bush','fence'].filter(()=>r()<.35):era===2&&d.k==='c'?['tree','bench'].filter(()=>r()<.3):[]):d.k==='r'&&d.w*d.h===1?['tree','bush','fence','car'].filter(()=>r()<.4):d.k==='r'?['tree','bush','bench'].filter(()=>r()<.5):d.k==='c'||d.k==='s'?['tree','lamp','bench'].filter(()=>r()<.35):[]);
   return PC.clean({id:S.next++,t,x,y,rot:st.rot||0,face:st.face==null?1:st.face,floors:Math.min(st.floors||d.fl[0]+(d.k==='r'&&d.fl[1]>1&&r()<.4?1:0),Math.max(d.fl[0],PC_AGES[era].fl)),era,roof:g('roof',PC_ROOFS),fac:g('fac',PC_FAC),hatch:g('hatch',PC_HATCH),shape:g('shape',PC_SHAPE),props:pr.slice(),name:st.name||'',sign:st.sign||'',dens:0,build:0,bt:0,p0:0,lock:{},pool:0,own:st.own?1:0,seed})},
  clean(b){const d=b&&PC_BLD[b.t];if(!d)return null;const has=(l,v,z)=>l.includes(v)?v:z;
   return{id:b.id|0,t:b.t,x:b.x|0,y:b.y|0,w:d.w,h:d.h,rot:b.rot&1,face:b.face&3,floors:d.fl[1]?pcC(b.floors|0||1,1,18):0,roof:has(PC_ROOFS,b.roof,'flat'),fac:has(PC_FAC,b.fac,'grid'),hatch:has(PC_HATCH,b.hatch,'white'),shape:has(PC_SHAPE,b.shape,'box'),
@@ -9083,7 +9083,7 @@ function PocketCity(){
   /* stop for a chat now and then. That's how people make friends */
   for(let i=0;i<P_.length;i++){const a=P_[i];if(a.hold>0||a.job||a.wait>0||a.chat>clock)continue;for(let j=i+1;j<P_.length;j++){const b=P_[j];if(b.hold>0||b.job||b.wait>0||b.chat>clock)continue;if(Math.abs(a.x-b.x)+Math.abs(a.y-b.y)<.32&&Math.random()<.16){a.hold=b.hold=2.6+Math.random()*2.5;a.pose=b.pose='chat';a.chat=b.chat=clock+25;a.ct=b.ct=clock;a.wi=b.f;b.wi=a.f;PC.befriend(a.f,b.f,S,near(a.x,a.y));const c=cs(),mx=(a.x+b.x)/2,my=(a.y+b.y)/2,l=scr(a.x,a.y)[0]<scr(b.x,b.y)[0],q=l?-1:1,g=.085*manG()/.8*(a.m>=0||b.m>=0?1.4:1),vx=(c[0]-c[1])*g,vy=(-c[1]-c[0])*g;a.go=[mx+vx*q,my+vy*q];b.go=[mx-vx*q,my-vy*q];a.df=l?1:-1;b.df=l?-1:1;break}}}
   /* cars once there's somewhere to drive */
-  const wantC=S.pop<18?0:Math.min(30,1+S.pop/34|0);if(C_.length>wantC)C_.pop();else if(C_.length<wantC)newCar()}
+  const wantC=S.pop<18||pcAge(S)<3?0:Math.min(30,1+S.pop/34|0);if(C_.length>wantC)C_.pop();else if(C_.length<wantC)newCar()}
  const isB=f=>{const b=S.by.get(f.j);return b&&/Builder|Carpenter|Painter/.test(PC.role(b,f.i))};
  /* somebody indoors near a spot who could lend a hand, builders first */
  function hand(x,y,r){let m=null,q=r;for(let k=0;k<60&&S.folk.length;k++){const f=S.folk[Math.random()*S.folk.length|0];if(!adult(f)||f.ag>65||OUT.has(f.id)||moving(f))continue;const b=S.by.get(rt(f).at)||S.by.get(f.h);if(!b||!PC.open(b))continue;const l=Math.abs(b.x-x)+Math.abs(b.y-y)-(isB(f)?7:0);if(l<q){q=l;m=f}}return m}
@@ -9151,7 +9151,7 @@ function PocketCity(){
  /* ---------- words on screen ---------- */
  function say(t,ms){if(!t)return;Toast.textContent=t;Toast.classList.add('on');toastT=(ms||2300)/1000}
  const fund=n=>'$'+Math.round(n).toLocaleString('en-US');let seenT={};const put1=(id,t)=>{if(seenT[id]!==t){seenT[id]=t;$(id).textContent=t}};
- function hud(){if(selP){const f=S.fk.get(selP),e=$('#pcNow');if(!f)closePanel();else if(e){const t=doing(f);if(e.textContent!==t)e.textContent=t}}put1('#pcPop',S.pop.toLocaleString('en-US'));put1('#pcPopL',S.pop===1?'person':'people');put1('#pcHap',S.happy+'%');$('#pcCashP').hidden=!S.budget;if(S.budget)put1('#pcCash',fund(S.money));const show=(S.homes||0)>=6;$('#pcCov').hidden=!show;if(show)for(const i of $('#pcCov').children){const v=S.cov[i.dataset.c]||0;if(i._v!==v){i._v=v;i.querySelector('b').style.width=v+'%'}}}
+ function hud(){if(selP){const f=S.fk.get(selP),e=$('#pcNow');if(!f)closePanel();else if(e){const t=doing(f);if(e.textContent!==t)e.textContent=t}}put1('#pcPop',S.pop.toLocaleString('en-US'));put1('#pcPopL',S.pop===1?'person':'people');put1('#pcHap',S.happy+'%');$('#pcCashP').hidden=!S.budget;if(S.budget)put1('#pcCash',fund(S.money));const show=(S.homes||0)>=6&&pcAge(S)>=2;$('#pcCov').hidden=!show;if(show)for(const i of $('#pcCov').children){const v=S.cov[i.dataset.c]||0;if(i._v!==v){i._v=v;i.querySelector('b').style.width=v+'%'}}}
  function speedOn(){$('#pcSpd').querySelectorAll('button').forEach(b=>{const on=+b.dataset.sp===S.speed;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
  function bar(){Bar.querySelectorAll('button').forEach(b=>{const t=b.dataset.t;b.classList.toggle('on',t===tool||t==='build'&&['road','brush'].includes(tool));if(t==='undo')b.classList.toggle('dim',!undo.length&&!ghost)})}
  function thumb(c,b,zz){const m=PCA.model(b),W0=c._w,H0=c._h,dd=2;c.width=W0*dd;c.height=H0*dd;const g=c.getContext('2d'),z=Math.min(zz||9,(W0-6)/((m.W+m.H)*17+8),(H0-4)/((m.W+m.H)*8.5+m.top*20.8+7));theme();PCA.set(z,dd,0,0,0);A.fast=0;const f=P(m.W/2,m.H/2,0),tot=((m.W+m.H)*8.5+m.top*20.8)*z*dd;PCA.set(z,dd,0,W0*dd/2-f[0],0);A.oy=H0*dd/2+tot/2-(m.W+m.H)*8.5*z*dd;PCA.lot(g,b);PCA.bld(g,b);useWorld()}

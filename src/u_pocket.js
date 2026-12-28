@@ -54,7 +54,7 @@ const PC_DIR=[[1,0],[0,1],[-1,0],[0,-1]];/* the four ways to face */
    n: the age's name, pop/yrs: what the main town needs to move on, fl: tallest building, road: best road it lays,
    ok: what it can build, st: how buildings of that age tend to look */
 const PC_AGES=[
- {n:'Tribal',w:'a tribe',pop:18,yrs:3,fl:1,road:1,ok:['house','farm','hall','grove','pond','park'],st:{}},
+ {n:'Tribal',w:'a tribe',pop:18,yrs:3,fl:1,road:1,ok:['house','farm','hall','grove','pond'],st:{}},
  {n:'Village',w:'a village',pop:55,yrs:4,fl:1,road:1,ok:['house','farm','hall','grove','pond','park','barn','market','shop','cafe','works'],st:{roof:['gable'],hatch:['stipple','stipple','white'],fac:['grid','shutters'],shape:['box']}},
  {n:'Kingdom',w:'a kingdom',pop:150,yrs:5,fl:3,road:2,ok:['house','farm','hall','grove','pond','park','barn','market','shop','cafe','works','duplex','school','clinic','plaza','fountain'],st:{roof:['gable','gable','mansard','spire'],hatch:['cross','cross','white','stipple'],fac:['shutters','arch','grid'],shape:['box','L']}},
  {n:'Industrial',w:'an industrial town',pop:360,yrs:5,fl:6,road:3,ok:['house','farm','hall','grove','pond','park','barn','market','shop','cafe','works','duplex','school','clinic','plaza','fountain','apt','police','fire','hospital','tower'],st:{roof:['flat','gable','saw','mansard'],hatch:['brick','brick','white','cross'],fac:['grid','arch','bay','shutters'],shape:['box','L','step']}},
@@ -90,7 +90,7 @@ homestead(S,x,y,sat,fam,age){const seed=(Math.random()*1e9)|0,r=pcRng(seed),used
 
  /* ---------- buildings ---------- */
  make(S,t,x,y,st){st=st||{};const d=PC_BLD[t],seed=(Math.random()*1e9)|0,r=pcRng(seed),era=st.era!=null?st.era:pcAge(S,PC.townAt(S,x,y)),es=PC_AGES[era].st,df=es&&d.fl[1]?{...d.df,...es}:d.df,fam=S.pool.filter(p=>p.k===d.k),pl=fam.length&&!st.plain&&era>=4&&r()<.45?pcPick(fam,r):null,g=(k,l)=>st[k]||pl&&pl[k]||(df[k]?pcPick(df[k],r):l[0]);
-  const pr=st.props||pl&&pl.props||(era<2?(d.k==='r'?['tree','bush','fence'].filter(()=>r()<.35):[]):d.k==='r'&&d.w*d.h===1?['tree','bush','fence','car'].filter(()=>r()<.4):d.k==='r'?['tree','bush','bench'].filter(()=>r()<.5):d.k==='c'||d.k==='s'?['tree','lamp','bench'].filter(()=>r()<.35):[]);
+  const pr=st.props||pl&&pl.props||(era<3?(d.k==='r'?['tree','bush','fence'].filter(()=>r()<.35):era===2&&d.k==='c'?['tree','bench'].filter(()=>r()<.3):[]):d.k==='r'&&d.w*d.h===1?['tree','bush','fence','car'].filter(()=>r()<.4):d.k==='r'?['tree','bush','bench'].filter(()=>r()<.5):d.k==='c'||d.k==='s'?['tree','lamp','bench'].filter(()=>r()<.35):[]);
   return PC.clean({id:S.next++,t,x,y,rot:st.rot||0,face:st.face==null?1:st.face,floors:Math.min(st.floors||d.fl[0]+(d.k==='r'&&d.fl[1]>1&&r()<.4?1:0),Math.max(d.fl[0],PC_AGES[era].fl)),era,roof:g('roof',PC_ROOFS),fac:g('fac',PC_FAC),hatch:g('hatch',PC_HATCH),shape:g('shape',PC_SHAPE),props:pr.slice(),name:st.name||'',sign:st.sign||'',dens:0,build:0,bt:0,p0:0,lock:{},pool:0,own:st.own?1:0,seed})},
  clean(b){const d=b&&PC_BLD[b.t];if(!d)return null;const has=(l,v,z)=>l.includes(v)?v:z;
   return{id:b.id|0,t:b.t,x:b.x|0,y:b.y|0,w:d.w,h:d.h,rot:b.rot&1,face:b.face&3,floors:d.fl[1]?pcC(b.floors|0||1,1,18):0,roof:has(PC_ROOFS,b.roof,'flat'),fac:has(PC_FAC,b.fac,'grid'),hatch:has(PC_HATCH,b.hatch,'white'),shape:has(PC_SHAPE,b.shape,'box'),
