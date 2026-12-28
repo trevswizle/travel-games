@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ebe4d6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
@@ -108,7 +108,7 @@ html.lock main{touch-action:none}.strip,.stage,#cv{touch-action:none}
 .st{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 h1,h2,.disp{font-family:var(--disp);font-weight:700;letter-spacing:.01em}
 /* headers */
-.top{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 12px;min-height:58px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;min-height:58px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top h1{margin:0;font-size:23px;line-height:1;display:flex;align-items:center;justify-content:center;gap:8px;text-transform:uppercase;white-space:nowrap;overflow:hidden}.top #ttl{overflow:hidden;text-overflow:ellipsis}
 .top .ti{width:28px;height:28px;flex:none;display:block}.top .ti svg{width:100%;height:100%;display:block}
 .tb{min-width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:800;padding:0 14px;font-size:15px}
