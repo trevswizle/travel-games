@@ -6,9 +6,9 @@
 /* f: 1 slimmer build. t: what they wear. h: hair or hat. p: what they carry */
 const PC_LOOKS=[
  {t:'vee',h:'short'},{f:1,t:'dress',h:'bob'},{t:'crew',h:'crop'},{f:1,t:'tee',h:'pony'},{t:'jacket',h:'part',p:'case'},{f:1,t:'coat',h:'bun',p:'tote'},{t:'vee',h:'cap',p:'bag'},{f:1,t:'vee',h:'long'},
- {t:'crew',h:'hat'},{f:1,t:'skirt',h:'curl',p:'roll'},{t:'tee',h:'curl'},{f:1,t:'dress',h:'long',p:'bag'},{t:'coat',h:'hat',p:'case'},{f:1,t:'jacket',h:'bob',p:'tote'},{t:'vee',h:'part'},{f:1,t:'crew',h:'bun'},
+ {t:'crew',h:'hat'},{f:1,t:'skirt',h:'curl',p:'bag'},{t:'tee',h:'curl'},{f:1,t:'dress',h:'long',p:'bag'},{t:'coat',h:'hat',p:'case'},{f:1,t:'jacket',h:'bob',p:'tote'},{t:'vee',h:'part'},{f:1,t:'crew',h:'bun'},
  {t:'tee',h:'cap'},{f:1,t:'coat',h:'wrap',p:'bag'},{t:'jacket',h:'crop'},{f:1,t:'skirt',h:'pony'},{t:'crew',h:'short',p:'bag'},{f:1,t:'tee',h:'curl',p:'tote'},{t:'vee',h:'wrap'},{f:1,t:'dress',h:'bun'},
- {t:'coat',h:'short'},{f:1,t:'vee',h:'pony',p:'roll'},{t:'tee',h:'part',p:'roll'},{f:1,t:'skirt',h:'long'}];
+ {t:'coat',h:'short'},{f:1,t:'vee',h:'pony',p:'tote'},{t:'tee',h:'part'},{f:1,t:'skirt',h:'long'}];
 const PCF=(()=>{
  const C=(k,f)=>PCA.C(k,f);let c=null,u=1,X=0,Y=0,lw=1,det=2,sd=0;
  const p=(x,y)=>[X+x*u,Y-y*u],nz=()=>{sd=sd*16807%2147483647||7;return sd/2147483647*2-1};
@@ -46,7 +46,7 @@ const PCF=(()=>{
 
  /* one person. o: {l look, pose, t step, d which way (1 right), back, kid, dog, tool, side: hold hands on this side, free: which arm to leave} */
  function one(cx,cy,un,o){const L=PC_LOOKS[o.l%PC_LOOKS.length],K=o.kid?1:0,ps=o.pose||'',walk=ps==='walk',d=o.d,t=o.t||0,f=L.f?1:0,long=L.t==='coat'||L.t==='dress'?1:0,sk=L.t==='skirt';u=un*(K?.7:f?.965:1);X=cx;Y=cy;const S=Math.sin(t),hip=45,bob=walk?Math.abs(Math.cos(t))*1.5:0,sw=(f?9.6:12)-(walk?1:0),hem=(L.t==='crew'?43:44.5)+bob,wt=f?8.4:10.4;
-  const sh=[-sw,73.5+bob],sH=[sw,73.5+bob],pr=o.tool||o.job?'':L.p,n=walk?0:1;
+  const sh=[-sw,73.5+bob],sH=[sw,73.5+bob],pr=o.tool||o.job?'':o.p!=null?o.p:L.p,n=walk?0:1;
   /* arms: [elbow, hand] for the left and right of the picture */let l=[[-sw-3.4,58+bob],[-sw-.8,44+bob]],r=[[sw+3.4,58+bob],[sw+.8,44+bob]],front=0,late=null;
   if(walk){const q=(s,k)=>{const a=-.46*Math.sin(t+(k?Math.PI:0)),b=a+.34;return[[s[0]+Math.sin(a)*15.5*d+(k?1.2:-1.2),s[1]-Math.cos(a)*15.5],[s[0]+(k?1.2:-1.2)+(Math.sin(a)*15.5+Math.sin(b)*15)*d,s[1]-Math.cos(a)*15.5-Math.cos(b)*15]]};l=q(sh,0);r=q(sH,1);if(pr==='roll'){const e=[[-d*(sw+3),58],[-d*(sw+7),45]];if(d>0)l=e;else r=e}else if(pr){const e=[[-d*(sw+2.6),58+bob],[-d*(sw+2.4)+S*1.2,44+bob]];if(d>0)l=e;else r=e}}
   const F=d>0?'r':'l',set=(k,v)=>{if(k==='r')r=v;else l=v},B=d>0?'l':'r';

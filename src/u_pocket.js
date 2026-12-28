@@ -55,10 +55,10 @@ const PC={
  I:(x,y)=>y*PC_N+x,inb:(x,y)=>x>=0&&y>=0&&x<PC_N&&y<PC_N,
  blank(){const n=PC_N*PC_N;return{v:3,name:'Pocket City',money:12000,budget:0,taxR:9,taxC:9,taxI:9,ord:{park:1,night:0,fest:0},night:0,speed:1,cam:0,theme:'ink',auto:1,
   seen:Date.now(),tick:0,R:new Uint8Array(n),U:new Uint8Array(n),F:new Uint8Array(n),B:new Uint16Array(n),blds:[],by:new Map(),next:1,towns:[],nextTown:1,pool:[],loan:0,ledger:[],hist:[],histT:0,
-  ms:{},q:[],exp:null,autoT:8,autoNeed:12,expT:0,pop:0,jobs:0,happy:60,rv:1,ev:[],cov:{police:0,fire:0,health:0,park:0}}},
- fresh(){const S=PC.blank();PC.homestead(S,PC_HOME,PC_HOME,0);PC.stats(S);return S},
+  ms:{},folk:[],fk:new Map(),nf:1,cenT:0,vac:0,openJ:0,idle:0,q:[],exp:null,autoT:8,autoNeed:12,expT:0,pop:0,jobs:0,happy:60,rv:1,ev:[],cov:{police:0,fire:0,health:0,park:0}}},
+ fresh(){const S=PC.blank();PC.homestead(S,PC_HOME,PC_HOME,0);PC.census(S,0,1);PC.stats(S);return S},
  /* a new town: one house on a bit of dirt road */
- homestead(S,x,y,sat){const seed=(Math.random()*1e9)|0,r=pcRng(seed),used=S.towns.map(t=>t.name);let name='';for(let i=0;i<30&&(!name||used.includes(name));i++)name=pcPick(PC_TOWNS[0],r)+' '+pcPick(PC_TOWNS[1],r);
+ homestead(S,x,y,sat,fam){const seed=(Math.random()*1e9)|0,r=pcRng(seed),used=S.towns.map(t=>t.name);let name='';for(let i=0;i<30&&(!name||used.includes(name));i++)name=(fam&&i<6?fam:pcPick(PC_TOWNS[0],r))+' '+pcPick(PC_TOWNS[1],r);
   const T={id:S.nextTown++,x,y,sat:sat?1:0,born:S.tick,seed,name};S.towns.push(T);
   for(let i=-2;i<=2;i++)if(PC.inb(x+i,y)&&!S.B[PC.I(x+i,y)])PC.setR(S,x+i,y,1);
   const b=PC.make(S,'house',x,y-1,{face:1,roof:'gable',fac:'shutters',hatch:'white',shape:'box',props:['tree','fence']});b.build=0;if(PC.can(S,b))PC.add(S,b);
@@ -119,10 +119,10 @@ const PC={
 
  /* ---------- growing ---------- */
  stats(S){let pop=0,jobs=0,homes=0,shops=0,work=0;const cov={police:0,fire:0,health:0,park:0},sv=S.blds.filter(b=>PC_BLD[b.t].svc&&!b.build);
-  for(const T of S.towns)T.pop=0;
-  for(const b of S.blds){if(b.build&&!b.p0)continue;const d=PC_BLD[b.t],m=PC.mix(b);pop+=m.pop;jobs+=m.jobs;if(d.k==='c')shops++;if(d.k==='i')work++;const T=S.towns.find(t=>t.id===b.tn);if(T)T.pop+=m.pop;if(d.k!=='r')continue;homes++;const got={};for(const s of sv){const e=PC_BLD[s.t];if(!got[e.svc]&&Math.hypot(b.x-s.x,b.y-s.y)<=e.rad)got[e.svc]=1}for(const k in got)cov[k]++}
+  pop=S.folk.length;
+  for(const b of S.blds){if(b.build&&!b.p0)continue;const d=PC_BLD[b.t],m=PC.mix(b);jobs+=m.jobs;if(d.k==='c')shops++;if(d.k==='i')work++;if(d.k!=='r')continue;homes++;const got={};for(const s of sv){const e=PC_BLD[s.t];if(!got[e.svc]&&Math.hypot(b.x-s.x,b.y-s.y)<=e.rad)got[e.svc]=1}for(const k in got)cov[k]++}
   for(const k in cov)cov[k]=homes?Math.round(cov[k]/homes*100):0;let roads=0;for(let i=0;i<S.R.length;i++)if(S.R[i])roads++;
-  const wk=pop?Math.min(1,jobs/(pop*.55)):0,sm=homes<9?14:(cov.police+cov.fire+cov.health)/300*20,tax=S.budget?(S.taxR*1.4+S.taxC*.8+S.taxI*.8)/3-9:0;
+  const wk=pop?1-Math.min(1,(S.idle||0)/Math.max(4,pop*.4)):0,sm=homes<9?14:(cov.police+cov.fire+cov.health)/300*20,tax=S.budget?(S.taxR*1.4+S.taxC*.8+S.taxI*.8)/3-9:0;
   S.happy=Math.round(pcC(44+cov.park*.14+wk*14+sm+(S.ord.park?3:0)+(S.ord.fest?5:0)-tax*1.6,8,99));S.pop=pop;S.jobs=jobs;S.homes=homes;S.shops=shops;S.work=work;S.cov=cov;S.roads=roads;return S},
  income(S){if(!S.budget)return 0;return S.pop*S.taxR*.055+S.shops*S.taxC*1.1+S.work*S.taxI*2.4+(S.ord.night?S.shops*3:0)-(S.roads*.12+S.blds.reduce((a,b)=>a+(PC_BLD[b.t].svc?9:0),0)+(S.ord.park?14:0)+(S.ord.fest?30:0)+(S.ord.night?8:0)+S.loan*.012)},
  say(S,k,t){if(S.ms[k])return;S.ms[k]=1;S.ev.push({k:'say',t})},
@@ -133,6 +133,7 @@ const PC={
   /* road crews lay one tile at a time */
   const q=S.q[0];if(q){q.w-=dt;while(q.w<=0&&q.i<q.t.length){const i=q.t[q.i++],x=i%PC_N,y=i/PC_N|0,o=S.R[i];q.w+=q.up?.42:.62;if(S.B[i])continue;if(o&&(S.U[i]&PC_MINE||o===5||o>=q.c&&!q.dn))continue;if(PC.setR(S,x,y,q.c)){if(q.c>=2&&(x+y)%3===0)S.U[i]|=1;if(q.c===3&&(x+y)%3!==0)S.U[i]|=2;S.ev.push({k:'lay',i})}}if(q.i>=q.t.length){S.q.shift();done=1}}
   if(S.exp)PC.trek(S,dt);
+  S.cenT+=dt;if(S.cenT>=1){PC.census(S,S.cenT,S.fast);S.cenT=0}
   if(S.auto){S.autoT+=dt;if(S.autoT>=S.autoNeed){S.autoT=0;const n=S.blds.length;S.autoNeed=n<6?10+Math.random()*4:n<30?13+Math.random()*6:n<140?11+Math.random()*6:13+Math.random()*7;PC.auto(S);done=1}}
   S.histT+=dt;if(S.histT>12||!S.hist.length){S.histT=0;S.hist.push(S.pop);if(S.hist.length>72)S.hist.splice(1,1)}
   if(done)PC.stats(S)},
@@ -143,12 +144,14 @@ const PC={
  growTown(S,T){const L=S.blds.filter(b=>b.tn===T.id),n=k=>L.filter(b=>PC_BLD[b.t].k===k).length,c=t=>L.filter(b=>b.t===t).length,h=n('r'),R=Math.random,try1=(t,st)=>PC.put(S,T,t,st);
   /* keep a few open lots ahead of the houses */
   const busy=S.q.filter(q=>q.tn===T.id&&!q.up).length;let open=0;if(!busy){const p=PC.plan(T);for(let i=0;i<S.R.length;i++){if(S.R[i]||S.B[i]||p.tiles.has(i))continue;const x=i%PC_N,y=i/PC_N|0;if(Math.abs(x-T.x)+Math.abs(y-T.y)>30||x<1||y<1||x>PC_N-2||y>PC_N-2)continue;if(S.R[i-1]||S.R[i+1]||S.R[i-PC_N]||S.R[i+PC_N])if(PC.townAt(S,x,y)===T)open++}if(open<4+h*.35)PC.growRoad(S,T)}
-  const want=[];const w=(ok,t,st)=>{if(ok)want.push([t,st])};
-  w(c('farm')<(T.sat?1:1)+h/(T.sat?5:9)&&c('farm')<(T.sat?5:4)&&S.pop<900,'farm');w(h>=2&&!c('barn')&&R()<.5,'barn');w(h>=3&&c('shop')+c('cafe')<h/3.6,R()<.4?'cafe':'shop');w(h>=5&&!c('tower'),'tower');
+  const want=[],main_=!T.sat;const w=(ok,t,st)=>{if(ok)want.push([t,st])};
+  w(c('farm')<(T.sat?1:1)+h/(T.sat?5:9)&&c('farm')<(T.sat?5:4)&&S.pop<900,'farm');w(h>=2&&!c('barn')&&R()<.5,'barn');w(h>=3&&c('shop')+c('cafe')<h/3.6,R()<.4?'cafe':'shop');w(h>=5&&!c('tower'),'tower');{/* people without work want work: whatever this town has least of */const id=(S.idle||0)-(S.openJ||0);if(id>6+S.pop*.04&&T.pop>S.pop*.2){want.unshift([main_&&T.pop>140?(R()<.6?'office':'works'):R()<.5?'works':R()<.5?'cafe':'shop']);if(R()<.5)want.unshift(want[0])}}
   w(h>=6&&c('works')<1+h/24,'works');w(h>=5&&n('p')<h/7,h>14&&!c('plaza')?'plaza':h>9&&!c('pond')?'pond':R()<.3?'fountain':'park');
   if(!T.sat){w(h>=8&&!c('hall'),'hall');w(h>=9&&!c('school'),'school');w(h>=11&&c('fire')<1+h/60,'fire');w(h>=12&&c('police')<1+h/60,'police');w(h>=20&&!c('market'),'market');w(S.pop>200&&!c('hospital'),'hospital');w(S.pop>130&&c('office')<S.pop/150,'office')}
   else{w(h>=9&&!c('school'),'school');w(h>=13&&!c('market'),'market')}
   w(h>=7&&!c('clinic')&&!c('hospital'),'clinic');
+  /* plenty of open jobs already? Then it's homes that are missing */
+  if((S.openJ||0)>8+S.pop*.2&&h>2)for(let i=want.length-1;i>=0;i--)if('ci'.includes(PC_BLD[want[i][0]].k)&&n(PC_BLD[want[i][0]].k))want.splice(i,1);
   const main=!T.sat;if(want.length&&(h<3||R()<.62)){const[t,st]=want[(R()*Math.min(3,want.length))|0];if(!PC_BLD[t].svc||PC.pay(S,PC_BLD[t].cost)){if(try1(t,st))return true}}
   const big=main&&S.pop>110;if(try1(big&&R()<.3?'apt':h>5&&R()<.24?'duplex':'house'))return true;return!!(try1('house')||S.q.length)},
  /* one whole stretch of road at a time gets paved: middle first, then the main streets become avenues */
@@ -170,17 +173,15 @@ const PC={
 
  /* ---------- new towns ---------- */
  setOut(S){const m=S.towns[0];let best=null,bs=-1e9;for(let i=0;i<160;i++){const x=7+(Math.random()*(PC_N-14)|0),y=7+(Math.random()*(PC_N-14)|0);let near=1e9;for(const t of S.towns)near=Math.min(near,Math.hypot(t.x-x,t.y-y)-(t===m?6.5:0));if(near<15)continue;let bad=0;for(let j=-3;j<=3;j++)for(let k=-3;k<=3;k++){const q=PC.I(x+k,y+j);if(S.R[q]||S.B[q])bad++}if(bad)continue;let gap=1e9;for(const b of S.blds)gap=Math.min(gap,Math.hypot(b.x-x,b.y-y));if(gap<6)continue;const s=-Math.abs(near-17)+Math.random()*7;if(s>bs){bs=s;best=[x,y]}}
-  S.expT=0;if(!best)return false;const p=PC.trail(S,best);if(!p)return false;S.exp={p,i:0,x:best[0],y:best[1],w:1.5,a:p[0]};const nm=PC.plan(m)&&m.name;S.ev.push({k:'say',t:`Settlers are leaving ${nm}`});return true},
+  S.expT=0;if(!best)return false;const p=PC.trail(S,best);if(!p)return false;const L=S.folk.filter(f=>f.ag>19&&f.ag<60&&f.h&&f.id===f.f&&(S.by.get(f.h)||{}).tn===m.id),f=L.length?pcPick(L,Math.random):null;S.exp={p,i:0,x:best[0],y:best[1],w:1.5,a:p[0],f:f?f.f:0};S.ev.push({k:'say',t:f?`The ${f.ln} family is leaving to start a new town`:`Settlers are leaving ${m.name}`});return true},
  /* the cheapest way across open ground, keeping straight where it can */
  trail(S,to){const N=PC_N,n=N*N,D=new Float32Array(n*4).fill(1e9),P=new Int32Array(n*4).fill(-1),Q=[];const goal=PC.I(to[0],to[1]);for(let i=0;i<n;i++)if(S.R[i]&&S.R[i]!==5){const T=PC.townAt(S,i%N,i/N|0),deg=[1,-1,N,-N].filter(o=>S.R[i+o]).length;for(let d=0;d<4;d++){D[i*4+d]=(deg<=1?0:3)+Math.hypot(i%N-to[0],(i/N|0)-to[1])*0;Q.push(i*4+d)}}
   if(!Q.length)return null;const B=[];for(const q of Q)(B[D[q]|0]=B[D[q]|0]||[]).push(q);let end=-1;for(let c=0;c<B.length&&end<0;c++)for(const q of B[c]||[]){if((D[q]|0)<c)continue;const i=q>>2,dr=q&3;if(i===goal){end=q;break}const x=i%N,y=i/N|0;for(let d=0;d<4;d++){const X=x+PC_DIR[d][0],Y=y+PC_DIR[d][1];if(X<2||Y<2||X>N-3||Y>N-3)continue;const j=PC.I(X,Y);if(S.B[j])continue;let by=0;for(const o of[1,-1,N,-N])if(j+o!==i&&S.R[j+o])by=2;const w=Math.round((S.R[j]?1:2)+(d===dr?0:5)+by+pcHash(j,9)*2),e=D[q]+w,k=j*4+d;if(e<D[k]){D[k]=e;P[k]=q;(B[e|0]=B[e|0]||[]).push(k)}}}
   if(end<0)return null;const o=[];for(let q=end;q>=0;q=P[q]){const i=q>>2;if(o[o.length-1]!==i)o.push(i)}return o.reverse()},
  trek(S,dt){const e=S.exp;e.w-=dt;while(e.w<=0&&e.i<e.p.length){const i=e.p[e.i++];e.w+=1.05;e.a=i;if(S.B[i]){continue}if(!S.R[i]){PC.setR(S,i%PC_N,i/PC_N|0,1);S.ev.push({k:'lay',i})}}
-  if(e.i>=e.p.length){S.exp=null;for(let j=-1;j<=1;j++)for(let k=-2;k<=2;k++)if(S.B[PC.I(e.x+k,e.y+j)])return;const T=PC.homestead(S,e.x,e.y,1);T.link=e.p.slice(1,-1);const b=S.by.get(S.B[PC.I(e.x,e.y-1)]);if(b)PC.start(b);S.ev.push({k:'say',t:`Settlers founded ${T.name}`,at:[e.x,e.y]});PC.stats(S)}},
+  if(e.i>=e.p.length){S.exp=null;for(let j=-1;j<=1;j++)for(let k=-2;k<=2;k++)if(S.B[PC.I(e.x+k,e.y+j)])return;const F=S.folk.filter(f=>e.f&&f.f===e.f),T=PC.homestead(S,e.x,e.y,1,F.length?F[0].ln:'');T.link=e.p.slice(1,-1);const b=S.by.get(S.B[PC.I(e.x,e.y-1)]);if(b){PC.start(b);if(F.length)PC.settle(S,F,b,0)}S.ev.push({k:'say',t:F.length?`The ${F[0].ln} family founded ${T.name}`:`Settlers founded ${T.name}`,at:[e.x,e.y]});PC.stats(S)}},
 
  /* ---------- the player's hands ---------- */
- snap:S=>JSON.stringify(PC.pack(S)),
- restore(S,raw){const o=PC.unpack(JSON.parse(raw));for(const k of['R','U','F','B','blds','by','next','money','loan','towns','nextTown','q','exp'])S[k]=o[k];S.rv++;S.ev.push({k:'all'});PC.stats(S)},
  lay(S,list,c){let n=0;for(const i of list){if(S.B[i]||S.R[i]===c)continue;if(!PC.pay(S,PC_ROADS[PC_RD[c]].cost))break;const x=i%PC_N,y=i/PC_N|0;PC.setR(S,x,y,c);S.U[i]|=PC_MINE;if(c>=2&&c<4&&(x+y)%3===0)S.U[i]|=1;n++}if(n)PC.stats(S);return n},
  place(S,b,ig){if(!PC.can(S,b,ig))return'blocked';if(!ig&&!PC.pay(S,PC_BLD[b.t].cost))return'money';b.own=1;b.born=S.tick;if(ig){PC.mark(S,b._was||b,0);delete b._was;PC.mark(S,b,b.id);const t=PC.townAt(S,b.x,b.y);b.tn=t?t.id:0}else{PC.start(b);PC.add(S,b)}PC.stats(S);return''},
  /* a street is everything between two corners */
@@ -191,17 +192,17 @@ const PC={
  enc(a){let s='',i=0;while(i<a.length){let j=i;while(j<a.length&&a[j]===a[i]&&j-i<999)j++;s+=(j-i>1?j-i:'')+String.fromCharCode(65+a[i]);i=j}return s},
  dec(s){const a=new Uint8Array(PC_N*PC_N);let i=0;for(const m of String(s||'').matchAll(/(\d*)([A-`])/g)){const n=+m[1]||1;a.fill(m[2].charCodeAt(0)-65,i,i+n);i+=n}return a},
  pack(S){const o={v:3};for(const k of['name','budget','taxR','taxC','taxI','ord','night','speed','cam','theme','auto','seen','loan','pool','ledger','hist','next','nextTown','ms','pop'])o[k]=S[k];o.money=Math.round(S.money);o.tick=Math.round(S.tick);o.R=PC.enc(S.R);o.U=PC.enc(S.U);o.F=PC.enc(S.F);o.exp=S.exp;o.q=S.q;
-  o.towns=S.towns.map(t=>({id:t.id,x:t.x,y:t.y,sat:t.sat,born:Math.round(t.born),seed:t.seed,name:t.name,link:t.link,hw:t.hw}));
+  o.nf=S.nf;o.folk=PC.packFolk(S);o.towns=S.towns.map(t=>({id:t.id,x:t.x,y:t.y,sat:t.sat,born:Math.round(t.born),seed:t.seed,name:t.name,link:t.link,hw:t.hw}));
   o.blds=S.blds.map(b=>{const q={};for(const k of['id','t','x','y','rot','face','floors','roof','fac','hatch','shape','props','name','sign','dens','lock','pool','own','seed'])if(b[k]&&(typeof b[k]!=='object'||Object.keys(b[k]).length))q[k]=b[k];if(b.build){q.build=+b.build.toFixed(1);q.bt=+b.bt.toFixed(1);q.p0=+b.p0.toFixed(2)}return q});return o},
  unpack(o){const S=PC.blank();if(o.v===3){for(const k of['name','budget','taxR','taxC','taxI','ord','night','speed','cam','theme','auto','seen','loan','pool','ledger','hist','money','tick','ms','exp','q'])if(o[k]!==undefined&&o[k]!==null)S[k]=o[k];S.R=PC.dec(o.R);S.U=PC.dec(o.U);S.F=PC.dec(o.F)}
   else{/* a city from the first Pocket City: same roads, same buildings, new ink */const src=Array.isArray(o.tiles)?o.tiles:[],off=src.length===24?16:0;S.budget=o.budget?1:0;S.night=o.night?1:0;if(+o.money>0)S.money=+o.money;S.seen=+o.seen||Date.now();src.forEach((row,y)=>row.forEach((t,x)=>{if(!t||!t.r)return;const X=x+off,Y=y+off,c=PC_RD.indexOf(t.r);if(!PC.inb(X,Y)||c<1)return;const i=PC.I(X,Y);S.R[i]=c;S.F[i]=1;const u=t.up||{};S.U[i]=(u.lamp?1:0)|(u.tree?2:0)|(u.bike?4:0)|(u.bench?8:0)}));(o.blds||[]).forEach(b=>{b.x+=off;b.y+=off});(o.towns||[]).forEach(t=>{t.x+=off;t.y+=off})}
   S.speed=pcC(S.speed|0,0,3);S.cam=pcC(S.cam|0,0,3);if(!S.ord)S.ord={park:1};let mx=0;
   for(const z of o.blds||[]){const b=PC.clean(z);if(!b||!PC.can(S,b))continue;if(!(o.v===3)){b.face=PC.faceRoad(S,b);if(b.floors>PC_BLD[b.t].fl[1])b.floors=Math.max(1,PC_BLD[b.t].fl[1])}S.blds.push(b);S.by.set(b.id,b);const[x0,y0,w,h]=PC.foot(b);for(let j=0;j<h;j++)for(let i=0;i<w;i++){S.B[PC.I(x0+i,y0+j)]=b.id;S.F[PC.I(x0+i,y0+j)]=1}mx=Math.max(mx,b.id)}
   S.next=Math.max(o.next|0,mx+1,1);const r=pcRng(5);S.towns=(o.towns||[]).map((t,n)=>({id:t.id|0||n+1,x:pcC(t.x|0,3,PC_N-4),y:pcC(t.y|0,3,PC_N-4),sat:t.sat?1:0,born:+t.born||0,seed:t.seed|0||(r()*1e9|0),name:t.name||pcPick(PC_TOWNS[0],r)+' '+pcPick(PC_TOWNS[1],r),link:t.link,hw:t.hw}));
-  if(!S.towns.length)S.towns=[{id:1,x:PC_HOME,y:PC_HOME,sat:0,born:0,seed:7,name:'Maple Bend'}];S.nextTown=Math.max(o.nextTown|0,...S.towns.map(t=>t.id+1));for(const b of S.blds){const t=PC.townAt(S,b.x,b.y);b.tn=t.id}return S},
+  if(!S.towns.length)S.towns=[{id:1,x:PC_HOME,y:PC_HOME,sat:0,born:0,seed:7,name:'Maple Bend'}];S.nextTown=Math.max(o.nextTown|0,...S.towns.map(t=>t.id+1));for(const b of S.blds){const t=PC.townAt(S,b.x,b.y);b.tn=t.id}/* a city saved before people had names: everybody gets one now */if(Array.isArray(o.folk)&&o.folk.length)PC.unpackFolk(S,o.folk);PC.census(S,0,Array.isArray(o.folk)?2:1);return S},
  load(){const o=LS.get('g_pocket',null);if(!o||typeof o!=='object')return PC.fresh();try{const S=PC.unpack(o);PC.stats(S);if(!S.blds.length&&!S.roads)return PC.fresh();return S}catch(e){return PC.fresh()}},
  save(S){S.seen=Date.now();LS.set('g_pocket',PC.pack(S))},
  /* a light catch-up for time away: never more than ten minutes' worth */
- away(S){const gap=(Date.now()-(S.seen||Date.now()))/1000;if(gap<45||!S.auto||!S.speed)return null;const t=Math.min(600,gap*.16),p=S.pop,b=S.blds.length,n=S.towns.length;for(let i=0;i<t;i+=.5)PC.step(S,.5);S.ev=[{k:'all'}];PC.stats(S);const nb=S.blds.length-b,np=S.pop-p;if(nb<1&&np<1)return null;
+ away(S){const gap=(Date.now()-(S.seen||Date.now()))/1000;if(gap<45||!S.auto||!S.speed)return null;const t=Math.min(600,gap*.16),p=S.pop,b=S.blds.length,n=S.towns.length;S.fast=1;for(let i=0;i<t;i+=.5)PC.step(S,.5);S.fast=0;S.ev=[{k:'all'}];PC.stats(S);const nb=S.blds.length-b,np=S.pop-p;if(nb<1&&np<1)return null;
   return`While you were away: ${nb>0?`${nb} new building${nb>1?'s':''}`:'taller buildings'}${np>0?`, ${np} new ${np>1?'people':'person'}`:''}${S.towns.length>n?', a new town':''}`}
 };
