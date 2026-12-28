@@ -48,7 +48,7 @@ function PocketCity(){if(PC._ok!==2){if(PC._ok===1)return;PC._ok=1;app.innerHTML
  function hands(){auto=false;fly=null;follow=0}
 
  /* ---------- pictures kept ready ---------- */
- let px=0,tick=0;const SPR_=new Map(),CH=new Map(),night=()=>S.night?1:0;
+ let px=0,tick=0;const PF=[];const SPR_=new Map(),CH=new Map(),night=()=>S.night?1:0;
  const canvas=(a,b)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(a));c.height=Math.max(1,Math.ceil(b));px+=c.width*c.height;return c},drop=o=>{px-=o.cv.width*o.cv.height;o.cv.width=o.cv.height=0};
  const theme=()=>{const T=PC_THEMES[S.theme]||PC_THEMES.ink;A.T=S.night?T.night:T.day;A.ni=S.night?1:0};
  function sprite(b,q,z){const k=b.id+':'+q,m=PCA.model(b),o=SPR_.get(k);if(o)drop(o);const W0=m.W,H0=m.H,sw=((W0+H0)*17+22)*z*d,top=(m.top*20.8+16)*z*d,sh=(W0+H0)*8.5*z*d+top+8*z*d,c=canvas(sw,sh),g=c.getContext('2d');
@@ -481,7 +481,7 @@ function mapDraw(alpha){const q=quarter();if(!MAP.cv||MAP.all||MAP.q!==q||MAP.n!
  /* ---------- the clock ---------- */
  function drain(){for(const e of S.ev){if(e.k==='tile'){soil(e.i);MAP.dirty.add(e.i)}else if(e.k==='site'||e.k==='down'||e.k==='done'){const[x,y,W0,H0]=PC.foot(e.b);for(let j=0;j<H0;j++)for(let i=0;i<W0;i++)MAP.dirty.add((y+j)*N+x+i)}if(e.k==='tile');else if(e.k==='all'){CH.forEach(o=>o.dirty=1);orderKey='';MAP.all=1}else if(e.k==='say')say(e.t,3000);else if(e.k==='site')site(e.b);else if(e.k==='new')arrive(e.M,e.b);else if(e.k==='hired')hired(e.f,e.b);else if(e.k==='life')lived(e);else if(e.k==='age'){say(e.t,4600);sayAt=S.tick;buzz('ok')}else if(e.k==='moved'){for(const f of e.M){const r=rt(f);r.at=f.h}}else if(e.k==='down')crumble(e.b);else if(e.k==='done'){const b=e.b;b.fx=1;const[x,y,W0,H0]=PC.foot(b);if(vis(x,y,60))puff(x+W0/2,y+H0/2,Math.max(W0,H0)*.9)}else if(e.k==='lay'&&vis(e.i%N,e.i/N|0,30))puff(e.i%N+.5,(e.i/N|0)+.5,.45,'dust')}S.ev.length=0}
  function frame(t){if(over)return;raf=requestAnimationFrame(frame);if(document.hidden){last=0;return}const dt=last?Math.min(.05,(t-last)/1000):0;last=t;last_=performance.now();clock+=dt;/* a phone that can't keep up gets a softer picture instead of a jerky one */if(dt>.042&&dt<.05)slow+=dt;else slow=Math.max(0,slow-dt*.6);if(slow>4&&cap>1){slow=-6;cap=cap>1.5?1.5:1;const z=zoom;size();wipe();zoom=z}
-  if(S.speed){let g=dt*S.speed;while(g>0){PC.step(S,Math.min(.05,g));g-=.05}people(dt*S.speed);traffic(dt*S.speed)}else if(tick%30===0)drain();
+  const _a=performance.now();if(S.speed){let g=dt*S.speed;while(g>0){PC.step(S,Math.min(.05,g));g-=.05}}const _b=performance.now();if(S.speed){people(dt*S.speed);traffic(dt*S.speed)}else if(tick%30===0)drain();const _c=performance.now();
   drain();if((hudT+=dt)>.3){hudT=0;hud();if(S.speed)crowd()}
   for(const b of S.blds)if(b.fx>0)b.fx=Math.max(0,b.fx-dt*2.6);for(let i=fx.length-1;i>=0;i--){fx[i].t+=dt;if(fx[i].t>=fx[i].T)fx.splice(i,1)}if(boom)trouble2(dt);if(shakeT>0)shakeT-=dt;
   mid+=(midTo-mid)*Math.min(1,dt*9);
@@ -490,7 +490,7 @@ function mapDraw(alpha){const q=quarter();if(!MAP.cv||MAP.all||MAP.q!==q||MAP.n!
   else if(follow&&!pts.size){const f=S.fk.get(follow),p=f&&OUT.get(f.id),b=f&&S.by.get(rt(f).at);if(!f)follow=0;else{const t=p?[p.x,p.y]:b?[b.x+b.w/2,b.y+b.h/2]:null;if(t){const k=Math.min(1,dt*3.2);cx+=(t[0]-cx)*k;cy+=(t[1]-cy)*k}}}
   else if(auto&&!tool&&!sel&&!selP&&!pts.size&&tick%20===0){/* follow the town as it spreads, one slow glide at a time */const f=frameTown(),a=scr(f.x,f.y);if(Math.abs(f.z/zoom-1)>.045||Math.hypot(a[0]-w/2,a[1]-mid)>26){goTo(f,3200);fly.slow=1}}
   if(!pts.size&&(vx||vy)){const a=inv(w/2-vx*dt*1000,mid-vy*dt*1000);cx=a[0];cy=a[1];clampCam();const f=Math.pow(.012,dt);vx*=f;vy*=f;if(Math.hypot(vx,vy)<.008)vx=vy=0}
-  draw();
+  const _d=performance.now();draw();const _e=performance.now();PF.push([_b-_a,_c-_b,_d-_c,_e-_d,_e-_a,dt]);if(PF.length>600)PF.shift();
   if(toastT>0&&(toastT-=dt)<=0)Toast.classList.remove('on');
   if((saveT+=dt)>12+Math.min(30,S.pop/120)){saveT=0;PC.save(S)}}
  const vis1=()=>{if(document.hidden){PC.save(S);last=0}else{last=0;back()}},bye=()=>PC.save(S),rs=()=>{size();if(auto){const f=frameTown();cx=f.x;cy=f.y;zoom=zoomTo=f.z}};
@@ -500,4 +500,4 @@ function mapDraw(alpha){const q=quarter();if(!MAP.cv||MAP.all||MAP.q!==q||MAP.n!
  cleanup=()=>{over=true;cancelAnimationFrame(raf);PC.save(S);W._off();wipe();document.removeEventListener('visibilitychange',vis1);removeEventListener('pagehide',bye);removeEventListener('resize',rs);closeMenu();onKey=null;R.classList.remove('clon','pcw','pcn');delete window.__pocket};
  const hi=PC.away(S);S.ev.length=0;size();{const f=frameTown();cx=f.x;cy=f.y;zoom=zoomTo=f.z}speedOn();hud();bar();for(let i=0;i<14;i++)crowd();say(hi||(S.tick<5?`Welcome to ${S.towns[0].name}`:''),hi?4200:2600);raf=requestAnimationFrame(frame);
  /* a door for tests */
- window.__pocket={V:()=>V,touch,fig:figOf,slot:p=>slot({k:0,o:p,x:p.x,y:p.y},quarter()),get S(){return S},PC,ff:s=>{S.fast=1;for(let i=0;i<s;i+=.25)PC.step(S,.25);S.fast=0;PC.census(S,0,2);S.ev.length=0;S.ev.push({k:'all'});RT.clear();for(let i=0;i<20;i++)crowd();const f=frameTown();if(auto){cx=f.x;cy=f.y;zoom=zoomTo=f.z}hud();return{pop:S.pop,blds:S.blds.length,towns:S.towns.length,roads:S.roads}},cam:o=>{if(o){hands();if(o.x!=null)cx=o.x;if(o.y!=null)cy=o.y;if(o.z)zoom=zoomTo=o.z}return{cx,cy,zoom,ang,px,auto}},scr,people:()=>P_,cars:()=>C_,out:()=>OUT,doing,person:id=>person(S.fk.get(id),1),trouble,frame:()=>frameTown(1),tilt:a=>{ang=angTo=a}}}
+ window.__pocket={PF,V:()=>V,touch,fig:figOf,slot:p=>slot({k:0,o:p,x:p.x,y:p.y},quarter()),get S(){return S},PC,ff:s=>{S.fast=1;for(let i=0;i<s;i+=.25)PC.step(S,.25);S.fast=0;PC.census(S,0,2);S.ev.length=0;S.ev.push({k:'all'});RT.clear();for(let i=0;i<20;i++)crowd();const f=frameTown();if(auto){cx=f.x;cy=f.y;zoom=zoomTo=f.z}hud();return{pop:S.pop,blds:S.blds.length,towns:S.towns.length,roads:S.roads}},cam:o=>{if(o){hands();if(o.x!=null)cx=o.x;if(o.y!=null)cy=o.y;if(o.z)zoom=zoomTo=o.z}return{cx,cy,zoom,ang,px,auto}},scr,people:()=>P_,cars:()=>C_,out:()=>OUT,doing,person:id=>person(S.fk.get(id),1),trouble,frame:()=>frameTown(1),tilt:a=>{ang=angTo=a}}}
