@@ -101,6 +101,8 @@ const PC={
      const x=i%PC_N,y=i/PC_N|0,h=s.t[1]-s.t[0]===1;for(const o of h?[-PC_N,PC_N]:[-1,1])if(i!==a&&i!==z&&S.R[i+o])by++}}
     if(!left||bad||by>left*.4)continue;const ca=S.R[a]||S.q.some(q=>q.t.includes(a)),cz=S.R[z];if(!ca&&!cz){const m=s.t.findIndex(i=>S.R[i]);if(m<0)continue}
     if(s.d<bd){bd=s.d;best=s;rev=!S.R[a]&&!!S.R[z]}}
+  /* wiped off the map: start again from the middle */
+  if(!best){let any=0;for(let j=-6;j<=6&&!any;j++)for(let i=-6;i<=6;i++)if(PC.inb(T.x+i,T.y+j)&&S.R[PC.I(T.x+i,T.y+j)]){any=1;break}if(!any&&!S.q.some(q=>q.tn===T.id))for(const s of[...p.segs].sort((a,b)=>a.d-b.d))if(!s.t.some(i=>S.B[i])){best=s;rev=0;break}}
   if(!best)return false;const big=!T.sat&&S.pop>150;let t=best.t.filter(i=>!S.R[i]);if(rev)t.reverse();for(const i of t){const b=S.B[i]&&S.by.get(S.B[i]);if(b)PC.del(S,b)}S.q.push({t,c:big?2:1,i:0,tn:T.id,w:.4});return true},
  /* a clean spot along a road. Shops like the middle, workshops and farms like the edge */
  lot(S,T,t,r){const d=PC_BLD[t],p=PC.plan(T),R=PC.radius(S,T),lim=T.sat?10:17,far=d.k==='f',soft=S.blds.length>16;let best=null,bs=1e9;
