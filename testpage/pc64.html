@@ -1,0 +1,14 @@
+<!doctype html><meta name=viewport content="width=device-width"><body style="margin:0;font:13px system-ui">
+<iframe id=f src="../index.html#pocket" style="width:390px;height:700px;border:1px solid #000"></iframe>
+<pre id=o style="white-space:pre-wrap;margin:4px"></pre>
+<script>
+const o=document.getElementById('o'),log=s=>o.textContent+=s+'\n',F=document.getElementById('f');
+F.onload=()=>{const w=F.contentWindow;w.addEventListener('error',e=>log('ERROR '+e.message+' @'+e.lineno));w.addEventListener('unhandledrejection',e=>log('REJECT '+e.reason));
+ setTimeout(()=>{try{const P=w.__pocket;if(!P){log('no __pocket');return}const r=P.ff(+(location.hash.slice(1)||2400));log('ff '+JSON.stringify(r));const S=P.S,PC=P.PC;
+  const evs={};const t0=performance.now();for(let i=0;i<60;i++){PC.step(S,1)}log('60 steps ms '+(performance.now()-t0).toFixed(1));
+  const f=S.folk.filter(f=>PC.mate(S,f)&&(f.mem||[]).length>3).sort((a,b)=>b.mem.length-a.mem.length)[0]||S.folk[0];log('pick '+PC.full(f)+' '+f.ag+' '+PC.work(S,f));P.person(f.id);
+  setTimeout(()=>{const pn=w.document.querySelector('.pc-panel, [class*=panel]');log('panel text: '+(w.document.querySelector('.pc-life')||{}).innerText);log('chips: '+[...w.document.querySelectorAll('.pc-strip.folk small')].map(e=>e.textContent).join(', '));
+   const kid=S.folk.find(x=>x.ag<2);log('baby '+(kid?PC.full(kid)+' '+kid.ag+' '+PC.work(S,kid)+' '+JSON.stringify(kid.mem):'none'));
+   // force a life event on the selected person to see toast + refresh
+   S.ev.push({k:'life',w:'bday',f,t:f.fn+' turned '+(f.ag+1)});},800)}catch(e){log('EXC '+e.stack)}},1500)}
+</script>
