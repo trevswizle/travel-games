@@ -9,6 +9,8 @@ const PC_LOOKS=[
  {t:'crew',h:'hat'},{f:1,t:'skirt',h:'curl',p:'bag'},{t:'tee',h:'curl'},{f:1,t:'dress',h:'long',p:'bag'},{t:'coat',h:'hat',p:'case'},{f:1,t:'jacket',h:'bob',p:'tote'},{t:'vee',h:'part'},{f:1,t:'crew',h:'bun'},
  {t:'tee',h:'cap'},{f:1,t:'coat',h:'wrap',p:'bag'},{t:'jacket',h:'crop'},{f:1,t:'skirt',h:'pony'},{t:'crew',h:'short',p:'bag'},{f:1,t:'tee',h:'curl',p:'tote'},{t:'vee',h:'wrap'},{f:1,t:'dress',h:'bun'},
  {t:'coat',h:'short'},{f:1,t:'vee',h:'pony',p:'tote'},{t:'tee',h:'part'},{f:1,t:'skirt',h:'long'}];
+/* what people wore before today: furs, then tunics and robes, then long coats */
+const pcWear=(L,e)=>{if(e==null||e>=4)return L;const f=L.f?1:0;if(e===0)return{f:L.f,t:'dress',h:L.h==='cap'||L.h==='hat'||L.h==='bun'?(f?'long':'curl'):L.h,fur:1};if(e<=2)return{f:L.f,t:f?(L.t==='skirt'?'skirt':'dress'):(L.t==='coat'||L.t==='jacket'?'coat':'crew'),h:L.h==='cap'?'hat':L.h,p:e===2&&L.p==='bag'?'bag':undefined};return{...L,t:L.t==='tee'?'crew':L.t==='vee'?'jacket':L.t,h:L.h==='cap'?'hat':L.h,p:L.p==='tote'?'bag':L.p}};
 const PCF=(()=>{
  const C=(k,f)=>PCA.C(k,f);let c=null,u=1,X=0,Y=0,lw=1,det=2,sd=0;
  const p=(x,y)=>[X+x*u,Y-y*u],nz=()=>{sd=sd*16807%2147483647||7;return sd/2147483647*2-1};
@@ -45,7 +47,7 @@ const PCF=(()=>{
  function hound(x,d,t,hand){const S=Math.sin(t*1.5)*2.4;br([p(hand[0],hand[1]-3),p((hand[0]+x)/2+d*1,(hand[1]+15)/2-3),p(x+d*4.6,15)],.55);for(const[a,s]of[[-6.4,1],[-3.8,-1],[4,1],[6.2,-1]])br([p(x+a,9),p(x+a+S*s*.9,.6)],.85);const B=[p(x-8,13.6),p(x+6.4,14.6),p(x+7,8.6),p(x-7.6,8.2)];fill(B);br([...B,B[0]],.95);br([p(x-d*7.6,13),p(x-d*12.4,17.6+S*.4)],.9);oval(x+d*9.4,17,4,3.5);br([p(x+d*6,18.6),p(x+d*6.2,22.4),p(x+d*8.6,19.8),p(x+d*11,22.6),p(x+d*11.4,18.6),p(x+d*14.8,16),p(x+d*9.4,13.4)],.9)}
 
  /* one person. o: {l look, pose, t step, d which way (1 right), back, kid, dog, tool, side: hold hands on this side, free: which arm to leave} */
- function one(cx,cy,un,o){const L=PC_LOOKS[o.l%PC_LOOKS.length],K=o.kid?1:0,ps=o.pose||'',walk=ps==='walk',d=o.d,t=o.t||0,f=L.f?1:0,long=L.t==='coat'||L.t==='dress'?1:0,sk=L.t==='skirt';u=un*(K?.7:f?.965:1);X=cx;Y=cy;const S=Math.sin(t),hip=45,bob=walk?Math.abs(Math.cos(t))*1.5:0,sw=(f?9.6:12)-(walk?1:0),hem=(L.t==='crew'?43:44.5)+bob,wt=f?8.4:10.4;
+ function one(cx,cy,un,o){const L=pcWear(PC_LOOKS[o.l%PC_LOOKS.length],o.era),K=o.kid?1:0,ps=o.pose||'',walk=ps==='walk',d=o.d,t=o.t||0,f=L.f?1:0,long=L.t==='coat'||L.t==='dress'?1:0,sk=L.t==='skirt';u=un*(K?.7:f?.965:1);X=cx;Y=cy;const S=Math.sin(t),hip=45,bob=walk?Math.abs(Math.cos(t))*1.5:0,sw=(f?9.6:12)-(walk?1:0),hem=(L.t==='crew'?43:44.5)+bob,wt=f?8.4:10.4;
   const sh=[-sw,73.5+bob],sH=[sw,73.5+bob],pr=o.tool||o.job?'':o.p!=null?o.p:L.p,n=walk?0:1;
   /* arms: [elbow, hand] for the left and right of the picture */let l=[[-sw-3.4,58+bob],[-sw-.8,44+bob]],r=[[sw+3.4,58+bob],[sw+.8,44+bob]],front=0,late=null;
   if(walk){const q=(s,k)=>{const a=-.46*Math.sin(t+(k?Math.PI:0)),b=a+.34;return[[s[0]+Math.sin(a)*15.5*d+(k?1.2:-1.2),s[1]-Math.cos(a)*15.5],[s[0]+(k?1.2:-1.2)+(Math.sin(a)*15.5+Math.sin(b)*15)*d,s[1]-Math.cos(a)*15.5-Math.cos(b)*15]]};l=q(sh,0);r=q(sH,1);if(pr==='roll'){const e=[[-d*(sw+3),58],[-d*(sw+7),45]];if(d>0)l=e;else r=e}else if(pr){const e=[[-d*(sw+2.6),58+bob],[-d*(sw+2.4)+S*1.2,44+bob]];if(d>0)l=e;else r=e}}
