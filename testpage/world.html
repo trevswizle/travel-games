@@ -5,6 +5,6 @@
 const o=document.getElementById('o'),log=s=>o.textContent+=s+'\n',F=document.getElementById('f');const q=location.hash.slice(1).split(',');
 if(q[2]!=='keep')localStorage.removeItem('tg_g_pocket');F.src='../index.html#pocket';
 F.onload=()=>{const w=F.contentWindow;w.addEventListener('error',e=>log('ERROR '+e.message+' @'+e.lineno));
- setTimeout(()=>{try{const P=w.__pocket;const r=P.ff(+(q[0]||0));log('ff '+JSON.stringify(r)+' age '+P.S.towns.map(t=>t.age).join(','));const S=P.S;const T=S.towns[0];if(q[1])P.cam({x:T.x+.5,y:T.y+.5,z:+q[1]});
+ setTimeout(()=>{try{const P=w.__pocket;const r=P.ff(+(q[0]||0));log('ff '+JSON.stringify(r)+' age '+P.S.towns.map(t=>t.age).join(','));const S=P.S;const T=S.towns[0];if(q[1]){let c={x:T.x+.5,y:T.y+.5};if(q[3]){const N=Math.sqrt(S.T.length)|0,want=+q[3];let bd=1e9;for(let i=0;i<S.T.length;i++)if(S.T[i]===want){const x=i%N,y=(i/N)|0,d=(x-T.x)**2+(y-T.y)**2;if(d<bd){bd=d;c={x:x+.5,y:y+.5}}}log('cam '+JSON.stringify(c)+' N '+N)}P.cam({x:c.x,y:c.y,z:+q[1]})}
  const cnt={};for(const b of S.blds){const k=b.t+b.era;cnt[k]=(cnt[k]||0)+1}log(JSON.stringify(cnt));const f=S.folk.find(f=>S.by.get(f.j)&&S.by.get(f.j).t==='hall');if(f)log(P.PC.full(f)+': '+P.PC.work(S,f));}catch(e){log('EXC '+e.stack)}},1500)}
 </script>
