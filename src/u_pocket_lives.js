@@ -103,7 +103,7 @@ Object.assign(PC,{
    }}
    if(!f.h)continue;
    /* grown kids get a place of their own */
-   if(f.f!==f.id&&f.ag>=19&&f.ag<40&&!PC.mate(S,f)&&odds(f.ag>24?.7:.3)){const v=home(f.x0||PC_HOME,f.y0||PC_HOME);if(v){const from=PC.Place(S,S.by.get(f.h))||'home',fam=f.f;f.f=f.id;f.h=v[0].id;f.u=v[1];PC.rehead(S,fam);PC.recall(S,f,'home',`Moved out of ${from.replace(/^The /,'the ')} into ${PC.place(S,v[0])}`);PC.lifeEv(S,fast,'out',f,`${PC.full(f)} moved into a place of ${f.g?'her':'his'} own`);if(!fast)S.ev.push({k:'moved',M:[f],b:v[0]});continue}}
+   if(f.f!==f.id&&f.ag>=19&&f.ag<40&&!PC.mate(S,f)&&odds(f.ag>24?.7:.3)){const v=home(f.x0||PC_HOME,f.y0||PC_HOME);if(v){const to=v[0].t==='house'?`a house of ${f.g?'her':'his'} own`:PC.place(S,v[0]),fam=f.f;f.f=f.id;f.h=v[0].id;f.u=v[1];PC.rehead(S,fam);PC.recall(S,f,'home',`Moved out of the family home into ${to}`);PC.lifeEv(S,fast,'out',f,`${PC.full(f)} moved into a place of ${f.g?'her':'his'} own`);if(!fast)S.ev.push({k:'moved',M:[f],b:v[0]});continue}}
    /* a new job now and then */
    if(f.j&&f.ag>17&&f.i>0&&f.ag<62&&odds(.06)){const b=S.by.get(f.j);if(b){f.pj=b.id;f.pjT=PC.place(S,b);f.j=0;f.i=0}}
    /* falling in love */
@@ -116,7 +116,7 @@ Object.assign(PC,{
    if(f.h!==o.h||f.u!==o.u){if(now-(f.lv||0)<Y*.35)continue;
     /* whoever has a home of their own keeps it; if neither does, they find one together */
     const fh=f.f===f.id,oh=o.f===o.id,mine=M=>S.folk.filter(k=>k.f===M.f&&(k===M||k.ag<18&&M.f===M.id));let stay=fh&&!oh?f:oh&&!fh?o:fh&&oh?(mine(f).length>=mine(o).length?f:o):null,go=stay===f?o:f;
-    if(!stay){const v=home(f.x0||PC_HOME,f.y0||PC_HOME);if(!v)continue;const F1=f.f,F2=o.f;for(const k of[f,o]){k.f=f.ag>=o.ag?f.id:o.id;k.h=v[0].id;k.u=v[1]}PC.rehead(S,F1);PC.rehead(S,F2);for(const k of[f,o])PC.recall(S,k,'home',`Moved into ${PC.place(S,v[0])} with ${(k===f?o:f).fn}`);PC.lifeEv(S,fast,'wed',f,`${f.fn} and ${o.fn} moved in together`,o);if(!fast)S.ev.push({k:'moved',M:[f,o],b:v[0]});continue}
+    if(!stay){const v=home(f.x0||PC_HOME,f.y0||PC_HOME);if(!v)continue;const F1=f.f,F2=o.f;const to=v[0].t==='house'?'a house':PC.place(S,v[0]);for(const k of[f,o]){k.f=f.ag>=o.ag?f.id:o.id;k.h=v[0].id;k.u=v[1]}PC.rehead(S,F1);PC.rehead(S,F2);for(const k of[f,o])PC.recall(S,k,'home',`Moved into ${to} with ${(k===f?o:f).fn}`);PC.lifeEv(S,fast,'wed',f,`${f.fn} and ${o.fn} moved in together`,o);if(!fast)S.ev.push({k:'moved',M:[f,o],b:v[0]});continue}
     const M=mine(go),old=go.f,b=S.by.get(stay.h);for(const k of M){k.f=stay.f;k.h=stay.h;k.u=stay.u}PC.rehead(S,old);PC.recall(S,go,'home',`Moved in with ${PC.full(stay)}`);PC.recall(S,stay,'home',`${go.fn} moved in`);PC.lifeEv(S,fast,'wed',go,`${go.fn} moved in with ${PC.full(stay)}`,stay);if(!fast)S.ev.push({k:'moved',M,b});continue}
    const y=Math.max(f.ag,o.ag);if(y<=44&&Math.min(f.ag,o.ag)>=20&&now-(f.bb||0)>Y*1.2&&odds(.22)&&kids(f.f).length<4){const g=Math.random()<.5?1:0,head=S.fk.get(f.f)||f,k=PC.someone(S,g,head.ln,0,pcPick(g?PC_GIRL:PC_BOY,Math.random));k.f=f.f;k.h=f.h;k.u=f.u;k.x0=f.x0;k.y0=f.y0;f.bb=o.bb=now;const how=f.g===o.g?'adopted':'had';PC.recall(S,k,'born',f.g===o.g?`Adopted by ${f.fn} and ${o.fn}`:`Born in ${PC.town(S,f)}`);for(const p of[f,o])PC.recall(S,p,'baby',`${how==='had'?'Had':'Adopted'} a baby ${g?'girl':'boy'}, ${k.fn}`);PC.lifeEv(S,fast,'baby',k,`${f.fn} and ${o.fn} ${how} a baby ${g?'girl':'boy'}, ${k.fn}`,f)}}
  }
