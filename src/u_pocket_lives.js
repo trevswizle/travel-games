@@ -58,7 +58,7 @@ Object.assign(PC,{
  settle(S,M,b,u){for(const f of M){f.h=b.id;f.u=u;f.lost=0;f.oh=0;const w=S.by.get(f.j);if(w&&w.tn!==b.tn){f.j=0}}},
  gone(S,f){S.folk=S.folk.filter(o=>o!==f);S.fk.delete(f.id)},
  /* once a second: who needs a home, which homes are empty, who needs a job, which jobs are open */
- census(S,dt,fast){PC.life(S,dt,fast);const U=new Map(),J=new Map(),lost=new Map(),by=S.by,put=(m,k,v)=>{let s=m.get(k);if(!s)m.set(k,s=new Set());const n=s.has(v);s.add(v);return!n};
+ census(S,dt,fast,noLife){if(!noLife)PC.life(S,dt,fast);const U=new Map(),J=new Map(),lost=new Map(),by=S.by,put=(m,k,v)=>{let s=m.get(k);if(!s)m.set(k,s=new Set());const n=s.has(v);s.add(v);return!n};
   for(const f of S.folk){let b=by.get(f.h);if(f.h&&(!b||f.u>=PC.units(b))){f.oh=f.h;f.h=0;f.lost=0;b=null}if(!f.h){f.lost=(f.lost||0)+dt;(lost.get(f.f)||lost.set(f.f,[]).get(f.f)).push(f)}else put(U,f.h,f.u);if(f.j){const w=by.get(f.j);if(!w||f.ag>17&&f.i<0||f.ag<18&&w.t!=='school'||f.ag>17&&(f.i>=PC.slots(w)||!put(J,f.j,f.i)))f.j=0}}
   const V=[],O=[];let nv=0,no=0;for(const b of S.blds){if(!PC.open(b))continue;const n=PC.units(b);if(n){const s=U.get(b.id);for(let u=0;u<n;u++)if(!s||!s.has(u)){nv++;V.push([b,u])}}const m=PC.slots(b);if(m){const s=J.get(b.id),e=[];for(let i=0;i<m;i++)if(!s||!s.has(i))e.push(i);if(e.length){no+=e.length;O.push({b,e})}}}
   /* people who lost their home go first: back to it if it's there again, or to the nearest empty one */
