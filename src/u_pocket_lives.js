@@ -21,6 +21,12 @@ const PC_ROLE={
  police:['Police chief','Officer','Detective','Officer','Dispatcher','Officer','Desk clerk'],fire:['Fire chief','Firefighter','Engine driver','Firefighter','Firefighter','Mechanic'],
  clinic:['Doctor','Nurse','Receptionist','Nurse','Pharmacist'],hospital:['Head doctor','Surgeon','Nurse','Midwife','Nurse','Pharmacist','Porter','Doctor','Nurse','X-ray technician','Cook','Ambulance driver']};
 const PC_TRADE={BOOKS:'Bookseller',TOYS:'Toymaker',DELI:'Deli owner',HATS:'Hatter',SHOES:'Shoemaker',RECORDS:'Record seller',FLOWERS:'Florist',BIKES:'Bike mechanic',CLOCKS:'Clockmaker',PAINTS:'Paint mixer',SEEDS:'Seed seller',TAILOR:'Tailor',CANDY:'Candy maker',LAMPS:'Lamp maker',CAFE:'Barista',TEA:'Tea brewer',DINER:'Diner cook',NOODLES:'Noodle chef',PIZZA:'Pizza maker',BAKERY:'Baker',SOUP:'Soup cook',WAFFLES:'Waffle maker',MILL:'Miller','CO-OP':'Co-op manager',PRINTER:'Printer','GLASS CO':'Glassblower','IRON CO':'Ironmaster'};
+/* the same places, by age: who works there and what people call it */
+const PC_ROLE_AGE={hall:[['Chief','Hunter','Gatherer','Toolmaker','Elder','Storyteller','Hunter','Water carrier'],['Village head','Priest','Scribe','Elder','Guard','Herald','Weaver','Potter'],['Ruler','Knight','Steward','Guard','Scribe','Herald','Cook','Stable hand']],
+ works:[null,['Blacksmith','Apprentice','Charcoal burner','Carpenter','Wheelwright','Apprentice','Cooper'],['Master smith','Apprentice','Armorer','Carpenter','Mason','Wheelwright','Cooper','Apprentice'],['Foreman','Mill hand','Machinist','Stoker','Mill hand','Engine driver','Packer','Mill hand','Mechanic','Clerk','Mill hand']],
+ shop:[null,['Merchant','Apprentice','Peddler'],['Merchant','Apprentice','Peddler','Clerk','Porter']],cafe:[null,['Innkeeper','Cook','Server','Stable hand'],['Innkeeper','Cook','Server','Brewer','Stable hand']],
+ school:[null,null,['Abbot','Monk','Scribe','Teacher','Monk','Cook','Caretaker','Gardener']],clinic:[null,null,['Healer','Herbalist','Nurse','Apprentice','Midwife']],market:[null,['Market master','Fishmonger','Cheese seller','Butcher','Fruit seller','Weaver','Potter','Porter','Egg seller','Baker','Spice seller']]};
+const PC_THE_AGE={hall:['the campfire','the longhouse','the castle'],school:[null,null,'the abbey'],clinic:[null,null,"the healer's house"],works:[null,'the smithy','the forge'],cafe:[null,'the inn','the inn'],market:[null,'the market square']};
 const PC_THE={market:'the market',hall:'city hall',school:'school',police:'the police station',fire:'the fire house',clinic:'the clinic',hospital:'the hospital',farm:'the farm',barn:'the barn',park:'the park',plaza:'the plaza',pond:'the pond',fountain:'the fountain',tower:'the water tower',grove:'the trees'};
 
 Object.assign(PC,{
@@ -29,16 +35,16 @@ Object.assign(PC,{
  slots:b=>PC_BLD[b.t].jobs?PC.mix(b).jobs:0,
  open:b=>!b.build||b.p0>0,
  sign:b=>(b.sign||(PC_SIGNS[b.t]?PC_SIGNS[b.t][b.seed%PC_SIGNS[b.t].length]:'')).toUpperCase(),
- role(b,i){const L=PC_ROLE[b.t]||['Worker'];if(i===0)return!b.sign&&PC_TRADE[PC.sign(b)]||L[0];return L[1+(i-1)%Math.max(1,L.length-1)]||L[0]},
+ role(b,i){const E=PC_ROLE_AGE[b.t],L=E&&b.era<4&&E[b.era]||PC_ROLE[b.t]||['Worker'];if(i===0)return!b.sign&&(b.era>=3||!E||!E[b.era])&&PC_TRADE[PC.sign(b)]||L[0];return L[1+(i-1)%Math.max(1,L.length-1)]||L[0]},
  title:s=>s.toLowerCase().replace(/(^|[\s-])\S/g,c=>c.toUpperCase()),
  poss:n=>n+(/s$/.test(n)?"'":"'s"),
  boss:(S,b)=>S.folk.find(f=>f.j===b.id&&f.i===0),
  /* what people call a place: Quill's Books, the Marlow home, the fire house */
- place(S,b){if(b.name)return b.name;const k=b.t;if(k==='house'){const f=S.folk.find(f=>f.h===b.id);return f?`the ${f.ln} home`:'an empty house'}if(k==='duplex')return'the row houses';if(k==='apt')return'the apartments';if(k==='office'){if(b.sign)return PC.title(b.sign);const f=PC.boss(S,b);return f?`${f.ln} & Co`:'the offices'}
+ place(S,b){if(b.name)return b.name;const k=b.t,G=PC_THE_AGE[k];if(G&&b.era<4&&G[b.era]){if((k==='cafe'||k==='works')&&b.sign)return PC.title(b.sign);return G[b.era]}if(k==='house'&&b.era===0){const f=S.folk.find(f=>f.h===b.id);return f?`the ${f.ln} hut`:'an empty hut'}if((k==='shop')&&b.era<3){const f=PC.boss(S,b);return f?`${PC.poss(f.ln)} stall`:'a market stall'}if(k==='house'){const f=S.folk.find(f=>f.h===b.id);return f?`the ${f.ln} home`:'an empty house'}if(k==='duplex')return'the row houses';if(k==='apt')return'the apartments';if(k==='office'){if(b.sign)return PC.title(b.sign);const f=PC.boss(S,b);return f?`${f.ln} & Co`:'the offices'}
   if(k==='shop'||k==='cafe'){const s=PC.title(PC.sign(b));if(b.sign)return s;const f=PC.boss(S,b);return f?`${PC.poss(f.ln)} ${s}`:s}if(k==='works')return b.sign?PC.title(b.sign):'the '+PC.title(PC.sign(b));return PC_THE[k]||PC_BLD[k].n.toLowerCase()},
  Place(S,b){const s=PC.place(S,b);return s[0].toUpperCase()+s.slice(1)},
  door_(S,f){const b=S.by.get(f.h);if(!b)return'';return b.t==='duplex'?`Row house ${f.u+1}`:b.t==='apt'?`Apartment ${(f.u/3|0)+1}${'ABC'[f.u%3]}`:PC.Place(S,b)},
- work(S,f){const b=S.by.get(f.j);if(f.ag<2)return'A baby';if(f.ag<18)return b?'Goes to school':f.ag<6?'Too little for school':'No school in town yet';if(b){return`${PC.role(b,f.i)} at ${PC.place(S,b)}`}if(f.ag>65||f.ret){if(f.was)return'Retired '+f.was;const L=Object.values(PC_ROLE)[f.id%13];return'Retired '+L[f.id%L.length].toLowerCase()}return'Looking for work'},
+ work(S,f){const b=S.by.get(f.j);if(f.ag<2)return'A baby';if(f.ag<18){if(b)return b.era===2?'Learns at the abbey':'Goes to school';if(f.ag<6)return'Too little for school';const h=S.by.get(f.h),T=h&&S.towns.find(t=>t.id===h.tn);return T&&pcAge(S,T)<2?'Helps the family':'No school in town yet'}if(b){return`${PC.role(b,f.i)} at ${PC.place(S,b)}`}if(f.ag>65||f.ret){if(f.was)return'Retired '+f.was;const L=Object.values(PC_ROLE)[f.id%13];return'Retired '+L[f.id%L.length].toLowerCase()}return'Looking for work'},
  likes:f=>[PC_LIKES[pcHash(f.id,11)*PC_LIKES.length|0],PC_LIKES[pcHash(f.id,29)*PC_LIKES.length|0]].filter((v,i,a)=>a.indexOf(v)===i),
  kin:(S,f)=>S.folk.filter(o=>o.f===f.f&&o!==f),
  full:f=>f.fn+' '+f.ln,
