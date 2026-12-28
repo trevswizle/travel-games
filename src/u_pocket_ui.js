@@ -29,7 +29,7 @@ function PocketCity(){if(PC._ok!==2){if(PC._ok===1)return;PC._ok=1;app.innerHTML
  /* camera: what world point is in the middle, how close, which way round */
  let cx=PC_HOME,cy=PC_HOME,zoom=1.9,zoomTo=1.9,ang=S.cam,angTo=S.cam,mid=0,midTo=0,vx=0,vy=0,auto=true,fly=null,fitAll=false;
  let tool='',btype='house',cat='r',sel=0,selRoad=-1,roadK=2,brushK='r',ghost=null,ghostOK='',stroke=null,styTab='roof',streetAll=true;
- let undo=[],redo=[],fx=[],boom=null,shakeT=0,order=[],orderKey=stWin='',P_=[],C_=[],crew=[];
+ let undo=[],redo=[],fx=[],boom=null,shakeT=0,order=[],orderKey='',P_=[],C_=[],crew=[];
 
  /* ---------- camera math ---------- */
  const cs=()=>{const t=ang*Math.PI/2,q=Math.abs(ang-Math.round(ang))<1e-4;return q?[[1,0],[0,1],[-1,0],[0,-1]][((Math.round(ang)%4)+4)%4]:[Math.cos(t),Math.sin(t)]};
