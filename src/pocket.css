@@ -1,0 +1,73 @@
+/* Pocket City: B&W ink isometric ant-farm city builder */
+html.pcw{color-scheme:light;--paper:#fff;--card:#fff;--ink:#111;--ink2:#111;--line:#111;background:#fff}
+html.pcw body{background:#fff;color:#111}
+html.pcw .top{background:#fff;border-bottom:1.6px solid #111;color:#111}
+html.pcw.pcn,html.pcw.pcn body{background:#111;color:#fff}
+html.pcw.pcn .top{background:#111;border-bottom-color:#fff;color:#fff}
+html.pcw.pcn .tb{background:#111;color:#fff;border-color:#fff}
+.pkt{display:flex;flex-direction:column;background:#fff;color:#111;overflow:hidden;position:relative}
+html.pcn .pkt{background:#111;color:#fff}
+.pkt b{position:static;display:inline;left:auto;top:auto;font-size:inherit;line-height:inherit;flex-direction:unset;align-items:unset}
+.pc-hud{flex:none;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:6px 10px 4px;border-bottom:1.4px solid #111;background:#fff;z-index:4}
+html.pcn .pc-hud{background:#111;border-bottom-color:#fff}
+.pc-hud .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;font-variant-numeric:tabular-nums}
+.pc-hud small{display:block;font:700 10px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase}
+.pc-hud b{font:700 18px/1 var(--disp)}
+.pc-spd{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.pc-spd button,.pc-hud .ib{min-width:34px;height:30px;border:1.5px solid #111;background:#fff;color:#111;font:700 12px/1 var(--disp);padding:0 6px}
+html.pcn .pc-spd button,html.pcn .pc-hud .ib{background:#111;color:#fff;border-color:#fff}
+.pc-spd button.on,.pc-hud .ib.on{background:#111;color:#fff}
+html.pcn .pc-spd button.on,html.pcn .pc-hud .ib.on{background:#fff;color:#111}
+.pc-svc{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:4px 10px 6px;border-bottom:1.2px solid #111;background:#fff}
+html.pcn .pc-svc{background:#111;border-bottom-color:#fff}
+.pc-svc div{display:grid;gap:2px}
+.pc-svc small{font:700 10px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase}
+.pc-svc i{display:block;height:7px;border:1.2px solid #111;background:#fff;overflow:hidden}
+html.pcn .pc-svc i{border-color:#fff;background:#111}
+.pc-svc i b{display:block;height:100%;width:0;background:#111}
+html.pcn .pc-svc i b{background:#fff}
+.pc-f{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;touch-action:none;background:#fff}
+html.pcn .pc-f{background:#111}
+.pc-f canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.pc-ghost{position:absolute;left:50%;bottom:10px;translate:-50% 0;display:flex;gap:8px;z-index:5}
+.pc-ghost[hidden]{display:none!important}
+.pc-ghost button{min-width:52px;height:44px;border:1.8px solid #111;background:#fff;color:#111;font:700 16px/1 var(--disp)}
+html.pcn .pc-ghost button{background:#111;color:#fff;border-color:#fff}
+.pc-ghost .ok{background:#111;color:#fff}
+html.pcn .pc-ghost .ok{background:#fff;color:#111}
+.pc-draw{position:absolute;left:0;right:0;bottom:0;max-height:min(46%,340px);overflow:auto;z-index:6;background:#fff;border-top:1.8px solid #111;padding:8px 10px 10px;display:none}
+html.pcn .pc-draw{background:#111;border-top-color:#fff}
+.pc-draw.on{display:block}
+.pc-draw h3{margin:0 0 8px;font:700 16px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase}
+.pc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.pc-tabs button,.pc-grid button,.pc-row button,.pc-cust button{border:1.4px solid #111;background:#fff;color:#111;font:700 13px/1.1 var(--disp);padding:8px 8px;min-height:40px}
+html.pcn .pc-tabs button,html.pcn .pc-grid button,html.pcn .pc-row button,html.pcn .pc-cust button{background:#111;color:#fff;border-color:#fff}
+.pc-tabs button.on,.pc-grid button.on,.pc-row button.on{background:#111;color:#fff}
+html.pcn .pc-tabs button.on,html.pcn .pc-grid button.on,html.pcn .pc-row button.on{background:#fff;color:#111}
+.pc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pc-grid button{text-align:left;display:grid;gap:2px}
+.pc-grid small{font:600 11px/1.2 system-ui,sans-serif}
+.pc-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pc-cust{display:grid;gap:8px}
+.pc-cust label{display:grid;gap:4px;font:700 12px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase}
+.pc-cust input[type=text],.pc-cust input[type=range],.pc-cust select{width:100%;border:1.4px solid #111;background:#fff;color:#111;padding:8px;font:600 14px/1.2 system-ui,sans-serif}
+html.pcn .pc-cust input,html.pcn .pc-cust select{background:#111;color:#fff;border-color:#fff}
+.pc-lock{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pc-lock button{min-width:36px;padding:6px}
+.pc-bar{flex:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:6px 6px calc(8px + env(safe-area-inset-bottom));border-top:1.8px solid #111;background:#fff;z-index:5}
+html.pcn .pc-bar{background:#111;border-top-color:#fff}
+.pc-bar button{border:1.5px solid #111;background:#fff;color:#111;font:700 11px/1.05 var(--disp);letter-spacing:.02em;padding:8px 2px;min-height:48px;text-transform:uppercase}
+html.pcn .pc-bar button{background:#111;color:#fff;border-color:#fff}
+.pc-bar button.on{background:#111;color:#fff}
+html.pcn .pc-bar button.on{background:#fff;color:#111}
+.pc-stats{position:absolute;inset:8px 8px auto;max-height:70%;overflow:auto;z-index:7;background:#fff;border:1.8px solid #111;padding:10px;display:none}
+html.pcn .pc-stats{background:#111;border-color:#fff}
+.pc-stats.on{display:block}
+.pc-stats h3{margin:0 0 8px;font:700 18px/1 var(--disp)}
+.pc-stats p,.pc-stats li{font:600 13px/1.35 system-ui,sans-serif;margin:0 0 6px}
+.pc-stats canvas{width:100%;height:72px;border:1.2px solid #111;background:#fff}
+html.pcn .pc-stats canvas{background:#111;border-color:#fff}
+.pc-tip{position:absolute;left:10px;top:8px;z-index:3;pointer-events:none;font:700 12px/1.2 var(--disp);border:1.4px solid #111;background:#fff;padding:4px 8px}
+html.pcn .pc-tip{background:#111;border-color:#fff;color:#fff}
+@media(min-width:900px){.pc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.pc-hud{grid-template-columns:minmax(0,1fr) auto;align-items:center}.pc-hud b{font-size:22px}.pc-bar button{font-size:13px}}
+@media(max-height:700px){.pc-bar button{min-height:42px;padding:6px 2px}.pc-hud{padding:4px 8px}}
