@@ -159,7 +159,7 @@ const svgI=(k,cls='')=>`<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="tru
 
 /* ---------- GAME REGISTRY ---------- */
 const GAMES=[
- {id:'pocket',n:'Pocket City',s:'BUILD · GROW · TINKER',c:'arcade'},
+ {id:'pocket',n:'Pocket City',s:'SWIPE · BUILD · GROW',c:'arcade'},
  {id:'heist',n:'Midnight Heist',s:'WHO TOOK IT?',c:'board duo'},
  {id:'boom',n:'Boomtown',s:'BUY · BUILD · RENT',c:'board duo'},
  {id:'chess',n:'Chess',s:'CLASSIC OR MULTIPLIERS',c:'board duo'},
@@ -189,7 +189,7 @@ const GAMES=[
 const GMAP=Object.fromEntries(GAMES.map(g=>[g.id,g]));
 const gicon=id=>svgI({g2048:'g2048'}[id]||id);
 const CATS=[['all','All'],['arcade','Arcade'],['board','Board'],['cards','Cards'],['puzzle','Puzzle'],['words','Words'],['duo','2 Player']];
-const bestOf=id=>{if(id==='pocket'){const c=LS.get('g_pocket',null),n=c&&c.pop||0;return n?`${n} people`:c&&c.blds&&c.blds.length?'City saved':''}if(id==='city'){const c=LS.get('g_city',null),n=LS.get('lf_shelf',LS.get('cl_shelf',[])).length;return c?`${c.n||c.name}, age ${c.age}`:n?`${n} ${n>1?'lives':'life'} lived`:''}if(id==='chess'){if(LS.get('g_chess',null)||LS.get('g_chessx',null))return'Game saved';const w=LS.get('w_chess',0)+LS.get('w_chessx',0);return w?`${w} win${w>1?'s':''}`:''}if(GMAP[id]&&/board/.test(GMAP[id].c)){const w=LS.get('w_'+id,0);return LS.get('g_'+id,null)?'Game saved':w?`${w} win${w>1?'s':''}`:''}if(id==='blackjack')return`Bank ${LS.get('bj_bank',1000)}`;if(id==='solitaire'){const t=LS.get('best_solitaire_t',0);return t?`Best ${fmt(t)}`:''}if(id==='wild'){const w=LS.get('wild_sc',null);return w?`Wins ${w.you}–${w.phone}`:''}
+const bestOf=id=>{if(id==='pocket'){const c=LS.get(LS.get('pc_mode','play')==='free'?'g_pocket':'g_pocket_play',null)||LS.get('g_pocket',null),n=c&&c.pop||0;return n?`${n} people`:c&&c.blds&&c.blds.length?'City saved':''}if(id==='city'){const c=LS.get('g_city',null),n=LS.get('lf_shelf',LS.get('cl_shelf',[])).length;return c?`${c.n||c.name}, age ${c.age}`:n?`${n} ${n>1?'lives':'life'} lived`:''}if(id==='chess'){if(LS.get('g_chess',null)||LS.get('g_chessx',null))return'Game saved';const w=LS.get('w_chess',0)+LS.get('w_chessx',0);return w?`${w} win${w>1?'s':''}`:''}if(GMAP[id]&&/board/.test(GMAP[id].c)){const w=LS.get('w_'+id,0);return LS.get('g_'+id,null)?'Game saved':w?`${w} win${w>1?'s':''}`:''}if(id==='blackjack')return`Bank ${LS.get('bj_bank',1000)}`;if(id==='solitaire'){const t=LS.get('best_solitaire_t',0);return t?`Best ${fmt(t)}`:''}if(id==='wild'){const w=LS.get('wild_sc',null);return w?`Wins ${w.you}–${w.phone}`:''}
   const b=LS.get('best_'+id,0);if(b)return`Best ${b}`;
   if(id==='sudoku'){const s=LS.get('sstats',{w:0});return s.w?`${s.w} solved`:''}if(id==='words'){const s=LS.get('wsstats',{w:0});return s.w?`${s.w} cleared`:''}
   if(id==='wordle'){const s=LS.get('wdstats',{p:0,s:0});return s.p?`Streak ${s.s}`:''}
